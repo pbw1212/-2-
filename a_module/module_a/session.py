@@ -5,7 +5,7 @@ from time import perf_counter
 from typing import TYPE_CHECKING
 
 from .asr import DEFAULT_BIAS_WEIGHT, Zipformer, ZipformerStream
-from .audio import BYTES_PER_SAMPLE, DEFAULT_VAD_DBFS, activity, duration_ms
+from .pcm import BYTES_PER_SAMPLE, DEFAULT_VAD_DBFS, activity, duration_ms
 
 if TYPE_CHECKING:
     from .speaker import SpeakerMatcher

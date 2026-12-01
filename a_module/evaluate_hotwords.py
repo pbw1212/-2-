@@ -17,24 +17,11 @@ from module_a.asr import (
     load_hotwords,
 )
 from module_a.audio import SAMPLE_RATE, duration_ms, float_samples, read_wav
+from module_a.text_metrics import edit_distance, normalize
 
 MANIFEST = MODULE_DIR / "examples" / "clinic" / "cases.json"
 NOISE_SNR_DB = -5
 TUNING_WEIGHTS = (0.0, 1.5, 3.0)
-
-
-def normalize(text):
-    return "".join(char.lower() for char in text if char.isalnum())
-
-
-def edit_distance(left, right):
-    previous = list(range(len(right) + 1))
-    for index, a in enumerate(left, 1):
-        current = [index]
-        for column, b in enumerate(right, 1):
-            current.append(min(previous[column] + 1, current[-1] + 1, previous[column - 1] + (a != b)))
-        previous = current
-    return previous[-1]
 
 
 def case_pcm(example, manifest):

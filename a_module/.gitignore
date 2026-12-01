@@ -3,6 +3,8 @@ __pycache__/
 *.sqlite3
 *.sqlite3-*
 *.onnx
+/models/stage2/
+/models/.download-*/
 /examples/course_sample.wav
 !/examples/clinic/demo_pause.wav
 !/examples/clinic/audio/*.wav

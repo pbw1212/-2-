@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import sherpa_onnx
 
-from .audio import BYTES_PER_SAMPLE, SAMPLE_RATE, float_samples
+from .pcm import BYTES_PER_SAMPLE, SAMPLE_RATE, float_samples
 
 MODULE_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_ASR_MODEL = MODULE_DIR / "models" / "zipformer"

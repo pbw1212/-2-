@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+soundfile>=0.12,<0.15
+sounddevice>=0.5,<0.6
+soxr>=0.5,<2
+sherpa-onnx==2.0.3
