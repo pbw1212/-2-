@@ -1,0 +1,20 @@
+[
+  {"id":"opening_cough","text":"我最近咳嗽四天了。","expected":{"chief_complaint":["咳嗽","reported"],"duration":["四天","reported"]}},
+  {"id":"duration_short","text":"差不多五天。","expected_field":"duration","expected":{"duration":["五天","reported"]}},
+  {"id":"duration_revision","text":"我刚才说错了，是三个星期。","expected_field":"duration","draft":{"duration":"两周"},"expected":{"duration":["三个星期","reported"]}},
+  {"id":"symptom_negated","text":"我咳嗽，但没发烧。","expected":{"chief_complaint":["咳嗽","reported"],"associated_symptoms":["发烧","denied"]}},
+  {"id":"only_negated","text":"没有发热。","expected":{"associated_symptoms":["发热","denied"]}},
+  {"id":"drug_named","text":"昨天吃了阿司匹林。","expected_field":"current_medication","expected":{"current_medication":["阿司匹林","reported"]}},
+  {"id":"drug_negated","text":"这几天没吃药。","expected_field":"current_medication","expected":{"current_medication":["没吃药","denied"]}},
+  {"id":"drug_uncertain","text":"我记不清。","expected_field":"current_medication","expected":{"current_medication":[null,"unknown"]}},
+  {"id":"drug_skip","text":"先不说。","expected_field":"current_medication","expected":{"current_medication":[null,"skipped"]}},
+  {"id":"drug_change","text":"换成了氨氯地平。","expected_field":"current_medication","expected":{"current_medication":["氨氯地平","reported"]}},
+  {"id":"unrelated_food","text":"刚吃了面条。","expected_field":"current_medication","expected":{}},
+  {"id":"explicit_site","text":"疼的位置是左肩。","expected":{"body_site":["左肩","reported"]}},
+  {"id":"explicit_onset","text":"从上周一开始头晕。","expected":{"onset":["上周一","reported"],"chief_complaint":["头晕","reported"]}},
+  {"id":"associated","text":"主要是头疼，还心慌。","expected":{"chief_complaint":["头疼","reported"],"associated_symptoms":["心慌","reported"]}},
+  {"id":"very_colloquial","text":"一撅起来就晕乎乎的。","expected":{"chief_complaint":["晕乎乎","reported"],"triggers":["一撅起来","reported"]}},
+  {"id":"unclear_duration","text":"记不清多久了。","expected_field":"duration","expected":{"duration":[null,"unknown"]}},
+  {"id":"associated_negative","text":"其他没有。","expected_field":"associated_symptoms","expected":{"associated_symptoms":["其他没有","denied"]}},
+  {"id":"deadline_unrelated","text":"我下周去拿报告。","expected":{}}
+]

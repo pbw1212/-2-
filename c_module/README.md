@@ -1,4 +1,69 @@
-# C 模块第一阶段
+# C 模块 · 离线问答与多轮预问诊
+
+## 第二阶段
+
+整机入口接收 A 的 `ASR_FINAL` 和 E 的 `PLAYBACK_RESULT`，返回协议 v1 的 `REPLY_REQUEST` 和 `TURN_CONTEXT`。流程问答沿用本地 FAQ，预问诊支持补问、插问接回、局部更正、复述确认、取消和 SQLite 保存。模拟预约复用 `d_module/02_D源代码` 的多轮状态机和登记库。阶段二演示使用模拟信息和匿名会话。
+
+从仓库根目录运行，建议使用 Python 3.11 或更新版本。内置分词和规则模式只使用标准库。
+
+```powershell
+python -B -m c_module.phase2 --reference-date 2026-11-24 demo --inject-playback-failure
+python -B -m c_module.phase2 --reference-date 2026-11-24 --db ./c-demo.sqlite demo
+python -B -m unittest discover -s c_module/tests -v
+```
+
+演示输入为脚本化文本，播放回执也是模拟生成。最后一行 `saved_summary` 可查到主诉“咳嗽”、修正后的持续时间“三天”和未确认药名。数据库和日志应写到本地运行目录，提交前检查是否包含自录原话。
+
+### 接入 A 与 E
+
+- Python 内嵌入口为 `c_module.dialog.DialogService`。唤醒后调用 `start_session(session_id)`，向 E 送首轮 `TURN_CONTEXT`。总装应给每次唤醒分配新会话 ID，并串行调用 `handle(event)`。
+- A 在收到 E 的 `LISTEN_START` 后开始本轮，预问诊字段可走 A 的 `general` 热词上下文。C 发回复，收到同会话、同轮、同回复 ID 的成功回执才发下一轮上下文。失败时本轮换新回复 ID 重试。总装可用 `is_closed(session_id)` 判断终止。
+- 只有当前已播完的草稿版本和指定确认轮同时匹配，才会提交摘要。同一会话的重复确认复用一次写入。保存失败会保留草稿，再次复述后等待确认。
+- `python -B -m c_module.phase2 serve` 提供 UTF-8 JSONL 入口。先发 `{"op":"start_session","session_id":"local-demo-1"}`，再发协议事件。用 `python -B -m c_module.phase2 replay-asr 日志.jsonl` 可回放 A 的原始 `final` 或统一 `ASR_FINAL` 记录，播放回执仍使用模拟。
+
+### 使用新版 A 的整机入口
+
+`integration.stage2` 接入提交 `adaaa05` 的 `Stage2A`。A 处理唤醒、判停与转写，C 决定下一步业务动作，E 完成本轮回执后才向 A 放行下一轮。B、D 旁路线索留给全组联调。已有 `python -m integration` 仍可回放原登记流程。
+
+```bash
+python -m pip install -r a_module/requirements-stage2.txt -r c_module/requirements.txt scipy pypinyin
+python a_module/fetch_models.py --stage2
+python -B -m integration.stage2 --log stage2-wav.jsonl wav faq.wav symptoms.wav followup.wav
+python -B -m integration.stage2 --tts real --require-audio --log stage2-pi.jsonl mic --rate 16000 --channels 1
+python -B -m pytest integration/tests/test_stage2_previsit.py -q
+```
+
+WAV 模式每轮一个同采样率、同声道数的文件。可加 `--wake-wav` 使用同格式的唤醒录音，默认用模拟合成和播放器。麦克风模式依赖实际声卡，阵列模式填写实测采样率、声道和 `--array`。真实合成需提前按 E 的说明准备 Tacotron2 权重。
+
+在 Windows 上，已用 A 的真实 Zipformer 对离线合成 WAV 完成唤醒和六轮判停。第五轮复述为“咳嗽、三天、没有吃药”，第六轮确认后库内只有一份摘要。C 从实际转写“复诊迁到去哪里”纠正了限定场景下的签到问法，也验证了“等会儿去哪儿签到”答复后继续用药补问。E 在这次回放中使用真实门控服务及模拟合成、模拟播放器。真实板载麦克风与扬声器的联调留待树莓派验收。
+
+### 规则和小模型对照
+
+18 条自编诊断用例包含短答、改口、明确否认、药名不详、跳过和无关话语。用 `--out` 保存逐条预测和指标。两款小模型通过 `--model 标签 端口` 逐个运行。端口只连接 `127.0.0.1`。模型回答须通过 JSON 形状和原话证据校验。主链默认使用规则，显式用 `--model-port` 开启后，模型只补规则无法识别的当前追问字段。
+
+```bash
+python3 -B -m c_module.evaluate_previsit --out rules.json
+llama-server -m /path/to/model-Q4_0.gguf --alias previsit --host 127.0.0.1 --port 8080 \
+  --offline --reasoning off -ngl 0 -c 2048 -t 4 -np 1
+python3 -B -m c_module.evaluate_previsit --model qwen2.5-0.5b 8080 --out qwen25.json
+# Stop the first server, start Qwen3.5 with the same options, and then run:
+python3 -B -m c_module.evaluate_previsit --model qwen3.5-0.8b 8080 --out qwen35.json
+```
+
+板端两个模型各用 Q4_0，固定线程、上下文长度、输出预算和测试集。记录 GGUF 文件校验值、llama.cpp 版本及板型。脚本记录探活后的请求延迟、有效格式数、无依据字段和超时。冷启动和进程峰值内存另从设备采集。权重需要预先放到板端本地路径。[llama.cpp 服务端说明](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) · [Qwen2.5-0.5B Q4_0 文件](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/main/qwen2.5-0.5b-instruct-q4_0.gguf) · [llama.cpp 维护方的 Qwen3.5-0.8B GGUF](https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/tree/main)
+
+### 当前验收记录
+
+| 验收项 | 当前数据 |
+| --- | --- |
+| 规则字段基线 | 本机运行 18 条诊断样本，16 条完全匹配，21 个目标字段识别正确 18 个。两类失误是未覆盖的口语表达及较长的记不清表达。 |
+| C 和原登记回归 | C 新增 9 项测试通过，覆盖保存失败、迟到回执和重复确认。原登记 14 项测试通过。 |
+| A 输出回放 | 回放 `a_module/验证/热词对照.json` 的 `test_01`。使用已归档的 Zipformer 对合成语音的实际转写。C 生成神经内科、12 月 1 日上午的复述。 |
+| C 与 E 软件联调 | 六轮文本驱动 E 状态机。使用测试合成器和模拟播放器，注入一次播放失败并复测开麦，最后保存最新版摘要一次。 |
+| 本机小模型 | Windows CPU、llama.cpp b12774、四线程、2048 上下文、Q4_0、同一批 18 条自编用例。Qwen2.5-0.5B 完全匹配 2/18、正确字段 2/21，P50 约 843 ms，P90 约 1041 ms。Qwen3.5-0.8B 全部返回空字段，完全匹配的 2 条是预期为空的样本，正确字段 0/21，P50 约 616 ms，P90 约 684 ms。规则继续作为默认路径。 |
+| 树莓派实机 | 断网启动、真实播报、录音链路和两款模型的板端时延待验收。 |
+
+## 第一阶段 · 独立文本理解基线
 
 在电脑上用模拟事件验证文本流程。A 的 `ASR_FINAL` 提供最终转写，D 的 `TURN_CONTEXT` 提供当前问题和参考日期。C 返回 `NLU_RESULT`，交给 D 决定接下来怎么回应。
 

@@ -23,6 +23,7 @@ FAQ_QUESTION = re.compile(
     r"有没有|要不要|需不需要|带不带"
 )
 YES_NO_QUESTION = re.compile(r"吗$|行不行|能否|能不能|可不可以|行吗$|可以吗$")
+CHECK_IN_ASR_VARIANT = re.compile(r"((?:复诊|门诊)的?)迁到(?=(?:去)?哪|在哪)")
 BOOK_REQUEST = re.compile(r"预约|想约|想挂|帮我约|帮我挂|挂号|登记|复诊|复查")
 DIRECT_BOOK_REQUEST = re.compile(
     r"^(?:请问|嗯|呃|那个)?(?:我想|我要|我打算|想|帮我|请帮我|(?:能不能|可不可以|能否)(?:请你|帮我)?)"
@@ -215,12 +216,15 @@ class CModule:
         ) or (
             YES_NO_QUESTION.search(text) and not (DIRECT_BOOK_REQUEST.match(text) or correction or pre_slots)
         ):
-            faq_result, candidates = self.faq.search(original)
+            query = CHECK_IN_ASR_VARIANT.sub(r"\1签到", original)
+            faq_result, candidates = self.faq.search(query)
             if diagnostics is not None:
                 name = "tfidf_cosine" if self.faq.retriever == "tfidf" else self.faq.retriever
                 diagnostics.update({
                     "retriever": name, "segmenter": self.faq.segmenter, "candidates": candidates,
                 })
+                if query != original:
+                    diagnostics["normalized_query"] = query
             result.update(intent="faq", **faq_result)
             return result
 
