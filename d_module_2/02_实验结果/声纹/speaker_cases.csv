@@ -1,0 +1,11 @@
+﻿tag,truth,predicted,status,similarity,voiced_ms
+p001_t1,p001,p001,matched,0.9209,2210
+p001_t2,p001,p001,matched,0.9922,2150
+p002_t1,p002,p002,matched,0.988,2360
+p002_t2,p002,p002,matched,0.984,2020
+p003_t1,p003,p003,matched,0.9888,2950
+p003_t2,p003,p003,matched,0.9841,2470
+s999_t1,,,below_threshold,0.7643,2910
+s999_t2,,,below_threshold,0.7202,2210
+too_short,,,too_short,None,290
+silence,,,too_short,None,0
