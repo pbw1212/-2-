@@ -1,0 +1,3 @@
+{"tag": "cont_01", "path": "samples\\events\\continuous\\cont_01.wav", "annotations": [{"type": "cough", "start_ms": 2940, "end_ms": 3390}, {"type": "throat_clear", "start_ms": 5940, "end_ms": 6220}]}
+{"tag": "cont_02", "path": "samples\\events\\continuous\\cont_02.wav", "annotations": [{"type": "throat_clear", "start_ms": 2950, "end_ms": 3230}, {"type": "cough", "start_ms": 7980, "end_ms": 8430}]}
+{"tag": "cont_03", "path": "samples\\events\\continuous\\cont_03.wav", "annotations": [{"type": "cough", "start_ms": 5500, "end_ms": 5950}, {"type": "throat_clear", "start_ms": 8150, "end_ms": 8430}]}
