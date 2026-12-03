@@ -28,7 +28,17 @@ MEDICATION = re.compile(
 )
 CORRECTION = re.compile(r"(?:不是[^，。！？,!?]{0,24}[，,]?)(?:而是|是)|我(?:刚才)?说错了[，,]?(?:是)?|(?:改|更正)(?:成|为)|其实是")
 NEGATIVE = re.compile(r"(?:并)?(?:没有|没|不|未|否认)(?:在|感觉到)?$")
-UNKNOWN = re.compile(r"^(?:我也?|这个|药名)?(?:不清楚|不知道|记不住|记不得|记不清|没记住|不记得)(?:了|了吧)?$")
+MEMORY_GAP = r"(?:不清楚|不知道|记不住|记不得|记不清|没记住|不(?:太)?记得|想不起来|忘了)"
+UNKNOWN = re.compile(rf"^(?:我也?|这个|药名(?:字)?)?{MEMORY_GAP}(?:了|了吧)?$")
+DURATION_TOPIC = r"(?:(?:有|过了|持续(?:了)?)?(?:多久|多长时间)(?:以前|前)?(?:开始的?)?(?:了)?)"
+DURATION_UNKNOWN = re.compile(
+    rf"(?:(?:我(?:也|真|实在)?)?{MEMORY_GAP}{DURATION_TOPIC}|"
+    rf"(?:具体|大概|到底)?{DURATION_TOPIC}(?:我(?:是)?(?:也|真|实在)?)?{MEMORY_GAP})(?:了|吧|呢|呀|啊)*"
+)
+MEDICATION_UNKNOWN = re.compile(
+    rf"(?:药名(?:字)?|(?:吃|服|用)(?:过|了)?(?:的)?(?:什么|哪种)?药)"
+    rf"(?:我(?:也|真)?)?(?:(?:药)?名(?:字)?{MEMORY_GAP}|{MEMORY_GAP}(?:药?名(?:字)?)?)"
+)
 SKIP = re.compile(r"^(?:这项|这个)?(?:跳过|先不说|不想说|暂时不说)(?:吧|了)?$")
 ENDING = " ，。！？、；,.!?;"
 
@@ -46,6 +56,8 @@ def extract_fields(text: str, expected: str | None = None) -> dict[str, FieldVal
     if expected in LABELS and (UNKNOWN.fullmatch(original) or SKIP.fullmatch(original)):
         status = "skipped" if SKIP.fullmatch(original) else "unknown"
         return {expected: FieldValue(None, original, status)}
+    if expected == "duration" and DURATION_UNKNOWN.fullmatch(original):
+        return {expected: FieldValue(None, original, "unknown")}
 
     correction = list(CORRECTION.finditer(original))
     text = original[correction[-1].end():].strip(ENDING) if correction else original
@@ -86,7 +98,10 @@ def extract_fields(text: str, expected: str | None = None) -> dict[str, FieldVal
         fields["duration"] = FieldValue(raw, raw)
 
     medication = MEDICATION.search(text)
-    if medication:
+    unknown_medication = MEDICATION_UNKNOWN.search(text)
+    if unknown_medication and (not medication or unknown_medication.start() < medication.end()):
+        fields["current_medication"] = FieldValue(None, unknown_medication[0], "unknown")
+    elif medication:
         raw = medication[0]
         status = "denied" if raw.startswith(("没", "不")) else "reported"
         if medication[1] and re.search(r"药名|不清楚|不知道|记不清", medication[1]):

@@ -1,4 +1,4 @@
-"""Constrained, loopback-only field extraction with a local llama.cpp server."""
+"""Constrained field extraction and intent classification over local llama.cpp."""
 
 from http.client import HTTPConnection, HTTPException
 import json
@@ -59,20 +59,19 @@ def validate_updates(content, spoken_text, expected=None):
     return result, rejected
 
 
-class LocalFieldModel:
+class LocalModelClient:
     def __init__(self, port, *, timeout=5.0):
         if type(port) is not int or not 1 <= port <= 65535 or not 0 < timeout < float("inf"):
             raise ValueError("invalid loopback port or timeout")
         self.port = port
         self.timeout = timeout
 
-    def _content(self, text, expected, draft):
-        user = {"utterance": text, "expected_field": expected, "draft": draft}
+    def complete(self, system, user, schema, *, max_tokens):
         body = {
-            "messages": [{"role": "system", "content": SYSTEM},
+            "messages": [{"role": "system", "content": system},
                          {"role": "user", "content": json.dumps(user, ensure_ascii=False)}],
-            "response_format": {"type": "json_schema", "schema": SCHEMA},
-            "temperature": 0, "max_tokens": 256, "cache_prompt": False,
+            "response_format": {"type": "json_schema", "schema": schema},
+            "temperature": 0, "max_tokens": max_tokens, "cache_prompt": False,
         }
         connection = HTTPConnection("127.0.0.1", self.port, timeout=self.timeout)
         try:
@@ -88,6 +87,12 @@ class LocalFieldModel:
             return choice["message"]["content"]
         finally:
             connection.close()
+
+
+class LocalFieldModel(LocalModelClient):
+    def _content(self, text, expected, draft):
+        user = {"utterance": text, "expected_field": expected, "draft": draft}
+        return self.complete(SYSTEM, user, SCHEMA, max_tokens=256)
 
     def extract(self, text, expected=None, draft=None):
         try:
@@ -108,3 +113,47 @@ class LocalFieldModel:
             return {}
         # Deterministic rules take priority. A model fallback may only answer the current question.
         return {expected: updates[expected]} if expected in updates else {}
+
+
+INTENT_ROUTES = ("faq", "previsit", "clarify")
+INTENT_MODES = ("shadow", "assist")
+INTENT_SYSTEM = (
+    "判断医院语音对话里患者本轮主要想做什么。"
+    "给出上一问和当前话语。患者明确插问就医流程时按当前要问的事判断。\n"
+    "faq 表示 这时主要是在询问就医事项，例如在哪办或怎样办\n"
+    "previsit 表示 这时主要是在描述本人的健康、用药信息，或回答上一个预问诊问题\n"
+    "clarify 表示 这句的用途仍然不清楚，需要追问\n"
+    "只输出一个 intent 标签。"
+)
+INTENT_SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["intent"],
+    "properties": {"intent": {"type": "string", "enum": list(INTENT_ROUTES)}},
+}
+
+
+class LocalIntentModel(LocalModelClient):
+    def classify(self, text, previous_question):
+        user = {"上一轮助手的问题": previous_question, "患者本轮说": text}
+        try:
+            value = json.loads(self.complete(INTENT_SYSTEM, user, INTENT_SCHEMA, max_tokens=24))
+            if isinstance(value, dict) and set(value) == {"intent"} and value["intent"] in INTENT_ROUTES:
+                return value["intent"]
+        except (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError):
+            pass
+        return None
+
+
+def add_intent_options(parser):
+    parser.add_argument("--intent-model-port", type=int, help="local intent model port for ambiguous pre-visit turns")
+    parser.add_argument("--intent-mode", choices=INTENT_MODES, default="shadow",
+                        help="log model suggestions or use them for ambiguous pre-visit turns")
+    parser.add_argument("--intent-timeout", type=float, default=2.0, help="intent model timeout in seconds")
+
+
+def intent_model_options(args, observer):
+    if args.intent_model_port is None:
+        if args.intent_mode == "assist":
+            raise ValueError("--intent-mode assist requires --intent-model-port")
+        return {}
+    model = LocalIntentModel(args.intent_model_port, timeout=args.intent_timeout)
+    return {"intent_classifier": model.classify, "intent_mode": args.intent_mode, "intent_observer": observer}

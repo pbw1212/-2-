@@ -3,8 +3,9 @@
 import argparse
 import json
 from itertools import product
+from pathlib import Path
 
-from .faq import SEGMENTERS, FaqIndex, retrieval_status
+from .faq import LEXICAL_RETRIEVERS, STAGE2_SEGMENTERS, FaqIndex, retrieval_status
 from .nlu import load_data, normalize
 
 
@@ -13,9 +14,18 @@ THRESHOLD_GRID = {
     "tfidf": ([n / 100 for n in range(5, 85, 5)], [n / 100 for n in range(0, 19, 3)]),
     "bm25": ([n / 2 for n in range(1, 31)], [n / 4 for n in range(0, 13)]),
 }
+STAGE2_GRID = {
+    **THRESHOLD_GRID,
+    "bm25": ([n / 2 for n in range(1, 97)], THRESHOLD_GRID["bm25"][1]),
+    "edit": ([n / 100 for n in range(10, 101, 5)], THRESHOLD_GRID["tfidf"][1]),
+    "pinyin": ([n / 100 for n in range(20, 101)], [n / 1000 for n in range(0, 31, 5)]),
+}
+LEXICAL_METHODS = tuple(product(STAGE2_SEGMENTERS, LEXICAL_RETRIEVERS))
 
 
 def validate_cases(entries, splits, replay_cases):
+    if set(splits) != {"development", "test"} or not all(splits.values()):
+        raise ValueError("评测数据需包含非空的 development 和 test")
     faq_ids = {entry["faq_id"] for entry in entries}
     seen = {
         normalize(question)[0].lower()
@@ -75,21 +85,23 @@ def matches_replay(expected, ranked, min_score, min_margin):
     )
 
 
-def calibrate(cases, regression, retriever):
+def answer_quality(summary):
+    return (
+        summary["answered_correct"] + summary["out_of_scope_rejected"],
+        -summary["wrong_answers"],
+        summary["answered_correct"],
+    )
+
+
+def calibrate(cases, regression, retriever, *, grid=THRESHOLD_GRID):
     def calibration_quality(thresholds):
         min_score, min_margin = thresholds
         summary, _ = measure(cases, min_score, min_margin)
-        return (
-            summary["answered_correct"] + summary["out_of_scope_rejected"],
-            -summary["wrong_answers"],
-            summary["answered_correct"],
-            -min_score,
-            -min_margin,
-        )
+        return (*answer_quality(summary), -min_score, -min_margin)
 
     eligible = [
         (min_score, min_margin)
-        for min_score, min_margin in product(*THRESHOLD_GRID[retriever])
+        for min_score, min_margin in product(*grid[retriever])
         if all(matches_replay(expected, ranked, min_score, min_margin) for expected, ranked in regression)
     ]
     if not eligible:
@@ -97,57 +109,118 @@ def calibrate(cases, regression, retriever):
     return max(eligible, key=calibration_quality)
 
 
+def fit_index(index, cases, replay_cases=(), *, grid=THRESHOLD_GRID):
+    development = [(case, index.rank(case["text"])) for case in cases]
+    regression = [(case["expected"], index.rank(case["text"])) for case in replay_cases]
+    method = "pinyin" if index.pinyin_assist else index.retriever
+    min_score, min_margin = calibrate(development, regression, method, grid=grid)
+    dev_summary, _ = measure(development, min_score, min_margin)
+    return {"min_score": min_score, "min_margin": min_margin, "development": dev_summary}
+
+
+def evaluate_index(index, cases, fitted, *, with_details):
+    test = [(case, index.rank(case["text"])) for case in cases]
+    test_summary, details = measure(test, fitted["min_score"], fitted["min_margin"])
+    default_summary, _ = measure(test, index.min_score, index.min_margin)
+    result = {
+        **fitted,
+        "test": test_summary,
+        "default_test": {
+            "min_score": index.min_score,
+            "min_margin": index.min_margin,
+            **default_summary,
+        },
+    }
+    if with_details:
+        result["test_details"] = details
+    return result
+
+
 def evaluate(entries, splits, replay_cases, segmenter, *, with_details=False):
     results = {}
-
-    for retriever in THRESHOLD_GRID:
+    for retriever in LEXICAL_RETRIEVERS:
         index = FaqIndex(entries, retriever=retriever, segmenter=segmenter)
-        development = [(case, index.rank(case["text"])) for case in splits["development"]]
-        test = [(case, index.rank(case["text"])) for case in splits["test"]]
-        regression = [(case["expected"], index.rank(case["text"])) for case in replay_cases]
-        min_score, min_margin = calibrate(development, regression, retriever)
-        dev_summary, _ = measure(development, min_score, min_margin)
-        test_summary, details = measure(test, min_score, min_margin)
-        default_summary, _ = measure(test, index.min_score, index.min_margin)
-        result = {
-            "min_score": min_score,
-            "min_margin": min_margin,
-            "development": dev_summary,
-            "test": test_summary,
-            "default_test": {
-                "min_score": index.min_score,
-                "min_margin": index.min_margin,
-                **default_summary,
-            },
-        }
-        if with_details:
-            result["test_details"] = details
-        results[retriever] = result
-
+        fitted = fit_index(index, splits["development"], replay_cases)
+        results[retriever] = evaluate_index(index, splits["test"], fitted, with_details=with_details)
     return results
+
+
+def fit_stage2(entries, development, pkuseg_model):
+    lexical = {}
+    for segmenter, retriever in LEXICAL_METHODS:
+        index = FaqIndex(entries, segmenter=segmenter, retriever=retriever, pkuseg_model=pkuseg_model)
+        lexical[(segmenter, retriever)] = (
+            index, fit_index(index, development, grid=STAGE2_GRID),
+        )
+
+    best_segmenter, best_retriever = max(
+        lexical,
+        key=lambda method: (
+            *answer_quality(lexical[method][1]["development"]),
+            lexical[method][1]["development"]["top1_correct"],
+        ),
+    )
+    best_key = f"{best_segmenter}/{best_retriever}"
+    _, best_fitted = lexical[(best_segmenter, best_retriever)]
+    edit = FaqIndex(entries, retriever="edit")
+    pinyin = FaqIndex(
+        entries, segmenter=best_segmenter, retriever=best_retriever, pinyin_assist=True,
+        pkuseg_model=pkuseg_model, lexical_min_score=best_fitted["min_score"],
+    )
+    methods = {f"{segmenter}/{retriever}": fitted for (segmenter, retriever), fitted in lexical.items()}
+    methods["edit"] = (edit, fit_index(edit, development, grid=STAGE2_GRID))
+    methods[f"{best_key}+pinyin"] = (pinyin, fit_index(pinyin, development, grid=STAGE2_GRID))
+    return best_key, methods
+
+
+def evaluate_stage2(entries, splits, pkuseg_model, *, with_details=False):
+    best_key, methods = fit_stage2(entries, splits["development"], pkuseg_model)
+    return {
+        "pinyin_base": best_key,
+        "results": {
+            name: evaluate_index(index, splits["test"], fitted, with_details=with_details)
+            for name, (index, fitted) in methods.items()
+        },
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--segmenter", choices=(*SEGMENTERS, "both"), default="builtin")
+    parser.add_argument("--segmenter", choices=("builtin", "jieba", "both", "stage2"), default="builtin")
+    parser.add_argument("--pkuseg-model", type=Path, help="本地 PKUSEG 医药模型目录")
+    parser.add_argument("--data", type=Path, help="阶段二自定义 development/test 问句 JSON")
+    parser.add_argument("--plan", action="store_true", help="仅列出阶段二对照配置")
     parser.add_argument("--details", action="store_true", help="同时输出每条留出问句的首选和状态")
     args = parser.parse_args()
-    entries = load_data("faq.json")
-    splits = load_data("faq_eval.json")
-    replay_cases = [
-        case for case in load_data("replay.json")["cases"] if case["expected"]["intent"] == "faq"
-    ]
-    validate_cases(entries, splits, replay_cases)
-    segmenters = SEGMENTERS if args.segmenter == "both" else (args.segmenter,)
+    stage2 = args.segmenter == "stage2"
+    if not stage2 and (args.plan or args.pkuseg_model or args.data):
+        parser.error("--plan、--pkuseg-model 和 --data 仅适用于 --segmenter stage2")
+    if args.plan:
+        methods = [f"{segmenter}/{retriever}" for segmenter, retriever in LEXICAL_METHODS]
+        print(json.dumps([*methods, "edit", "best_on_development+pinyin"], indent=2))
+        return
+    if stage2 and args.pkuseg_model is None:
+        parser.error("--segmenter stage2 需要通过 --pkuseg-model 指定医药模型目录")
+
     try:
-        results = {
-            segmenter: evaluate(entries, splits, replay_cases, segmenter, with_details=args.details)
-            for segmenter in segmenters
-        }
-    except ImportError as exc:
+        entries = load_data("faq.json")
+        splits = json.loads(args.data.read_text(encoding="utf-8-sig")) if args.data else load_data("faq_eval.json")
+        replay_cases = [
+            case for case in load_data("replay.json")["cases"] if case["expected"]["intent"] == "faq"
+        ]
+        validate_cases(entries, splits, replay_cases)
+        if stage2:
+            output = evaluate_stage2(entries, splits, args.pkuseg_model, with_details=args.details)
+        elif args.segmenter == "both":
+            output = {
+                segmenter: evaluate(entries, splits, replay_cases, segmenter, with_details=args.details)
+                for segmenter in ("builtin", "jieba")
+            }
+        else:
+            output = evaluate(entries, splits, replay_cases, args.segmenter, with_details=args.details)
+    except (ImportError, ValueError, OSError) as exc:
         parser.error(str(exc))
 
-    output = results if args.segmenter == "both" else results[args.segmenter]
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
 

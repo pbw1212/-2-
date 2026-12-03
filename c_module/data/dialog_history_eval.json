@@ -1,0 +1,22 @@
+[
+  {"id":"uncertain_duration","prefix":["我最近一直咳嗽。"],"previous_field":"duration","reply":"我记不清。","expected":{"duration":[null,"unknown"]}},
+  {"id":"uncertain_medication","prefix":["我咳嗽四天了。"],"previous_field":"current_medication","reply":"我记不清。","expected":{"current_medication":[null,"unknown"]}},
+  {"id":"uncertain_chief","prefix":["开始预问诊。"],"previous_field":"chief_complaint","reply":"我记不清。","expected":{"chief_complaint":[null,"unknown"]}},
+  {"id":"skip_duration","prefix":["这次就是胸口疼。"],"previous_field":"duration","reply":"先不说。","expected":{"duration":[null,"skipped"]}},
+  {"id":"skip_medication","prefix":["我这头痛三天了。"],"previous_field":"current_medication","reply":"先不说。","expected":{"current_medication":[null,"skipped"]}},
+  {"id":"short_duration_days","prefix":["就是觉得头晕。"],"previous_field":"duration","reply":"五天左右。","expected":{"duration":["五天","reported"]}},
+  {"id":"short_duration_weeks","prefix":["最近容易气短。"],"previous_field":"duration","reply":"差不多两个星期。","expected":{"duration":["两个星期","reported"]}},
+  {"id":"no_under_drug_question","prefix":["我胸闷两天。"],"previous_field":"current_medication","reply":"没有。","expected":{"current_medication":["没有","denied"]}},
+  {"id":"no_under_duration_question","prefix":["我有些心慌。"],"previous_field":"duration","reply":"没有。","expected":{}},
+  {"id":"negated_chief","prefix":["我要预问诊。"],"previous_field":"chief_complaint","reply":"没有咳嗽。","expected":{"chief_complaint":["咳嗽","denied"]}},
+  {"id":"correct_duration_under_drug_question","prefix":["我头晕两天了。"],"previous_field":"current_medication","reply":"不是两天，是四天。","expected":{"duration":["四天","reported"]}},
+  {"id":"correct_complaint_under_drug_question","prefix":["我咳嗽两天。"],"previous_field":"current_medication","reply":"不是咳嗽，是胸闷。","expected":{"chief_complaint":["胸闷","reported"]}},
+  {"id":"name_drug_without_ellipsis","prefix":["我喉咙痛一周了。"],"previous_field":"current_medication","reply":"昨天吃了布洛芬。","expected":{"current_medication":["布洛芬","reported"]}},
+  {"id":"deny_drug_without_ellipsis","prefix":["我嗓子疼两天了。"],"previous_field":"current_medication","reply":"这几天没吃药。","expected":{"current_medication":["没吃药","denied"]}},
+  {"id":"resume_duration_after_faq","prefix":["我头痛。","复诊签到去哪里？"],"previous_field":"duration","reply":"大概三天。","expected":{"duration":["三天","reported"]}},
+  {"id":"resume_medication_after_faq","prefix":["我胸闷一周了。","复诊要带什么？"],"previous_field":"current_medication","reply":"我记不清。","expected":{"current_medication":[null,"unknown"]}},
+  {"id":"long_uncertain_duration","prefix":["我最近恶心。"],"previous_field":"duration","reply":"记不清多久了。","expected":{"duration":[null,"unknown"]}},
+  {"id":"uncertain_drug_with_extra_words","prefix":["我腹痛一天了。"],"previous_field":"current_medication","reply":"吃过的药我忘了名字。","expected":{"current_medication":[null,"unknown"]}},
+  {"id":"unrelated_statement","prefix":["我头疼两周。"],"previous_field":"current_medication","reply":"我刚吃了面条。","expected":{}},
+  {"id":"explicit_duration_with_symptom","prefix":["我想预问诊。"],"previous_field":"chief_complaint","reply":"我发烧一天了。","expected":{"chief_complaint":["发烧","reported"],"duration":["一天","reported"]}}
+]

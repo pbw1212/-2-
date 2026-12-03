@@ -7,8 +7,8 @@ import sys
 from uuid import uuid4
 
 from .dialog import DialogService
-from .faq import RETRIEVERS, SEGMENTERS
-from .field_model import LocalFieldModel
+from .faq import add_faq_options
+from .field_model import LocalFieldModel, add_intent_options, intent_model_options
 from .nlu import make_event
 
 
@@ -113,8 +113,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", default=":memory:", help="local SQLite path")
     parser.add_argument("--reference-date", help="fixed YYYY-MM-DD reference date")
-    parser.add_argument("--retriever", choices=RETRIEVERS, default="tfidf")
-    parser.add_argument("--segmenter", choices=SEGMENTERS, default="builtin")
+    add_faq_options(parser)
+    add_intent_options(parser)
     parser.add_argument("--model-port", type=int, help="optional loopback llama-server port for fallback extraction")
     parser.add_argument("--model-timeout", type=float, default=5.0)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -126,11 +126,17 @@ def main():
     args = parser.parse_args()
     for stream in (sys.stdin, sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
+
+    def emit_intent_trace(event):
+        print(json.dumps(event, ensure_ascii=False), file=sys.stderr, flush=True)
+
     try:
         model = LocalFieldModel(args.model_port, timeout=args.model_timeout) if args.model_port is not None else None
         with DialogService(
             args.db, reference_date=args.reference_date, retriever=args.retriever, segmenter=args.segmenter,
             fallback_extractor=model.fallback if model else None,
+            pkuseg_model=args.pkuseg_model, pinyin_assist=args.pinyin_assist,
+            **intent_model_options(args, emit_intent_trace),
         ) as service:
             if args.command == "serve":
                 serve(service, sys.stdin)

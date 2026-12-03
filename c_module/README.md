@@ -29,13 +29,17 @@ python -B -m unittest discover -s c_module/tests -v
 python -m pip install -r a_module/requirements-stage2.txt -r c_module/requirements.txt scipy pypinyin
 python a_module/fetch_models.py --stage2
 python -B -m integration.stage2 --log stage2-wav.jsonl wav faq.wav symptoms.wav followup.wav
-python -B -m integration.stage2 --tts real --require-audio --log stage2-pi.jsonl mic --rate 16000 --channels 1
+python -B -m integration.stage2 --endpoint-config ./b_module/config/endpoint.json --tts real --require-audio --log stage2-pi.jsonl mic --rate 16000 --channels 1
 python -B -m pytest integration/tests/test_stage2_previsit.py -q
 ```
 
 WAV 模式每轮一个同采样率、同声道数的文件。可加 `--wake-wav` 使用同格式的唤醒录音，默认用模拟合成和播放器。麦克风模式依赖实际声卡，阵列模式填写实测采样率、声道和 `--array`。真实合成需提前按 E 的说明准备 Tacotron2 权重。
 
+整机入口的 `--endpoint-config` 接收与 A 独立入口相同的 JSON。将实际板端配置路径放在 `wav` 或 `mic` 子命令之前。复现 A 的长停顿回放可复制 `b_module/config/endpoint.json`，把 `strategies.adaptive_question.open` 和 `limits.max_wait_ms` 设为 2300。现场阈值按设备录音标定，日志的 `run.endpoint_config` 记录本次使用的配置路径。
+
 在 Windows 上，已用 A 的真实 Zipformer 对离线合成 WAV 完成唤醒和六轮判停。第五轮复述为“咳嗽、三天、没有吃药”，第六轮确认后库内只有一份摘要。C 从实际转写“复诊迁到去哪里”纠正了限定场景下的签到问法，也验证了“等会儿去哪儿签到”答复后继续用药补问。E 在这次回放中使用真实门控服务及模拟合成、模拟播放器。真实板载麦克风与扬声器的联调留待树莓派验收。
+
+同一段长停顿 WAV 在默认配置下转写为“我想约康复科”，C 继续追问日期。通过整机入口加载 2300 ms 的演示配置后，转写保留“下周四下午”，C 复述预约信息，第二轮识别“对”后保存模拟预约。
 
 ### 规则和小模型对照
 
@@ -51,6 +55,21 @@ python3 -B -m c_module.evaluate_previsit --model qwen3.5-0.8b 8080 --out qwen35.
 ```
 
 板端两个模型各用 Q4_0，固定线程、上下文长度、输出预算和测试集。记录 GGUF 文件校验值、llama.cpp 版本及板型。脚本记录探活后的请求延迟、有效格式数、无依据字段和超时。冷启动和进程峰值内存另从设备采集。权重需要预先放到板端本地路径。[llama.cpp 服务端说明](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) · [Qwen2.5-0.5B Q4_0 文件](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/main/qwen2.5-0.5b-instruct-q4_0.gguf) · [llama.cpp 维护方的 Qwen3.5-0.8B GGUF](https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/tree/main)
+
+### 可选意图辅助
+
+在当前预问诊追问为持续时间或用药，且本轮同时具有回答线索和疑问表达时，可请本地小模型区分 FAQ、预问诊回答与需要澄清。已明确的回答和流程插问直接由规则处理。建议的标签只影响这一步分流，字段仍由现有提取与保存流程处理。
+
+`--intent-model-port` 与字段兜底的 `--model-port` 分别配置，也可以指向同一个本地 llama.cpp 服务。仅传端口默认使用 `shadow`，记录建议并沿用规则结果。显式使用 `--intent-mode assist` 时，歧义轮才会采用通过校验的建议。超时、服务不可用或格式错误时按规则继续。
+
+```powershell
+python -B -m c_module.phase2 --intent-model-port 8080 replay-asr ./asr.jsonl
+python -B -m integration.stage2 --intent-model-port 8080 --intent-mode assist --log ./stage2-intent.jsonl wav ./symptoms.wav ./ambiguous-reply.wav
+```
+
+独立入口将意图诊断写到标准错误。整机入口将 `intent_decision` 记录和本轮协议事件一起输出。诊断包含会话、轮次、期望字段、规则意图、模型建议和选用意图。
+
+[意图路由实验记录](intent_routing_experiment.md)包含独立分类试测、冲突触发对照和实际 ASR 转写复测。
 
 ### 当前验收记录
 
@@ -108,7 +127,7 @@ Python 调用入口为 `from c_module.nlu import CModule`。启动时构造一�
 
 ## 数据与测试清单
 
-- `data/faq.json` 有 12 条自拟模拟流程 FAQ。每条包含标准问、三种口语问法、标准答和来源。索引按问法打分，同一条 FAQ 取最高分。
+- `data/faq.json` 有 26 条模拟流程 FAQ。每条包含标准问、口语变体、标准答和来源。索引按问法打分，同一条 FAQ 取最高分。
 - `data/slots.json` 是模拟科室、医生和时段的别名表。科室和医生 ID 需与 D 的模拟档案核对。
 - `data/replay.json` 是第一阶段的测试清单。每条样例记录转写、所需上下文和预期结果，可直接增加样例。正式评测应另留未用于编写规则和调阈值的问法。
 
@@ -137,6 +156,33 @@ python -B -m c_module.evaluate_faq --segmenter both --details
 ```
 
 代码联调时可用 `CModule(segmenter="jieba", retriever="tfidf")`。使用内置分词的运行入口只依赖 Python 标准库。
+
+## 阶段二 FAQ 检索对照
+
+三种文本表示各搭配 TF-IDF 余弦和 BM25。Jieba 沿用现有业务词表和低权重字符二元组，纯字符方案使用单字和相邻双字，PKUSEG 使用医药模型的分词结果。另有字符归一化编辑距离，以及开发集胜出的文字方案叠加带声调的拼音音节匹配。拼音使用加权倒数排名融合，文字排序权重较高。
+
+启动前先安装可选依赖，并把 [PKUSEG 官方医药模型](https://github.com/lancopku/pkuseg-python/releases/tag/v0.0.16) 的 `medicine.zip` 解压到本地。将含 `features.pkl` 和 `weights.npz` 的目录传给 `--pkuseg-model`。运行时从本地加载模型。
+
+```powershell
+python -m pip install -r c_module/requirements.txt "spacy-pkuseg==1.0.2" "pypinyin>=0.49.0"
+python -B -m c_module --segmenter char --retriever tfidf --case faq
+python -B -m c_module --segmenter char --retriever bm25 --pinyin-assist --case faq
+python -B -m c_module --segmenter pkuseg --pkuseg-model ./models/pkuseg-medicine --case faq
+python -B -m c_module --retriever edit --case faq
+```
+
+第二阶段对话入口 `c_module.phase2` 和整机入口 `integration.stage2` 也支持这些参数，放在 `demo`、`serve`、`wav` 或 `mic` 等子命令前。新方法的运行阈值暂用于功能验证，默认运行方案仍为内置分词加 TF-IDF。
+
+```powershell
+python -B -m c_module.evaluate_faq --segmenter stage2 --plan
+python -B -m c_module.evaluate_faq --segmenter stage2 --pkuseg-model ./models/pkuseg-medicine --data ./faq_eval.json --details
+```
+
+`--plan` 只列对照项。正式对照用同一问答库，以开发集校准阈值并选出拼音融合的文字基线，再用留出集统计首选命中、正确作答、误答和库外拒答。可用 `--data` 指定与 [现有样例](data/faq_eval.json) 同结构的 JSON。对照入口直接将问句交给检索器，跳过业务 NLU 的专项同音纠错规则。
+
+## 对话历史与 FAQ 复测
+
+[复测报告](retest_report.md) 汇总对话历史对照、口语 FAQ 与 ASR 转写结果，附数据、逐题结果和复跑命令。
 
 ## 课程原版问答
 

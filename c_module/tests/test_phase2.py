@@ -2,19 +2,24 @@ import json
 from pathlib import Path
 import sqlite3
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from c_module.dialog import DialogService
-from c_module.field_model import LocalFieldModel, validate_updates
+from c_module.field_model import LocalFieldModel, LocalIntentModel, validate_updates
 from c_module.nlu import make_event
 from e_module.events import validate_event
 
 
 class DialogTests(unittest.TestCase):
-    def setUp(self):
-        self.service = self.enterContext(DialogService(reference_date="2026-11-24", max_retries=1))
-        self.session = "case"
+    def begin(self, session="case", **options):
+        self.service = self.enterContext(DialogService(
+            reference_date="2026-11-24", max_retries=1, **options,
+        ))
+        self.session = session
         self.turn = self.service.start_session(self.session)[0]["turn_id"]
+
+    def setUp(self):
+        self.begin()
 
     def asr(self, text, turn=None, *, status="ok", session=None):
         return make_event("ASR_FINAL", session or self.session, turn or self.turn, {"status": status, "final_text": text})
@@ -86,6 +91,62 @@ class DialogTests(unittest.TestCase):
         summary = self.service.store.get(self.session)
         self.assertEqual(summary["fields"]["current_medication"]["status"], "denied")
 
+    def test_duration_unknown_is_an_answer_to_the_current_question(self):
+        self.assertEqual(self.ack(self.say("头晕。"))["expected_slot"], "duration")
+        next_context = self.ack(self.say("记不清多久了。"))
+        self.assertEqual(next_context["expected_slot"], "current_medication")
+        self.ack(self.say("先不说。"))
+        self.assertEqual(self.say("对")["payload"]["action"], "saved")
+        fields = self.service.store.get(self.session)["fields"]
+        self.assertEqual((fields["duration"]["value"], fields["duration"]["status"]), (None, "unknown"))
+
+    def test_medication_answers_do_not_get_sent_to_faq_or_invent_a_drug(self):
+        for i, (text, expected) in enumerate((
+            ("这几天没吃药。", ("没吃药", "denied")),
+            ("吃过的药我忘了名字。", (None, "unknown")),
+        )):
+            with self.subTest(text=text):
+                self.begin(f"med-{i}")
+                self.ack(self.say("我咳嗽两天了。"))
+                self.assertEqual(self.say(text)["payload"]["action"], "restate_confirm")
+                meds = self.service.sessions[self.session].fields["current_medication"]
+                self.assertEqual((meds.value, meds.status), expected)
+
+    def test_colloquial_registration_question_stays_a_faq(self):
+        reply = self.say("复诊得跑两个科，想一天都看完，这号咋挂？")
+        self.assertEqual(reply["payload"]["action"], "faq_answer")
+        self.assertIsNone(self.service.registration)
+
+    def test_intent_assist_preserves_an_explicit_faq_interruption(self):
+        classifier = Mock(return_value="previsit")
+        self.begin("mixed", intent_classifier=classifier, intent_mode="assist")
+        self.ack(self.say("我咳嗽两天了。"))
+        reply = self.say("我没吃药。复诊去哪儿签到？")
+        self.assertEqual(reply["payload"]["action"], "faq_resume_ask")
+        self.assertNotIn("current_medication", self.service.sessions[self.session].fields)
+        classifier.assert_not_called()
+
+    def test_intent_modes_and_unavailable_model_on_a_conflicting_turn(self):
+        for i, (mode, recommendation, action, route) in enumerate((
+            ("shadow", "previsit", "faq_resume_ask", "faq"),
+            ("assist", "previsit", "restate_confirm", "previsit"),
+            ("assist", "clarify", "clarify_intent", "clarify"),
+            ("assist", None, "faq_resume_ask", "faq"),
+        )):
+            with self.subTest(mode=mode, recommendation=recommendation):
+                classifier = Mock(return_value=recommendation)
+                trace = []
+                self.begin(f"intent-{i}", intent_classifier=classifier, intent_mode=mode, intent_observer=trace.append)
+                self.ack(self.say("我咳嗽两天了。"))
+                text = "我停了药，好几天了吧？"
+                self.assertEqual(self.say(text)["payload"]["action"], action)
+                classifier.assert_called_once()
+                self.assertEqual(classifier.call_args.args[0], text)
+                self.assertIn("用药", classifier.call_args.args[1])
+                item, = trace
+                self.assertEqual((item["model_route"], item["selected_route"]), (recommendation, route))
+                self.assertNotIn(text, json.dumps(item, ensure_ascii=False))
+
     def test_repeated_failure_closes_without_summary(self):
         original = self.say("我咳嗽两天。")
         retry, = self.service.handle(self.playback(original, "failed"))
@@ -147,6 +208,19 @@ class ModelOutputTests(unittest.TestCase):
         with patch.object(model, "_content", side_effect=TimeoutError):
             self.assertEqual(model.extract("一段时间了", "duration"), ({}, "timeout", 0))
             self.assertEqual(model.fallback("一段时间了", "duration", {}), {})
+
+    def test_intent_model_checks_labels_and_falls_back_on_timeout(self):
+        model = LocalIntentModel(8080)
+        for response, expected in (
+            ('{"intent":"previsit"}', "previsit"),
+            ('{"intent":"booking"}', None),
+            ('{"intent":"faq","fields":{}}', None),
+            ('[]', None),
+        ):
+            with self.subTest(response=response), patch.object(model, "complete", return_value=response):
+                self.assertEqual(model.classify("我记不清有几天了", "持续多久了？"), expected)
+        with patch.object(model, "complete", side_effect=TimeoutError):
+            self.assertIsNone(model.classify("我记不清有几天了", "持续多久了？"))
 
 
 if __name__ == "__main__":

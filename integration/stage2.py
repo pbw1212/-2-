@@ -17,8 +17,10 @@ from a_module.module_a.stage2.capture import CaptureFailure, CaptureFormat, disc
 from a_module.module_a.stage2.frontend import ArrayConfig, FrontendConfig
 from a_module.module_a.stage2.runtime import Stage2A
 from a_module.module_a.stage2.wake import TranscriptionWake
+from b_module.paths import load_config
 from c_module.dialog import DialogService
-from c_module.field_model import LocalFieldModel
+from c_module.faq import add_faq_options
+from c_module.field_model import LocalFieldModel, add_intent_options, intent_model_options
 from e_module.audio_player import MockAudioPlayer, create_default_player
 from e_module.config import DEFAULT_FAST_GL_ITERS
 from e_module.e_service import EModuleService
@@ -131,11 +133,14 @@ def main(argv=None):
     parser.add_argument("--asr-model", type=Path)
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--endpoint", default="adaptive_question")
+    parser.add_argument("--endpoint-config", type=Path, help="endpoint JSON configuration also used by A")
     parser.add_argument("--vad-dbfs", type=float, default=-45.0)
     parser.add_argument("--wake-word", default="你好助手")
     parser.add_argument("--array", type=Path)
     parser.add_argument("--reference-channel", type=int, default=0)
     parser.add_argument("--model-port", type=int)
+    add_faq_options(parser)
+    add_intent_options(parser)
     parser.add_argument("--tts", choices=("real", "mock"), default="mock")
     parser.add_argument("--player", choices=("auto", "mock"), default="auto")
     parser.add_argument("--playback-device")
@@ -158,8 +163,12 @@ def main(argv=None):
     if args.require_audio and (args.tts != "real" or args.player != "auto"):
         parser.error("--require-audio requires --tts real and --player auto")
 
-    from a_module.module_a.asr import DEFAULT_ASR_MODEL, Zipformer
+    try:
+        endpoint_config = load_config(str(args.endpoint_config)) if args.endpoint_config else None
+    except (OSError, ValueError, AttributeError) as exc:
+        parser.error(f"invalid endpoint configuration: {exc}")
 
+    from a_module.module_a.asr import DEFAULT_ASR_MODEL, Zipformer
     try:
         args.work_dir.mkdir(parents=True, exist_ok=True)
         with ExitStack() as stack:
@@ -176,6 +185,9 @@ def main(argv=None):
             dialogue = stack.enter_context(DialogService(
                 args.db or args.work_dir / "stage2.sqlite", reference_date=args.reference_date,
                 fallback_extractor=model.fallback if model else None,
+                retriever=args.retriever, segmenter=args.segmenter,
+                pkuseg_model=args.pkuseg_model, pinyin_assist=args.pinyin_assist,
+                **intent_model_options(args, emit),
             ))
             if args.command == "wav":
                 info = sf.info(args.wavs[0])
@@ -190,10 +202,11 @@ def main(argv=None):
             front = FrontendConfig(reference_channel=args.reference_channel, array=ArrayConfig.read(args.array) if args.array else None,
                                    locate=args.array is not None, beamform=args.array is not None)
             audio = Stage2A(recognizer, TranscriptionWake(recognizer, args.wake_word, args.vad_dbfs), fmt, front,
-                            endpoint=args.endpoint, vad_dbfs=args.vad_dbfs)
+                            endpoint=args.endpoint, endpoint_config=endpoint_config, vad_dbfs=args.vad_dbfs)
             coordinator = Stage2Coordinator(audio, dialogue, playback, emit)
             emit({"type": "run", "input": "wav_replay" if stream is None else "microphone", "asr": "zipformer",
                   "tts": args.tts, "playback": type(playback.player).__name__, "endpoint": args.endpoint,
+                  "endpoint_config": str(args.endpoint_config) if args.endpoint_config else None,
                   "rate": fmt.sample_rate, "channels": fmt.channels})
 
             if stream is None:

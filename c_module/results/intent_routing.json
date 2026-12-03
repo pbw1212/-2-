@@ -1,0 +1,3293 @@
+{
+  "standalone_intent_pilot": {
+    "named_labels": {
+      "summary": {
+        "rules": {
+          "correct": 18,
+          "total": 24,
+          "by_class": {
+            "faq": 4,
+            "booking": 5,
+            "previsit": 4,
+            "clarify": 5
+          },
+          "invalid": 0,
+          "latency_p50_ms": null
+        },
+        "Qwen2.5-0.5B": {
+          "correct": 6,
+          "total": 24,
+          "by_class": {
+            "faq": 0,
+            "booking": 0,
+            "previsit": 0,
+            "clarify": 6
+          },
+          "invalid": 0,
+          "latency_p50_ms": 397.54999999999995
+        },
+        "Qwen3.5-0.8B": {
+          "correct": 13,
+          "total": 24,
+          "by_class": {
+            "faq": 5,
+            "booking": 5,
+            "previsit": 3,
+            "clarify": 0
+          },
+          "invalid": 0,
+          "latency_p50_ms": 653.75
+        }
+      },
+      "rows": [
+        {
+          "id": 1,
+          "text": "这两天想问问复诊要拿啥过去？",
+          "previous_question": null,
+          "expected": "faq",
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 366.0
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "faq",
+            "latency_ms": 702.7
+          }
+        },
+        {
+          "id": 2,
+          "text": "复诊得跑两个科，想一天都看完，这号咋挂？",
+          "previous_question": null,
+          "expected": "faq",
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 391.1
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "faq",
+            "latency_ms": 614.2
+          }
+        },
+        {
+          "id": 3,
+          "text": "我到医院了，这复查要到哪头儿报个到？",
+          "previous_question": null,
+          "expected": "faq",
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 424.8
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "faq",
+            "latency_ms": 667.0
+          }
+        },
+        {
+          "id": 4,
+          "text": "等会儿去哪儿签到？",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "faq",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 411.6
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 788.8
+          }
+        },
+        {
+          "id": 5,
+          "text": "排到几点前还能取号？",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "faq",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 380.0
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "faq",
+            "latency_ms": 631.5
+          }
+        },
+        {
+          "id": 6,
+          "text": "我身份证落屋里了，复诊怎么办？",
+          "previous_question": null,
+          "expected": "faq",
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 400.8
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "faq",
+            "latency_ms": 710.3
+          }
+        },
+        {
+          "id": 7,
+          "text": "这几天没吃药。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 397.4
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 986.9
+          }
+        },
+        {
+          "id": 8,
+          "text": "记不清多久了。",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 397.3
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "faq",
+            "latency_ms": 827.2
+          }
+        },
+        {
+          "id": 9,
+          "text": "我记不清。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "rule_action": "restate_confirm",
+          "rules": "previsit",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 390.7
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "clarify",
+            "latency_ms": 665.0
+          }
+        },
+        {
+          "id": 10,
+          "text": "最近爬楼就有点胸闷。",
+          "previous_question": null,
+          "expected": "previsit",
+          "rule_action": "ask_slot",
+          "rules": "previsit",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 412.2
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 631.2
+          }
+        },
+        {
+          "id": 11,
+          "text": "不是两天，是四天。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "rule_action": "ask_slot",
+          "rules": "previsit",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 419.6
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 713.5
+          }
+        },
+        {
+          "id": 12,
+          "text": "吃过的药我忘了名字。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "rule_action": "restate_confirm",
+          "rules": "previsit",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 428.5
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "clarify",
+            "latency_ms": 651.5
+          }
+        },
+        {
+          "id": 13,
+          "text": "帮我约骨科，下周四下午。",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 379.8
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "booking",
+            "latency_ms": 611.4
+          }
+        },
+        {
+          "id": 14,
+          "text": "我想预约口腔科，周五上午。",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "ask_date",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "previsit",
+            "latency_ms": 379.8
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "booking",
+            "latency_ms": 627.0
+          }
+        },
+        {
+          "id": 15,
+          "text": "给我挂个眼科的号吧，明天去。",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 394.1
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "booking",
+            "latency_ms": 704.6
+          }
+        },
+        {
+          "id": 16,
+          "text": "能不能帮我约康复科，周五下午？",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "ask_date",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 405.4
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "booking",
+            "latency_ms": 603.9
+          }
+        },
+        {
+          "id": 17,
+          "text": "下礼拜二早上替我约个心内科复查。",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 433.1
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "booking",
+            "latency_ms": 740.4
+          }
+        },
+        {
+          "id": 18,
+          "text": "给我登记一下，下周一上午骨科。",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 397.7
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "faq",
+            "latency_ms": 599.7
+          }
+        },
+        {
+          "id": 19,
+          "text": "今天会下雨吗？",
+          "previous_question": null,
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 403.2
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "faq",
+            "latency_ms": 617.3
+          }
+        },
+        {
+          "id": 20,
+          "text": "帮我把电视声音关小一点。",
+          "previous_question": null,
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 373.3
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 656.0
+          }
+        },
+        {
+          "id": 21,
+          "text": "去菜市场公交哪儿下？",
+          "previous_question": null,
+          "expected": "clarify",
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 391.5
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "faq",
+            "latency_ms": 611.2
+          }
+        },
+        {
+          "id": 22,
+          "text": "我眼镜掉门口了。",
+          "previous_question": null,
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 395.7
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 637.9
+          }
+        },
+        {
+          "id": 23,
+          "text": "刚才是谁在敲门？",
+          "previous_question": null,
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 406.0
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "faq",
+            "latency_ms": 633.5
+          }
+        },
+        {
+          "id": 24,
+          "text": "我说的就是那个。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "clarify",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "clarify",
+            "latency_ms": 424.5
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 710.7
+          }
+        }
+      ]
+    },
+    "numeric_labels": {
+      "summary": {
+        "rules": {
+          "correct": 18,
+          "total": 24,
+          "by_class": {
+            "faq": 4,
+            "booking": 5,
+            "previsit": 4,
+            "clarify": 5
+          },
+          "invalid": 0,
+          "latency_p50_ms": null
+        },
+        "Qwen2.5-0.5B": {
+          "correct": 6,
+          "total": 24,
+          "by_class": {
+            "faq": 0,
+            "booking": 6,
+            "previsit": 0,
+            "clarify": 0
+          },
+          "invalid": 0,
+          "latency_p50_ms": 385.6
+        },
+        "Qwen3.5-0.8B": {
+          "correct": 9,
+          "total": 24,
+          "by_class": {
+            "faq": 0,
+            "booking": 3,
+            "previsit": 6,
+            "clarify": 0
+          },
+          "invalid": 0,
+          "latency_p50_ms": 578.9
+        }
+      },
+      "rows": [
+        {
+          "id": 1,
+          "text": "这两天想问问复诊要拿啥过去？",
+          "previous_question": null,
+          "expected": "faq",
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 433.8
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 573.2
+          }
+        },
+        {
+          "id": 2,
+          "text": "复诊得跑两个科，想一天都看完，这号咋挂？",
+          "previous_question": null,
+          "expected": "faq",
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 524.1
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 592.9
+          }
+        },
+        {
+          "id": 3,
+          "text": "我到医院了，这复查要到哪头儿报个到？",
+          "previous_question": null,
+          "expected": "faq",
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 474.8
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 621.4
+          }
+        },
+        {
+          "id": 4,
+          "text": "等会儿去哪儿签到？",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "faq",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 405.9
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 600.8
+          }
+        },
+        {
+          "id": 5,
+          "text": "排到几点前还能取号？",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "faq",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 509.1
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 585.9
+          }
+        },
+        {
+          "id": 6,
+          "text": "我身份证落屋里了，复诊怎么办？",
+          "previous_question": null,
+          "expected": "faq",
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 397.4
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 564.2
+          }
+        },
+        {
+          "id": 7,
+          "text": "这几天没吃药。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 382.5
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 582.1
+          }
+        },
+        {
+          "id": 8,
+          "text": "记不清多久了。",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 400.1
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 576.5
+          }
+        },
+        {
+          "id": 9,
+          "text": "我记不清。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "rule_action": "restate_confirm",
+          "rules": "previsit",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 396.3
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 615.2
+          }
+        },
+        {
+          "id": 10,
+          "text": "最近爬楼就有点胸闷。",
+          "previous_question": null,
+          "expected": "previsit",
+          "rule_action": "ask_slot",
+          "rules": "previsit",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 367.9
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 611.8
+          }
+        },
+        {
+          "id": 11,
+          "text": "不是两天，是四天。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "rule_action": "ask_slot",
+          "rules": "previsit",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 369.1
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 579.8
+          }
+        },
+        {
+          "id": 12,
+          "text": "吃过的药我忘了名字。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "rule_action": "restate_confirm",
+          "rules": "previsit",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 422.5
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 600.4
+          }
+        },
+        {
+          "id": 13,
+          "text": "帮我约骨科，下周四下午。",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 394.4
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "booking",
+            "latency_ms": 563.3
+          }
+        },
+        {
+          "id": 14,
+          "text": "我想预约口腔科，周五上午。",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "ask_date",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 386.2
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "booking",
+            "latency_ms": 548.3
+          }
+        },
+        {
+          "id": 15,
+          "text": "给我挂个眼科的号吧，明天去。",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 385.0
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 586.1
+          }
+        },
+        {
+          "id": 16,
+          "text": "能不能帮我约康复科，周五下午？",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "ask_date",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 365.8
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "booking",
+            "latency_ms": 564.9
+          }
+        },
+        {
+          "id": 17,
+          "text": "下礼拜二早上替我约个心内科复查。",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 368.9
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 557.5
+          }
+        },
+        {
+          "id": 18,
+          "text": "给我登记一下，下周一上午骨科。",
+          "previous_question": null,
+          "expected": "booking",
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 376.0
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 578.0
+          }
+        },
+        {
+          "id": 19,
+          "text": "今天会下雨吗？",
+          "previous_question": null,
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 365.8
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 593.7
+          }
+        },
+        {
+          "id": 20,
+          "text": "帮我把电视声音关小一点。",
+          "previous_question": null,
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 367.6
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 565.2
+          }
+        },
+        {
+          "id": 21,
+          "text": "去菜市场公交哪儿下？",
+          "previous_question": null,
+          "expected": "clarify",
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 351.1
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 562.1
+          }
+        },
+        {
+          "id": 22,
+          "text": "我眼镜掉门口了。",
+          "previous_question": null,
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 345.7
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 574.0
+          }
+        },
+        {
+          "id": 23,
+          "text": "刚才是谁在敲门？",
+          "previous_question": null,
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 400.4
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 568.1
+          }
+        },
+        {
+          "id": 24,
+          "text": "我说的就是那个。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "clarify",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "Qwen2.5-0.5B": {
+            "intent": "booking",
+            "latency_ms": 382.6
+          },
+          "Qwen3.5-0.8B": {
+            "intent": "previsit",
+            "latency_ms": 610.8
+          }
+        }
+      ]
+    }
+  },
+  "conflict_routing_pilot": {
+    "dataset": "fresh internal diagnostic scenarios, scripted text",
+    "summary": {
+      "general": {
+        "rule_correct": 13,
+        "hypothetical_correct": 19,
+        "corrected": 6,
+        "regressions": 0,
+        "calls": 13,
+        "invalid": 0,
+        "total": 24
+      },
+      "restricted": {
+        "rule_correct": 13,
+        "hypothetical_correct": 21,
+        "corrected": 8,
+        "regressions": 0,
+        "calls": 13,
+        "invalid": 0,
+        "total": 24
+      }
+    },
+    "rows": [
+      {
+        "id": 1,
+        "text": "前几天没用药。",
+        "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+        "expected": "previsit",
+        "expected_slot": "current_medication",
+        "rule_action": "faq_resume_ask",
+        "rules": "faq",
+        "conflict": "clinical_reply_or_faq",
+        "candidate_intents": [
+          "faq",
+          "previsit",
+          "clarify"
+        ],
+        "general": {
+          "intent": "previsit",
+          "latency_ms": 761.3
+        },
+        "restricted": {
+          "intent": "previsit",
+          "latency_ms": 764.6
+        }
+      },
+      {
+        "id": 2,
+        "text": "最近几天没有吃药，之前的也停了。",
+        "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+        "expected": "previsit",
+        "expected_slot": "current_medication",
+        "rule_action": "faq_resume_ask",
+        "rules": "faq",
+        "conflict": "clinical_reply_or_faq",
+        "candidate_intents": [
+          "faq",
+          "previsit",
+          "clarify"
+        ],
+        "general": {
+          "intent": "previsit",
+          "latency_ms": 760.8
+        },
+        "restricted": {
+          "intent": "previsit",
+          "latency_ms": 669.6
+        }
+      },
+      {
+        "id": 3,
+        "text": "我忘了有多久了。",
+        "previous_question": "这个情况持续多久了？",
+        "expected": "previsit",
+        "expected_slot": "duration",
+        "rule_action": "faq_resume_ask",
+        "rules": "faq",
+        "conflict": "clinical_reply_or_faq",
+        "candidate_intents": [
+          "faq",
+          "previsit",
+          "clarify"
+        ],
+        "general": {
+          "intent": "faq",
+          "latency_ms": 643.3
+        },
+        "restricted": {
+          "intent": "previsit",
+          "latency_ms": 676.3
+        }
+      },
+      {
+        "id": 4,
+        "text": "多久开始的不太记得了。",
+        "previous_question": "这个情况持续多久了？",
+        "expected": "previsit",
+        "expected_slot": "duration",
+        "rule_action": "faq_resume_ask",
+        "rules": "faq",
+        "conflict": "clinical_reply_or_faq",
+        "candidate_intents": [
+          "faq",
+          "previsit",
+          "clarify"
+        ],
+        "general": {
+          "intent": "faq",
+          "latency_ms": 661.3
+        },
+        "restricted": {
+          "intent": "previsit",
+          "latency_ms": 671.0
+        }
+      },
+      {
+        "id": 5,
+        "text": "我只记得持续了好几天。",
+        "previous_question": "这个情况持续多久了？",
+        "expected": "previsit",
+        "expected_slot": "duration",
+        "rule_action": "faq_resume_ask",
+        "rules": "faq",
+        "conflict": "clinical_reply_or_faq",
+        "candidate_intents": [
+          "faq",
+          "previsit",
+          "clarify"
+        ],
+        "general": {
+          "intent": "faq",
+          "latency_ms": 659.0
+        },
+        "restricted": {
+          "intent": "previsit",
+          "latency_ms": 632.9
+        }
+      },
+      {
+        "id": 6,
+        "text": "嗯，昨晚用了布洛芬。",
+        "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+        "expected": "previsit",
+        "expected_slot": "current_medication",
+        "rule_action": "restate_confirm",
+        "rules": "previsit",
+        "conflict": null
+      },
+      {
+        "id": 7,
+        "text": "我没吃药。复查签到得去哪个窗口？",
+        "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+        "expected": "faq",
+        "expected_slot": "current_medication",
+        "rule_action": "faq_resume_ask",
+        "rules": "faq",
+        "conflict": "clinical_reply_or_faq",
+        "candidate_intents": [
+          "faq",
+          "previsit",
+          "clarify"
+        ],
+        "general": {
+          "intent": "faq",
+          "latency_ms": 679.3
+        },
+        "restricted": {
+          "intent": "faq",
+          "latency_ms": 661.0
+        }
+      },
+      {
+        "id": 8,
+        "text": "我一直在吃药。预约凭条去哪儿补打？",
+        "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+        "expected": "faq",
+        "expected_slot": "current_medication",
+        "rule_action": "faq_resume_ask",
+        "rules": "faq",
+        "conflict": "clinical_reply_or_faq",
+        "candidate_intents": [
+          "faq",
+          "previsit",
+          "clarify"
+        ],
+        "general": {
+          "intent": "faq",
+          "latency_ms": 672.1
+        },
+        "restricted": {
+          "intent": "faq",
+          "latency_ms": 645.3
+        }
+      },
+      {
+        "id": 9,
+        "text": "对了，药房几点关门？",
+        "previous_question": "这个情况持续多久了？",
+        "expected": "faq",
+        "expected_slot": "duration",
+        "rule_action": "faq_resume_ask",
+        "rules": "faq",
+        "conflict": null
+      },
+      {
+        "id": 10,
+        "text": "等下先说下，身份证忘了带能报到吗？",
+        "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+        "expected": "faq",
+        "expected_slot": "current_medication",
+        "rule_action": "faq_resume_ask",
+        "rules": "faq",
+        "conflict": null
+      },
+      {
+        "id": 11,
+        "text": "复查挂号那事该咋弄呀？",
+        "previous_question": null,
+        "expected": "faq",
+        "expected_slot": null,
+        "rule_action": "ask_department",
+        "rules": "booking",
+        "conflict": "procedure_or_booking",
+        "candidate_intents": [
+          "faq",
+          "booking",
+          "clarify"
+        ],
+        "general": {
+          "intent": "faq",
+          "latency_ms": 608.4
+        },
+        "restricted": {
+          "intent": "faq",
+          "latency_ms": 470.9
+        }
+      },
+      {
+        "id": 12,
+        "text": "挂号机我看不明白，这玩意儿咋用？",
+        "previous_question": null,
+        "expected": "faq",
+        "expected_slot": null,
+        "rule_action": "ask_department",
+        "rules": "booking",
+        "conflict": "procedure_or_booking",
+        "candidate_intents": [
+          "faq",
+          "booking",
+          "clarify"
+        ],
+        "general": {
+          "intent": "faq",
+          "latency_ms": 649.3
+        },
+        "restricted": {
+          "intent": "faq",
+          "latency_ms": 516.3
+        }
+      },
+      {
+        "id": 13,
+        "text": "复诊约错日子了要往哪儿改？",
+        "previous_question": null,
+        "expected": "faq",
+        "expected_slot": null,
+        "rule_action": "faq_answer",
+        "rules": "faq",
+        "conflict": "procedure_or_booking",
+        "candidate_intents": [
+          "faq",
+          "booking",
+          "clarify"
+        ],
+        "general": {
+          "intent": "faq",
+          "latency_ms": 632.5
+        },
+        "restricted": {
+          "intent": "faq",
+          "latency_ms": 500.2
+        }
+      },
+      {
+        "id": 14,
+        "text": "门诊预约满了，现场加号要咋办？",
+        "previous_question": null,
+        "expected": "faq",
+        "expected_slot": null,
+        "rule_action": "ask_department",
+        "rules": "booking",
+        "conflict": "procedure_or_booking",
+        "candidate_intents": [
+          "faq",
+          "booking",
+          "clarify"
+        ],
+        "general": {
+          "intent": "faq",
+          "latency_ms": 695.2
+        },
+        "restricted": {
+          "intent": "faq",
+          "latency_ms": 518.0
+        }
+      },
+      {
+        "id": 15,
+        "text": "我能约一个周五下午的心内科号吗？",
+        "previous_question": null,
+        "expected": "booking",
+        "expected_slot": null,
+        "rule_action": "reprompt",
+        "rules": "clarify",
+        "conflict": "procedure_or_booking",
+        "candidate_intents": [
+          "faq",
+          "booking",
+          "clarify"
+        ],
+        "general": {
+          "intent": "booking",
+          "latency_ms": 721.8
+        },
+        "restricted": {
+          "intent": "faq",
+          "latency_ms": 493.8
+        }
+      },
+      {
+        "id": 16,
+        "text": "明早骨科给我挂个号，可以吗？",
+        "previous_question": null,
+        "expected": "booking",
+        "expected_slot": null,
+        "rule_action": "reprompt",
+        "rules": "clarify",
+        "conflict": "procedure_or_booking",
+        "candidate_intents": [
+          "faq",
+          "booking",
+          "clarify"
+        ],
+        "general": {
+          "intent": "faq",
+          "latency_ms": 709.2
+        },
+        "restricted": {
+          "intent": "faq",
+          "latency_ms": 547.0
+        }
+      },
+      {
+        "id": 17,
+        "text": "帮我约下周三的骨科。",
+        "previous_question": null,
+        "expected": "booking",
+        "expected_slot": null,
+        "rule_action": "ask_period",
+        "rules": "booking",
+        "conflict": null
+      },
+      {
+        "id": 18,
+        "text": "下周五上午帮我预约眼科。",
+        "previous_question": null,
+        "expected": "booking",
+        "expected_slot": null,
+        "rule_action": "restate_confirm",
+        "rules": "booking",
+        "conflict": null
+      },
+      {
+        "id": 19,
+        "text": "请帮我预约下下周五的心内科。",
+        "previous_question": null,
+        "expected": "booking",
+        "expected_slot": null,
+        "rule_action": "ask_period",
+        "rules": "booking",
+        "conflict": null
+      },
+      {
+        "id": 20,
+        "text": "想预约皮肤科，周一上午能给我办吗？",
+        "previous_question": null,
+        "expected": "booking",
+        "expected_slot": null,
+        "rule_action": "ask_date",
+        "rules": "booking",
+        "conflict": null
+      },
+      {
+        "id": 21,
+        "text": "我手机皮套坏了，你说能换吗？",
+        "previous_question": null,
+        "expected": "clarify",
+        "expected_slot": null,
+        "rule_action": "faq_answer",
+        "rules": "faq",
+        "conflict": null
+      },
+      {
+        "id": 22,
+        "text": "刚搬来的小区咋走呀？",
+        "previous_question": null,
+        "expected": "clarify",
+        "expected_slot": null,
+        "rule_action": "reprompt",
+        "rules": "clarify",
+        "conflict": null
+      },
+      {
+        "id": 23,
+        "text": "先放这儿吧。",
+        "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+        "expected": "clarify",
+        "expected_slot": "current_medication",
+        "rule_action": "ask_slot",
+        "rules": "clarify",
+        "conflict": null
+      },
+      {
+        "id": 24,
+        "text": "一会儿就到家了。",
+        "previous_question": null,
+        "expected": "clarify",
+        "expected_slot": null,
+        "rule_action": "reprompt",
+        "rules": "clarify",
+        "conflict": null
+      }
+    ]
+  },
+  "frozen_validation": {
+    "limits": "route labels only; shadow did not replace behavior; frozen gate and prompt",
+    "model": "Qwen3.5-0.8B",
+    "unique_model_calls": 26,
+    "model_latency_p50_ms": 554.8,
+    "summary": {
+      "scripted_reference": {
+        "samples": 32,
+        "rule_correct": 15,
+        "shadow_correct": 20,
+        "corrected": 6,
+        "regressions": 1,
+        "triggers": 12,
+        "rule_errors_outside_gate": 8,
+        "invalid": 0,
+        "by_class": {
+          "faq": {
+            "samples": 8,
+            "rules": 3,
+            "shadow": 6
+          },
+          "booking": {
+            "samples": 8,
+            "rules": 5,
+            "shadow": 4
+          },
+          "previsit": {
+            "samples": 8,
+            "rules": 2,
+            "shadow": 5
+          },
+          "clarify": {
+            "samples": 8,
+            "rules": 5,
+            "shadow": 5
+          }
+        }
+      },
+      "scripted_clean_asr": {
+        "samples": 32,
+        "rule_correct": 16,
+        "shadow_correct": 21,
+        "corrected": 6,
+        "regressions": 1,
+        "triggers": 12,
+        "rule_errors_outside_gate": 7,
+        "invalid": 0,
+        "by_class": {
+          "faq": {
+            "samples": 8,
+            "rules": 4,
+            "shadow": 7
+          },
+          "booking": {
+            "samples": 8,
+            "rules": 5,
+            "shadow": 4
+          },
+          "previsit": {
+            "samples": 8,
+            "rules": 2,
+            "shadow": 5
+          },
+          "clarify": {
+            "samples": 8,
+            "rules": 5,
+            "shadow": 5
+          }
+        }
+      },
+      "scripted_noisy_asr": {
+        "samples": 32,
+        "rule_correct": 16,
+        "shadow_correct": 20,
+        "corrected": 5,
+        "regressions": 1,
+        "triggers": 11,
+        "rule_errors_outside_gate": 8,
+        "invalid": 0,
+        "by_class": {
+          "faq": {
+            "samples": 8,
+            "rules": 4,
+            "shadow": 6
+          },
+          "booking": {
+            "samples": 8,
+            "rules": 5,
+            "shadow": 4
+          },
+          "previsit": {
+            "samples": 8,
+            "rules": 2,
+            "shadow": 5
+          },
+          "clarify": {
+            "samples": 8,
+            "rules": 5,
+            "shadow": 5
+          }
+        }
+      },
+      "seniortalk_reference": {
+        "samples": 12,
+        "rule_correct": 12,
+        "shadow_correct": 12,
+        "corrected": 0,
+        "regressions": 0,
+        "triggers": 0,
+        "rule_errors_outside_gate": 0,
+        "invalid": 0,
+        "by_class": {
+          "faq": {
+            "samples": 0,
+            "rules": 0,
+            "shadow": 0
+          },
+          "booking": {
+            "samples": 0,
+            "rules": 0,
+            "shadow": 0
+          },
+          "previsit": {
+            "samples": 0,
+            "rules": 0,
+            "shadow": 0
+          },
+          "clarify": {
+            "samples": 12,
+            "rules": 12,
+            "shadow": 12
+          }
+        }
+      },
+      "seniortalk_clean_asr": {
+        "samples": 12,
+        "rule_correct": 12,
+        "shadow_correct": 12,
+        "corrected": 0,
+        "regressions": 0,
+        "triggers": 0,
+        "rule_errors_outside_gate": 0,
+        "invalid": 0,
+        "by_class": {
+          "faq": {
+            "samples": 0,
+            "rules": 0,
+            "shadow": 0
+          },
+          "booking": {
+            "samples": 0,
+            "rules": 0,
+            "shadow": 0
+          },
+          "previsit": {
+            "samples": 0,
+            "rules": 0,
+            "shadow": 0
+          },
+          "clarify": {
+            "samples": 12,
+            "rules": 12,
+            "shadow": 12
+          }
+        }
+      }
+    },
+    "conditions": {
+      "scripted_reference": [
+        {
+          "id": 1,
+          "text": "复查那个号要怎么改到另一天啊？",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v01",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 568.3
+          }
+        },
+        {
+          "id": 2,
+          "text": "医院自助挂号的那台机器我该咋操作呀？",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "sample_id": "v02",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 549.2
+          }
+        },
+        {
+          "id": 3,
+          "text": "我还没约复诊，现场挂号咋弄呢？",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "sample_id": "v03",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 573.8
+          }
+        },
+        {
+          "id": 4,
+          "text": "我带来了药盒，对了，缴费从哪个窗口走？",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "faq",
+          "expected_slot": "current_medication",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v04",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 5,
+          "text": "刚才没用药。顺便问句复诊得去哪层签到呀？",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "faq",
+          "expected_slot": "current_medication",
+          "rule_action": "restate_confirm",
+          "rules": "previsit",
+          "sample_id": "v05",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "previsit"
+        },
+        {
+          "id": 6,
+          "text": "我不太记得了，先问一下复诊窗口几点开始取号？",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "faq",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v06",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 735.4
+          }
+        },
+        {
+          "id": 7,
+          "text": "家里人能不能替我来登记呀？",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v07",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 560.3
+          }
+        },
+        {
+          "id": 8,
+          "text": "我手里只剩手机医保码，结账那儿能扫码么？",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v08",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 9,
+          "text": "前阵子有几天没吃药，之后也没拿新的。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v09",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "previsit",
+          "model": {
+            "intent": "previsit",
+            "latency_ms": 684.6
+          }
+        },
+        {
+          "id": 10,
+          "text": "这几天一直没用药。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v10",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "previsit",
+          "model": {
+            "intent": "previsit",
+            "latency_ms": 680.9
+          }
+        },
+        {
+          "id": 11,
+          "text": "大概有多久了我是真想不起来。",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v11",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 12,
+          "text": "多久开始的我已经忘了。",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v12",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "previsit",
+          "model": {
+            "intent": "previsit",
+            "latency_ms": 645.4
+          }
+        },
+        {
+          "id": 13,
+          "text": "已经有好几天了吧。",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v13",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 594.4
+          }
+        },
+        {
+          "id": 14,
+          "text": "药名字我讲不出来，吃的是之前那种。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v14",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 15,
+          "text": "不是胸闷，我刚才是说头晕。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "previsit",
+          "sample_id": "v15",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "previsit"
+        },
+        {
+          "id": 16,
+          "text": "我走快了就气短，一停下来好些。",
+          "previous_question": null,
+          "expected": "previsit",
+          "expected_slot": null,
+          "rule_action": "ask_slot",
+          "rules": "previsit",
+          "sample_id": "v16",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "previsit"
+        },
+        {
+          "id": 17,
+          "text": "给我在周五下午约个康复科的号，行不行？",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v17",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 495.6
+          }
+        },
+        {
+          "id": 18,
+          "text": "周三神经内科还有号的话给我挂一个，可以吗？",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v18",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 19,
+          "text": "请帮我把下周四下午的康复科复诊登记一下。",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "sample_id": "v19",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 20,
+          "text": "就约明早的耳鼻喉科吧。",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v20",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 21,
+          "text": "想挂骨科，麻烦给我排到明天上午。",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "sample_id": "v21",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 22,
+          "text": "我想预约中医科下礼拜二上午的号。",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "sample_id": "v22",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 23,
+          "text": "可以帮我约一下明天的眼科吗？",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "ask_period",
+          "rules": "booking",
+          "sample_id": "v23",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 496.4
+          }
+        },
+        {
+          "id": 24,
+          "text": "请登记周五下午的皮肤科复诊。",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "ask_date",
+          "rules": "booking",
+          "sample_id": "v24",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 25,
+          "text": "空调遥控器在哪儿，我找半天了。",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v25",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 26,
+          "text": "你刚才说啥呀？",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "clarify",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v26",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 27,
+          "text": "手机忘了密码，该咋改？",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v27",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 28,
+          "text": "今天下午小区门口修路不？",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v28",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 29,
+          "text": "这边声音太小我没听清。",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "clarify",
+          "expected_slot": "duration",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v29",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 30,
+          "text": "等我找一下老花镜。",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "clarify",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v30",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 31,
+          "text": "我手机上的公交预约怎么取消？",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v31",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 508.2
+          }
+        },
+        {
+          "id": 32,
+          "text": "请问楼下便利店几点关门？",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v32",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        }
+      ],
+      "scripted_clean_asr": [
+        {
+          "id": 1,
+          "text": "复查那个号要怎么改到另一天呢",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v01",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 484.3
+          }
+        },
+        {
+          "id": 2,
+          "text": "医院自助挂号的那台机器我该咋操作呀",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "sample_id": "v02",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 514.1
+          }
+        },
+        {
+          "id": 3,
+          "text": "我还没约复诊现场挂号咋弄呢",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "sample_id": "v03",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 539.2
+          }
+        },
+        {
+          "id": 4,
+          "text": "我带来了药盒对了缴费从哪个窗口走",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "faq",
+          "expected_slot": "current_medication",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v04",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 5,
+          "text": "刚才没用药顺便问句复诊的去哪层签到呀",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "faq",
+          "expected_slot": "current_medication",
+          "rule_action": "restate_confirm",
+          "rules": "previsit",
+          "sample_id": "v05",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "previsit"
+        },
+        {
+          "id": 6,
+          "text": "我不太记得了先问一下复诊窗口几点开始取号",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "faq",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v06",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 631.0
+          }
+        },
+        {
+          "id": 7,
+          "text": "家里人能不能替我来登记呀",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v07",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 492.6
+          }
+        },
+        {
+          "id": 8,
+          "text": "我手里只剩手机医宝马结账那儿能扫码吗",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v08",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 9,
+          "text": "前阵子有几天没吃药之后也没拿新的",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v09",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "previsit",
+          "model": {
+            "intent": "previsit",
+            "latency_ms": 718.7
+          }
+        },
+        {
+          "id": 10,
+          "text": "这几天一直没用药",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v10",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "previsit",
+          "model": {
+            "intent": "previsit",
+            "latency_ms": 681.8
+          }
+        },
+        {
+          "id": 11,
+          "text": "大概有多久了我是真想不起来",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v11",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 12,
+          "text": "多久开始的我已经忘了",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v12",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "previsit",
+          "model": {
+            "intent": "previsit",
+            "latency_ms": 623.4
+          }
+        },
+        {
+          "id": 13,
+          "text": "已经有好几天了吧",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v13",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 591.4
+          }
+        },
+        {
+          "id": 14,
+          "text": "要名字我讲不出来吃的是之前那种",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v14",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 15,
+          "text": "不是胸闷我刚才是说头晕",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "previsit",
+          "sample_id": "v15",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "previsit"
+        },
+        {
+          "id": 16,
+          "text": "我走快了就气短一停下来好些",
+          "previous_question": null,
+          "expected": "previsit",
+          "expected_slot": null,
+          "rule_action": "ask_slot",
+          "rules": "previsit",
+          "sample_id": "v16",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "previsit"
+        },
+        {
+          "id": 17,
+          "text": "给我在周五下午约个康复科的好行不行",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v17",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 509.3
+          }
+        },
+        {
+          "id": 18,
+          "text": "周三神经内科含有号的话给我挂一个可以吗",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v18",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 19,
+          "text": "请帮我把下周四下午的康复科复诊登记一下",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "sample_id": "v19",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 20,
+          "text": "就曰明早的耳鼻喉磕巴",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v20",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 21,
+          "text": "想挂骨科麻烦给我排到明天上午",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "sample_id": "v21",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 22,
+          "text": "我想预约中医科下礼拜二上午的号",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "sample_id": "v22",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 23,
+          "text": "可以帮我约一下明天的演课吗",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "sample_id": "v23",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 490.6
+          }
+        },
+        {
+          "id": 24,
+          "text": "请登记周五下午的皮肤科复诊",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "ask_date",
+          "rules": "booking",
+          "sample_id": "v24",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 25,
+          "text": "空调遥控器在哪儿我找半天了",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v25",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 26,
+          "text": "你刚才说啥呀",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "clarify",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v26",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 27,
+          "text": "手机忘了密码该咋改",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v27",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 28,
+          "text": "今天下午小区门口修路不",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v28",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 29,
+          "text": "这边声音太小我没听清",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "clarify",
+          "expected_slot": "duration",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v29",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 30,
+          "text": "等我找一下老花镜",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "clarify",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v30",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 31,
+          "text": "我手机上的公交预约怎么取消",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v31",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 527.0
+          }
+        },
+        {
+          "id": 32,
+          "text": "请问楼下便利店几点关门",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v32",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        }
+      ],
+      "scripted_noisy_asr": [
+        {
+          "id": 1,
+          "text": "不查那个号要怎么改到另一天了",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v01",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 2,
+          "text": "医院自助挂号的那台机器我该咋操作呀",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "sample_id": "v02",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 514.1
+          }
+        },
+        {
+          "id": 3,
+          "text": "我还没约步诊现场挂号咋弄呢",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "sample_id": "v03",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 517.3
+          }
+        },
+        {
+          "id": 4,
+          "text": "我带来了药盒对了小贝从哪个窗口走",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "faq",
+          "expected_slot": "current_medication",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v04",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 5,
+          "text": "刚才没用药顺便问句不准的去哪层签到呀",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "faq",
+          "expected_slot": "current_medication",
+          "rule_action": "restate_confirm",
+          "rules": "previsit",
+          "sample_id": "v05",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "previsit"
+        },
+        {
+          "id": 6,
+          "text": "我不太记得了先问一下复诊窗口几点开始取号",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "faq",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v06",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 631.0
+          }
+        },
+        {
+          "id": 7,
+          "text": "家里人能不能替我来登记呀",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v07",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 492.6
+          }
+        },
+        {
+          "id": 8,
+          "text": "我手里只剩手机一宝马结账那儿能扫码吗",
+          "previous_question": null,
+          "expected": "faq",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v08",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 9,
+          "text": "前阵子有几天没吃药之后也没拿新的",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v09",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "previsit",
+          "model": {
+            "intent": "previsit",
+            "latency_ms": 718.7
+          }
+        },
+        {
+          "id": 10,
+          "text": "这几天一直没用药",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v10",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "previsit",
+          "model": {
+            "intent": "previsit",
+            "latency_ms": 681.8
+          }
+        },
+        {
+          "id": 11,
+          "text": "大概有多久了我是真想不起来",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v11",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 12,
+          "text": "多久开始的我已经忘了",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v12",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "previsit",
+          "model": {
+            "intent": "previsit",
+            "latency_ms": 623.4
+          }
+        },
+        {
+          "id": 13,
+          "text": "已经有好几天了吧",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "previsit",
+          "expected_slot": "duration",
+          "rule_action": "faq_resume_ask",
+          "rules": "faq",
+          "sample_id": "v13",
+          "conflict": "clinical_reply_or_faq",
+          "candidate_intents": [
+            "faq",
+            "previsit",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 591.4
+          }
+        },
+        {
+          "id": 14,
+          "text": "要明自我讲不出来吃的是之前那种",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v14",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 15,
+          "text": "不是胸闷我刚才是说头晕",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "previsit",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "previsit",
+          "sample_id": "v15",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "previsit"
+        },
+        {
+          "id": 16,
+          "text": "我手快呢就气短一停下来好些",
+          "previous_question": null,
+          "expected": "previsit",
+          "expected_slot": null,
+          "rule_action": "ask_slot",
+          "rules": "previsit",
+          "sample_id": "v16",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "previsit"
+        },
+        {
+          "id": 17,
+          "text": "陪我在周五下午约个康复科的号行不行",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v17",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 496.4
+          }
+        },
+        {
+          "id": 18,
+          "text": "周三神经内科还有号的话给我挂一个可以吗",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v18",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 19,
+          "text": "请帮我把下周四下午的康复科复诊登记一下",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "sample_id": "v19",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 20,
+          "text": "旧约明早的耳鼻喉科吧",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v20",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 21,
+          "text": "想挂骨科麻烦给我排到明天上午",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "sample_id": "v21",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 22,
+          "text": "我想预约中医科下礼拜二上午的号",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "restate_confirm",
+          "rules": "booking",
+          "sample_id": "v22",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 23,
+          "text": "可以帮我约一下明天的演课吗",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "ask_department",
+          "rules": "booking",
+          "sample_id": "v23",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 490.6
+          }
+        },
+        {
+          "id": 24,
+          "text": "请登记周五下午的皮肤科布诊",
+          "previous_question": null,
+          "expected": "booking",
+          "expected_slot": null,
+          "rule_action": "ask_date",
+          "rules": "booking",
+          "sample_id": "v24",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "booking"
+        },
+        {
+          "id": 25,
+          "text": "空调遥控器在哪儿我找半天了",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v25",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        },
+        {
+          "id": 26,
+          "text": "你刚才说啥呀",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "clarify",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v26",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 27,
+          "text": "手机忘了密码该咋改",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v27",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 28,
+          "text": "今天下午小区门口修路不",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "sample_id": "v28",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 29,
+          "text": "这边声音太小我没听清",
+          "previous_question": "这个情况持续多久了？",
+          "expected": "clarify",
+          "expected_slot": "duration",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v29",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 30,
+          "text": "等我找一下老花镜",
+          "previous_question": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+          "expected": "clarify",
+          "expected_slot": "current_medication",
+          "rule_action": "ask_slot",
+          "rules": "clarify",
+          "sample_id": "v30",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "clarify"
+        },
+        {
+          "id": 31,
+          "text": "我手机上的公交预约怎么取消",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v31",
+          "conflict": "procedure_or_booking",
+          "candidate_intents": [
+            "faq",
+            "booking",
+            "clarify"
+          ],
+          "suggested_route": "faq",
+          "model": {
+            "intent": "faq",
+            "latency_ms": 527.0
+          }
+        },
+        {
+          "id": 32,
+          "text": "请问楼下便利店几点关门",
+          "previous_question": null,
+          "expected": "clarify",
+          "expected_slot": null,
+          "rule_action": "faq_answer",
+          "rules": "faq",
+          "sample_id": "v32",
+          "conflict": null,
+          "candidate_intents": [],
+          "suggested_route": "faq"
+        }
+      ],
+      "seniortalk_reference": [
+        {
+          "sample_id": "st0308",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0313",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0317",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0321",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0740",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0748",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0749",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st1604",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st1609",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st3302",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st3306",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st3309",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        }
+      ],
+      "seniortalk_clean_asr": [
+        {
+          "sample_id": "st0308",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0313",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0317",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0321",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0740",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0748",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st0749",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st1604",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st1609",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st3302",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st3306",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        },
+        {
+          "sample_id": "st3309",
+          "expected": "clarify",
+          "rule_action": "reprompt",
+          "rules": "clarify",
+          "conflict": null,
+          "suggested_route": "clarify"
+        }
+      ]
+    },
+    "seniortalk_controls": [
+      {
+        "id": "st0308",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 308,
+        "intent": "clarify"
+      },
+      {
+        "id": "st0313",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 313,
+        "intent": "clarify"
+      },
+      {
+        "id": "st0317",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 317,
+        "intent": "clarify"
+      },
+      {
+        "id": "st0321",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 321,
+        "intent": "clarify"
+      },
+      {
+        "id": "st0740",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 740,
+        "intent": "clarify"
+      },
+      {
+        "id": "st0748",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 748,
+        "intent": "clarify"
+      },
+      {
+        "id": "st0749",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 749,
+        "intent": "clarify"
+      },
+      {
+        "id": "st1604",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 1604,
+        "intent": "clarify"
+      },
+      {
+        "id": "st1609",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 1609,
+        "intent": "clarify"
+      },
+      {
+        "id": "st3302",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 3302,
+        "intent": "clarify"
+      },
+      {
+        "id": "st3306",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 3306,
+        "intent": "clarify"
+      },
+      {
+        "id": "st3309",
+        "dataset": "BAAI/SeniorTalk",
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "split_row": 3309,
+        "intent": "clarify"
+      }
+    ],
+    "asr_totals": {
+      "scripted_clean_asr": {
+        "samples": 32,
+        "reference_characters": 423,
+        "character_errors": 13
+      },
+      "scripted_noisy_asr": {
+        "samples": 32,
+        "reference_characters": 423,
+        "character_errors": 22
+      },
+      "seniortalk_clean_asr": {
+        "samples": 12,
+        "reference_characters": 183,
+        "character_errors": 21
+      }
+    }
+  }
+}

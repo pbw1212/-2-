@@ -1,0 +1,5506 @@
+{
+  "metadata": {
+    "faq_entries": 26,
+    "development_texts": 36,
+    "audio_source": "Windows offline synthesized Mandarin",
+    "asr_model": "x-asr-160ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05",
+    "asr_hotwords": false,
+    "faq_nlu_rewrites": false,
+    "noise": {
+      "kind": "white_gaussian",
+      "snr_db": 8,
+      "seed": 20261203
+    }
+  },
+  "pinyin_base": "char/bm25",
+  "asr_metrics": {
+    "clean_asr": {
+      "samples": 36,
+      "empty_transcripts": 0,
+      "changed_transcripts": 15,
+      "character_errors": 19,
+      "reference_characters": 659,
+      "cer": 0.028832
+    },
+    "noisy_asr": {
+      "samples": 36,
+      "empty_transcripts": 0,
+      "changed_transcripts": 25,
+      "character_errors": 57,
+      "reference_characters": 659,
+      "cer": 0.086495
+    }
+  },
+  "methods": {
+    "jieba/tfidf": {
+      "min_score": 0.2,
+      "min_margin": 0.0,
+      "development": {
+        "total": 36,
+        "in_scope": 26,
+        "top1_correct": 18,
+        "answered": 23,
+        "answered_correct": 16,
+        "wrong_answers": 7,
+        "out_of_scope": 10,
+        "out_of_scope_rejected": 7
+      },
+      "conditions": {
+        "oral_text": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 13,
+            "answered": 15,
+            "answered_correct": 7,
+            "wrong_answers": 8,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 7
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 0.1312,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.2276,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1874,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": "make_appointment",
+              "score": 0.0652,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 0.177,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.0855,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1332,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1298,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.1453,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1874,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.2749,
+              "status": "ok"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1851,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.4123,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.258,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.384,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1453,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.1901,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 0.2867,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.3103,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.2055,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.326,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2578,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.3136,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.1528,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.2098,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.1876,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1879,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1127,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.267,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 0.236,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.1622,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "family_companion",
+              "score": 0.148,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "add_on_number",
+              "score": 0.2033,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1968,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1724,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.153,
+              "status": "no_match"
+            }
+          }
+        },
+        "clean_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 13,
+            "answered": 15,
+            "answered_correct": 7,
+            "wrong_answers": 8,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 6
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 0.1397,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "make_appointment",
+              "score": 0.0855,
+              "status": "no_match"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1874,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 0.177,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.0855,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.129,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1277,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.1531,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1874,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.2749,
+              "status": "ok"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1851,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.4123,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.258,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.384,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1324,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.1901,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 0.2867,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.3103,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.2055,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.3436,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2578,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.2982,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.1528,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.213,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.1982,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1879,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1127,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.267,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 0.236,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.1622,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "family_companion",
+              "score": 0.148,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "add_on_number",
+              "score": 0.2033,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "bring_documents",
+              "score": 0.2067,
+              "status": "ok"
+            },
+            "t35": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1724,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.153,
+              "status": "no_match"
+            }
+          }
+        },
+        "noisy_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 13,
+            "answered": 13,
+            "answered_correct": 7,
+            "wrong_answers": 6,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 7
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 0.1397,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "make_appointment",
+              "score": 0.0855,
+              "status": "no_match"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1796,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 0.177,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.13,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1335,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1248,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.1531,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1755,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.2749,
+              "status": "ok"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1715,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.4123,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.1782,
+              "status": "no_match"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.3694,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1453,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.1901,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 0.294,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.3044,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.2055,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.3299,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2517,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.2909,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.1181,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.2098,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.1641,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1879,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1127,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.267,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 0.236,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.1857,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "family_companion",
+              "score": 0.1611,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "add_on_number",
+              "score": 0.2033,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.1218,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1724,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            }
+          }
+        }
+      }
+    },
+    "jieba/bm25": {
+      "min_score": 7.5,
+      "min_margin": 0.0,
+      "development": {
+        "total": 36,
+        "in_scope": 26,
+        "top1_correct": 16,
+        "answered": 15,
+        "answered_correct": 13,
+        "wrong_answers": 2,
+        "out_of_scope": 10,
+        "out_of_scope_rejected": 10
+      },
+      "conditions": {
+        "oral_text": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 13,
+            "answered": 14,
+            "answered_correct": 10,
+            "wrong_answers": 4,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 9
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 5.0272,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 5.5114,
+              "status": "no_match"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 8.2321,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": "bring_documents",
+              "score": 1.8198,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 6.6136,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "make_appointment",
+              "score": 3.6141,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 4.6158,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 5.033,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 6.8026,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "late_arrival",
+              "score": 6.4263,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 7.9909,
+              "status": "ok"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 6.9139,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 12.0903,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 9.6272,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 14.2673,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 5.4587,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "elderly_assistance",
+              "score": 5.1623,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 10.5955,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 9.6605,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 8.3882,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 9.6638,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 9.4756,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 11.1385,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "fasting_prep",
+              "score": 7.129,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 8.935,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 8.2418,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 6.105,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "late_arrival",
+              "score": 4.3176,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 5.9914,
+              "status": "no_match"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 5.9914,
+              "status": "no_match"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 5.4851,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "family_companion",
+              "score": 5.1623,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "add_on_number",
+              "score": 8.0838,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "forgot_id",
+              "score": 5.3735,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "late_arrival",
+              "score": 6.4263,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "clinic_hours",
+              "score": 3.984,
+              "status": "no_match"
+            }
+          }
+        },
+        "clean_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 13,
+            "answered": 14,
+            "answered_correct": 10,
+            "wrong_answers": 4,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 9
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 5.0272,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "bring_documents",
+              "score": 1.8198,
+              "status": "no_match"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 8.2321,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 6.6136,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "make_appointment",
+              "score": 3.6141,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 4.6158,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 5.033,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 6.8026,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "late_arrival",
+              "score": 6.4263,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 7.9909,
+              "status": "ok"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 6.9139,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 12.0903,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 9.6272,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 14.2673,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 4.9757,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "elderly_assistance",
+              "score": 5.1623,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 10.5955,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 9.6605,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 8.3882,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 9.6638,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 9.4756,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 11.1385,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "fasting_prep",
+              "score": 7.129,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 8.935,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 8.2418,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 6.105,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "late_arrival",
+              "score": 4.3176,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 5.9914,
+              "status": "no_match"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 5.9914,
+              "status": "no_match"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 5.4851,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "family_companion",
+              "score": 5.1623,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "add_on_number",
+              "score": 8.0838,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "bring_documents",
+              "score": 4.2362,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "late_arrival",
+              "score": 6.4263,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "clinic_hours",
+              "score": 3.984,
+              "status": "no_match"
+            }
+          }
+        },
+        "noisy_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 13,
+            "answered": 12,
+            "answered_correct": 9,
+            "wrong_answers": 3,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 9
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 5.0272,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "bring_documents",
+              "score": 1.8198,
+              "status": "no_match"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 8.2321,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 6.6136,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "multi_department_booking",
+              "score": 2.7816,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 4.6158,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 5.033,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 6.8026,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "late_arrival",
+              "score": 6.4263,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 7.9909,
+              "status": "ok"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 6.9139,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 12.0903,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 7.0148,
+              "status": "no_match"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 14.2673,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 5.4587,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "elderly_assistance",
+              "score": 5.1623,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 10.5955,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 9.6605,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 8.3882,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 9.6638,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 9.006,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 11.1385,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 5.704,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 8.935,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 6.8276,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 6.105,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "late_arrival",
+              "score": 4.3176,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 5.9914,
+              "status": "no_match"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 5.9914,
+              "status": "no_match"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 5.4851,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "family_companion",
+              "score": 5.1623,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "add_on_number",
+              "score": 8.0838,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "clinic_hours",
+              "score": 3.984,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "late_arrival",
+              "score": 6.4263,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            }
+          }
+        }
+      }
+    },
+    "char/tfidf": {
+      "min_score": 0.2,
+      "min_margin": 0.0,
+      "development": {
+        "total": 36,
+        "in_scope": 26,
+        "top1_correct": 20,
+        "answered": 21,
+        "answered_correct": 18,
+        "wrong_answers": 3,
+        "out_of_scope": 10,
+        "out_of_scope_rejected": 9
+      },
+      "conditions": {
+        "oral_text": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 19,
+            "answered": 12,
+            "answered_correct": 9,
+            "wrong_answers": 3,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 8
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.1477,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 0.3733,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1743,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1531,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1137,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.0562,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1399,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1402,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1551,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.2739,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 0.1789,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.2258,
+              "status": "ok"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.3562,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.1993,
+              "status": "no_match"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.3335,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.1201,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.134,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 0.221,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.2847,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.1906,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.2982,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 0.2016,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.2564,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.1201,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.1669,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.1936,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1496,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 0.0982,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "check_in_location",
+              "score": 0.2518,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.2548,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.1324,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "check_in_location",
+              "score": 0.1354,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.1929,
+              "status": "no_match"
+            },
+            "t34": {
+              "top_faq_id": "check_in_location",
+              "score": 0.135,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.135,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1815,
+              "status": "no_match"
+            }
+          }
+        },
+        "clean_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 19,
+            "answered": 12,
+            "answered_correct": 9,
+            "wrong_answers": 3,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 8
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.1446,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 0.3243,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1713,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1153,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1119,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.073,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1294,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1334,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1432,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.2696,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 0.1742,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.217,
+              "status": "ok"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.347,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.1943,
+              "status": "no_match"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.3272,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1059,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.1316,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 0.2165,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.2778,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.187,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.2989,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 0.1982,
+              "status": "no_match"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.2428,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.1183,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.1633,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.2303,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1451,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 0.0965,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "check_in_location",
+              "score": 0.2518,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.2548,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.1299,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "check_in_location",
+              "score": 0.1328,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.1852,
+              "status": "no_match"
+            },
+            "t34": {
+              "top_faq_id": "check_in_location",
+              "score": 0.1301,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.1323,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1815,
+              "status": "no_match"
+            }
+          }
+        },
+        "noisy_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 18,
+            "answered": 10,
+            "answered_correct": 7,
+            "wrong_answers": 3,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 8
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.1446,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 0.3243,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.163,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.115,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1119,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.078,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1457,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1365,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1432,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.2573,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 0.1742,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1914,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.347,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.1811,
+              "status": "no_match"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.3148,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.117,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.1316,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 0.2072,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.2751,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.187,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.3014,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 0.1865,
+              "status": "no_match"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.2343,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.1108,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.164,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.1739,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1451,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 0.0965,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "check_in_location",
+              "score": 0.2518,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.2548,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.1388,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "check_in_location",
+              "score": 0.1407,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.1852,
+              "status": "no_match"
+            },
+            "t34": {
+              "top_faq_id": "check_in_location",
+              "score": 0.1317,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.1323,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1733,
+              "status": "no_match"
+            }
+          }
+        }
+      }
+    },
+    "char/bm25": {
+      "min_score": 16.5,
+      "min_margin": 1.0,
+      "development": {
+        "total": 36,
+        "in_scope": 26,
+        "top1_correct": 22,
+        "answered": 22,
+        "answered_correct": 20,
+        "wrong_answers": 2,
+        "out_of_scope": 10,
+        "out_of_scope_rejected": 9
+      },
+      "conditions": {
+        "oral_text": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 18,
+            "answered": 20,
+            "answered_correct": 14,
+            "wrong_answers": 6,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 6
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "chronic_med_list",
+              "score": 16.5767,
+              "status": "ok"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 25.0574,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 22.4488,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": "late_arrival",
+              "score": 14.3159,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 15.1752,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "elderly_assistance",
+              "score": 9.1284,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 15.3312,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 18.5799,
+              "status": "ok"
+            },
+            "t09": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 15.5701,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 29.9213,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 17.3505,
+              "status": "ambiguous"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 23.9316,
+              "status": "ok"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 34.5193,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 21.3444,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 39.7655,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "tcm_decoction",
+              "score": 14.6054,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 14.3274,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "insurance_reimbursement",
+              "score": 23.7864,
+              "status": "ambiguous"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 30.9088,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 23.7011,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 30.0322,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 23.6246,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 25.8267,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 16.1907,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 21.8552,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 25.2666,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 15.1845,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 14.0618,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "check_in_location",
+              "score": 23.8522,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 24.4732,
+              "status": "ambiguous"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 13.8576,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 14.4435,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 22.0197,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "clinic_hours",
+              "score": 15.2198,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 17.7315,
+              "status": "ok"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 16.964,
+              "status": "ok"
+            }
+          }
+        },
+        "clean_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 19,
+            "answered": 20,
+            "answered_correct": 14,
+            "wrong_answers": 6,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 6
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "chronic_med_list",
+              "score": 16.5767,
+              "status": "ok"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 22.4122,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 22.4488,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": "late_arrival",
+              "score": 12.5369,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 15.1752,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 10.38,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 15.3312,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 18.5799,
+              "status": "ok"
+            },
+            "t09": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 15.5701,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 29.9213,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 17.3505,
+              "status": "ambiguous"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 23.9316,
+              "status": "ok"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 34.5193,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 21.3444,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 39.7655,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 13.7782,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 14.3274,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "insurance_reimbursement",
+              "score": 23.7864,
+              "status": "ambiguous"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 30.9088,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 23.7011,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 31.0639,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 23.6246,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 25.8267,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 16.1907,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 21.8552,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 30.2728,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 15.1845,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 14.0618,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "check_in_location",
+              "score": 23.8522,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 24.4732,
+              "status": "ambiguous"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 13.8576,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 14.4435,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 22.0197,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "clinic_hours",
+              "score": 15.2198,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 17.7315,
+              "status": "ok"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 16.964,
+              "status": "ok"
+            }
+          }
+        },
+        "noisy_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 18,
+            "answered": 19,
+            "answered_correct": 14,
+            "wrong_answers": 5,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 7
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "chronic_med_list",
+              "score": 16.5767,
+              "status": "ok"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 22.4122,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 22.4488,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": "late_arrival",
+              "score": 12.5369,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 15.1752,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 10.38,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 15.3312,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 18.5799,
+              "status": "ok"
+            },
+            "t09": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 15.5701,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 29.9213,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 17.3505,
+              "status": "ambiguous"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 25.2005,
+              "status": "ok"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 34.5193,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 20.3602,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 39.7655,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "tcm_decoction",
+              "score": 14.6054,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 14.3274,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "insurance_reimbursement",
+              "score": 23.7864,
+              "status": "ambiguous"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 30.9088,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 23.7011,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 31.0639,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 23.6246,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 24.9084,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 14.0074,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 21.8552,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 23.5817,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 15.1845,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 14.0618,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "check_in_location",
+              "score": 23.8522,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 24.4732,
+              "status": "ambiguous"
+            },
+            "t31": {
+              "top_faq_id": "paper_receipt",
+              "score": 13.8576,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "check_in_location",
+              "score": 14.0266,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 22.0197,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "clinic_hours",
+              "score": 15.2198,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 17.7315,
+              "status": "ok"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 16.0328,
+              "status": "no_match"
+            }
+          }
+        }
+      }
+    },
+    "pkuseg/tfidf": {
+      "min_score": 0.25,
+      "min_margin": 0.0,
+      "development": {
+        "total": 36,
+        "in_scope": 26,
+        "top1_correct": 16,
+        "answered": 25,
+        "answered_correct": 14,
+        "wrong_answers": 11,
+        "out_of_scope": 10,
+        "out_of_scope_rejected": 6
+      },
+      "conditions": {
+        "oral_text": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 11,
+            "answered": 14,
+            "answered_correct": 5,
+            "wrong_answers": 9,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 6
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 0.2257,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 0.5699,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.2586,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.3945,
+              "status": "ok"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 0.1914,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.0556,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.2043,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1497,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.2054,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.2194,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 0.2275,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.23,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.3978,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.2998,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.386,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1762,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.1599,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 0.3021,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.2099,
+              "status": "no_match"
+            },
+            "t20": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2492,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.2776,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2913,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.3569,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.2151,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "arrival_time",
+              "score": 0.2058,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.2095,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "reschedule",
+              "score": 0.1458,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1648,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.4019,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.2958,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.2646,
+              "status": "ok"
+            },
+            "t32": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.161,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.2693,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1952,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2068,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.1659,
+              "status": "no_match"
+            }
+          }
+        },
+        "clean_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 10,
+            "answered": 14,
+            "answered_correct": 5,
+            "wrong_answers": 9,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 6
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 0.2196,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 0.5185,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.2586,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.3464,
+              "status": "ok"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 0.1967,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.0599,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.2043,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.144,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.2136,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.2194,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 0.2275,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.23,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.3978,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.2998,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.386,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1671,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.1434,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 0.3021,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.2099,
+              "status": "no_match"
+            },
+            "t20": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2492,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.3998,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2986,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.346,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.2093,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1929,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.2235,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.1218,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1648,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.4019,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.2958,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.2694,
+              "status": "ok"
+            },
+            "t32": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.161,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.2693,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "bring_documents",
+              "score": 0.2003,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2068,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.1659,
+              "status": "no_match"
+            }
+          }
+        },
+        "noisy_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 12,
+            "answered": 14,
+            "answered_correct": 6,
+            "wrong_answers": 8,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 6
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 0.2196,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 0.5185,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.2555,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.3602,
+              "status": "ok"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 0.1967,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.1156,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.2417,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1747,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.2136,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.199,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 0.2275,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.2104,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.3978,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.2662,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.3477,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1762,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.1434,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 0.3033,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.2099,
+              "status": "no_match"
+            },
+            "t20": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2492,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.3996,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 0.2878,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.3348,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.2037,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "arrival_time",
+              "score": 0.2024,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.1733,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.1218,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1648,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.4019,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.2958,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.3067,
+              "status": "ok"
+            },
+            "t32": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1757,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.2693,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "reschedule",
+              "score": 0.159,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2068,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            }
+          }
+        }
+      }
+    },
+    "pkuseg/bm25": {
+      "min_score": 8.5,
+      "min_margin": 1.0,
+      "development": {
+        "total": 36,
+        "in_scope": 26,
+        "top1_correct": 13,
+        "answered": 10,
+        "answered_correct": 9,
+        "wrong_answers": 1,
+        "out_of_scope": 10,
+        "out_of_scope_rejected": 10
+      },
+      "conditions": {
+        "oral_text": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 13,
+            "answered": 10,
+            "answered_correct": 5,
+            "wrong_answers": 5,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 7
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 7.3303,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 8.1081,
+              "status": "no_match"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 7.7447,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": "clinic_hours",
+              "score": 5.1784,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 6.6753,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 1.7155,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 7.3027,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 4.3865,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 7.6505,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 6.8456,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 5.055,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "fasting_prep",
+              "score": 6.5431,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 11.6999,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 8.513,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 11.9869,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 5.055,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "elderly_assistance",
+              "score": 4.9419,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 8.8916,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 5.4719,
+              "status": "no_match"
+            },
+            "t20": {
+              "top_faq_id": "make_appointment",
+              "score": 7.7057,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 9.6342,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 9.7443,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 11.1264,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 8.016,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "arrival_time",
+              "score": 7.8276,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 7.0803,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "reschedule",
+              "score": 4.3865,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 6.426,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 8.7489,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "clinic_hours",
+              "score": 7.8276,
+              "status": "no_match"
+            },
+            "t31": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 9.5748,
+              "status": "ok"
+            },
+            "t32": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 4.3865,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 9.7691,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "forgot_id",
+              "score": 4.5112,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "make_appointment",
+              "score": 5.055,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "clinic_hours",
+              "score": 3.6939,
+              "status": "no_match"
+            }
+          }
+        },
+        "clean_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 12,
+            "answered": 9,
+            "answered_correct": 4,
+            "wrong_answers": 5,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 7
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 7.3303,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 8.1081,
+              "status": "no_match"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 7.7447,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": "reschedule",
+              "score": 4.3865,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 6.6753,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 1.7155,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 7.3027,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 4.3865,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 7.6505,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 6.8456,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 5.055,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "fasting_prep",
+              "score": 6.5431,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 11.6999,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 8.513,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 11.9869,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "make_appointment",
+              "score": 4.6971,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "elderly_assistance",
+              "score": 4.9419,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 8.8916,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 5.4719,
+              "status": "no_match"
+            },
+            "t20": {
+              "top_faq_id": "make_appointment",
+              "score": 7.7057,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 9.6342,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 9.7443,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 11.1264,
+              "status": "ambiguous"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 8.016,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "arrival_time",
+              "score": 7.8276,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 7.0803,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "clinic_hours",
+              "score": 3.6939,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 6.426,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 8.7489,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "clinic_hours",
+              "score": 7.8276,
+              "status": "no_match"
+            },
+            "t31": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 9.5748,
+              "status": "ok"
+            },
+            "t32": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 4.3865,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 9.7691,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "clinic_hours",
+              "score": 3.6939,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "make_appointment",
+              "score": 5.055,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "clinic_hours",
+              "score": 3.6939,
+              "status": "no_match"
+            }
+          }
+        },
+        "noisy_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 13,
+            "answered": 10,
+            "answered_correct": 5,
+            "wrong_answers": 5,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 7
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "bring_documents",
+              "score": 7.3303,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 8.1081,
+              "status": "no_match"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 7.2888,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": "reschedule",
+              "score": 4.3865,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "bring_documents",
+              "score": 6.6753,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 1.7155,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 7.3027,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 5.7121,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "cancel_registration",
+              "score": 7.6505,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 6.8456,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 5.055,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "fasting_prep",
+              "score": 6.5431,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 11.6999,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 8.513,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 11.9869,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 5.055,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "elderly_assistance",
+              "score": 4.9419,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "payment",
+              "score": 8.8916,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 5.4719,
+              "status": "no_match"
+            },
+            "t20": {
+              "top_faq_id": "make_appointment",
+              "score": 7.7057,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 9.6342,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 9.7443,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 11.1264,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 8.016,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "arrival_time",
+              "score": 7.8276,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 6.1609,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "clinic_hours",
+              "score": 3.6939,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 6.426,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "cancel_registration",
+              "score": 8.7489,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "clinic_hours",
+              "score": 7.8276,
+              "status": "no_match"
+            },
+            "t31": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 9.5748,
+              "status": "ok"
+            },
+            "t32": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 4.3865,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 9.7691,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": "reschedule",
+              "score": 4.3865,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "make_appointment",
+              "score": 5.055,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            }
+          }
+        }
+      }
+    },
+    "edit": {
+      "min_score": 0.25,
+      "min_margin": 0.0,
+      "development": {
+        "total": 36,
+        "in_scope": 26,
+        "top1_correct": 17,
+        "answered": 18,
+        "answered_correct": 13,
+        "wrong_answers": 5,
+        "out_of_scope": 10,
+        "out_of_scope_rejected": 8
+      },
+      "conditions": {
+        "oral_text": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 16,
+            "answered": 9,
+            "answered_correct": 6,
+            "wrong_answers": 3,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 8
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.125,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 0.3077,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.2105,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": "late_arrival",
+              "score": 0.2941,
+              "status": "ok"
+            },
+            "t05": {
+              "top_faq_id": "add_on_number",
+              "score": 0.1,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1875,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "bring_documents",
+              "score": 0.2222,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1905,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "make_appointment",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "late_arrival",
+              "score": 0.2778,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "arrival_time",
+              "score": 0.125,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.1875,
+              "status": "no_match"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.25,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.3,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.2105,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "insurance_reimbursement",
+              "score": 0.2381,
+              "status": "no_match"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.2353,
+              "status": "no_match"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "bring_documents",
+              "score": 0.1364,
+              "status": "no_match"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 0.25,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.1765,
+              "status": "no_match"
+            },
+            "t24": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.16,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.1818,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.2857,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": "check_in_location",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1579,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "payment",
+              "score": 0.3125,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 0.2667,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1875,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "check_in_location",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t34": {
+              "top_faq_id": "add_on_number",
+              "score": 0.1111,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1538,
+              "status": "no_match"
+            }
+          }
+        },
+        "clean_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 15,
+            "answered": 7,
+            "answered_correct": 4,
+            "wrong_answers": 3,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 8
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.125,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "bring_documents",
+              "score": 0.2308,
+              "status": "no_match"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.2105,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.1765,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "add_on_number",
+              "score": 0.1,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "late_arrival",
+              "score": 0.1875,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1905,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "family_companion",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "late_arrival",
+              "score": 0.2778,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "arrival_time",
+              "score": 0.125,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.1875,
+              "status": "no_match"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.25,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.3,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.2105,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "insurance_reimbursement",
+              "score": 0.2381,
+              "status": "no_match"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.2353,
+              "status": "no_match"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1818,
+              "status": "no_match"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 0.25,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.1765,
+              "status": "no_match"
+            },
+            "t24": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.16,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.1818,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.3333,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1579,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "payment",
+              "score": 0.3125,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 0.2667,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1875,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "check_in_location",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t34": {
+              "top_faq_id": "add_on_number",
+              "score": 0.1111,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1538,
+              "status": "no_match"
+            }
+          }
+        },
+        "noisy_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 15,
+            "answered": 4,
+            "answered_correct": 2,
+            "wrong_answers": 2,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 8
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.125,
+              "status": "no_match"
+            },
+            "t02": {
+              "top_faq_id": "bring_documents",
+              "score": 0.2308,
+              "status": "no_match"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.2105,
+              "status": "no_match"
+            },
+            "t04": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.1765,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": "add_on_number",
+              "score": 0.1,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1875,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1905,
+              "status": "no_match"
+            },
+            "t09": {
+              "top_faq_id": "family_companion",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.2222,
+              "status": "no_match"
+            },
+            "t11": {
+              "top_faq_id": "arrival_time",
+              "score": 0.125,
+              "status": "no_match"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.1875,
+              "status": "no_match"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.1875,
+              "status": "no_match"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.25,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.15,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": "tcm_decoction",
+              "score": 0.2105,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "insurance_reimbursement",
+              "score": 0.2273,
+              "status": "no_match"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.2353,
+              "status": "no_match"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.2,
+              "status": "no_match"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1818,
+              "status": "no_match"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 0.25,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.1765,
+              "status": "no_match"
+            },
+            "t24": {
+              "top_faq_id": "cancel_registration",
+              "score": 0.12,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.1818,
+              "status": "no_match"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.2381,
+              "status": "no_match"
+            },
+            "t27": {
+              "top_faq_id": "make_appointment",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": "forgot_id",
+              "score": 0.1579,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "payment",
+              "score": 0.3125,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 0.2667,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.1875,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": "forgot_id",
+              "score": 0.2222,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t34": {
+              "top_faq_id": "add_on_number",
+              "score": 0.1111,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.1667,
+              "status": "no_match"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 0.1667,
+              "status": "no_match"
+            }
+          }
+        }
+      }
+    },
+    "char/bm25+pinyin": {
+      "min_score": 0.2,
+      "min_margin": 0.0,
+      "development": {
+        "total": 36,
+        "in_scope": 26,
+        "top1_correct": 20,
+        "answered": 23,
+        "answered_correct": 20,
+        "wrong_answers": 3,
+        "out_of_scope": 10,
+        "out_of_scope_rejected": 9
+      },
+      "conditions": {
+        "oral_text": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 16,
+            "answered": 23,
+            "answered_correct": 16,
+            "wrong_answers": 7,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 5
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t09": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "insurance_reimbursement",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "check_in_location",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 0.6667,
+              "status": "ok"
+            }
+          }
+        },
+        "clean_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 16,
+            "answered": 23,
+            "answered_correct": 16,
+            "wrong_answers": 7,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 5
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t09": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "insurance_reimbursement",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "check_in_location",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t36": {
+              "top_faq_id": "arrival_time",
+              "score": 0.6667,
+              "status": "ok"
+            }
+          }
+        },
+        "noisy_asr": {
+          "summary": {
+            "total": 36,
+            "in_scope": 26,
+            "top1_correct": 16,
+            "answered": 22,
+            "answered_correct": 16,
+            "wrong_answers": 6,
+            "out_of_scope": 10,
+            "out_of_scope_rejected": 6
+          },
+          "rows": {
+            "t01": {
+              "top_faq_id": "chronic_med_list",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t02": {
+              "top_faq_id": "check_in_location",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t03": {
+              "top_faq_id": "arrival_time",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t04": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t05": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t06": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t07": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t08": {
+              "top_faq_id": "pharmacy_pickup",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t09": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t10": {
+              "top_faq_id": "paper_receipt",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t11": {
+              "top_faq_id": "payment",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t12": {
+              "top_faq_id": "forgot_id",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t13": {
+              "top_faq_id": "clinic_hours",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t14": {
+              "top_faq_id": "fasting_prep",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t15": {
+              "top_faq_id": "pre_visit_medication",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t16": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t17": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t18": {
+              "top_faq_id": "insurance_reimbursement",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t19": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t20": {
+              "top_faq_id": "elderly_assistance",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t21": {
+              "top_faq_id": "change_doctor_or_dept",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t22": {
+              "top_faq_id": "add_on_number",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t23": {
+              "top_faq_id": "multi_department_booking",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t24": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t25": {
+              "top_faq_id": "kiosk_help",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t26": {
+              "top_faq_id": "no_smartphone_visit",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t27": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t28": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t29": {
+              "top_faq_id": "check_in_location",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t30": {
+              "top_faq_id": "check_in_location",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t31": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t32": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t33": {
+              "top_faq_id": "reschedule",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t34": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            },
+            "t35": {
+              "top_faq_id": "electronic_insurance_card",
+              "score": 0.6667,
+              "status": "ok"
+            },
+            "t36": {
+              "top_faq_id": null,
+              "score": 0.0,
+              "status": "no_match"
+            }
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "t01",
+      "text": "我再去让大夫看一趟，手上该捎点啥呀？",
+      "faq_id": "bring_documents",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t01.wav",
+      "sha256": "6cba735922aa4df60fbc3b231a0f38be06446efdff01cf1d3ef18153fea1b8fb",
+      "reference_characters": 16,
+      "asr": {
+        "clean_asr": {
+          "text": "我再去让大夫看一趟手上该烧点啥呀",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "我再去让大夫看一趟手上该烧点啥呀",
+          "character_errors": 1
+        }
+      }
+    },
+    {
+      "id": "t02",
+      "text": "我来复诊了，先上哪儿签个到啊？",
+      "faq_id": "check_in_location",
+      "voice": "Microsoft Kangkang",
+      "wav": "t02.wav",
+      "sha256": "35ec61ccf068c44cd6b134b81f468b4fd2af965e702efb447dc61d5402c5778f",
+      "reference_characters": 13,
+      "asr": {
+        "clean_asr": {
+          "text": "我来复诊了先上哪儿签个道啊",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "我来复诊了先上哪儿签个道啊",
+          "character_errors": 1
+        }
+      }
+    },
+    {
+      "id": "t03",
+      "text": "我约的是十点的复查，得比十点早到多大会儿？",
+      "faq_id": "arrival_time",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t03.wav",
+      "sha256": "48cf96ca05cd19e10c05ccd11293a74c977da82956ad06a0dc62167d2af689b6",
+      "reference_characters": 19,
+      "asr": {
+        "clean_asr": {
+          "text": "我约的是十点的复查得比十点早到多大会儿",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "我约的是十点的富察北底十点早到多大会儿",
+          "character_errors": 4
+        }
+      }
+    },
+    {
+      "id": "t04",
+      "text": "车半道出了点事，复诊赶不上点了怎么整？",
+      "faq_id": "late_arrival",
+      "voice": "Microsoft Kangkang",
+      "wav": "t04.wav",
+      "sha256": "60fa6c0155f96b86d514610b7840e3c9c3a3eb2d5209e7c480dccff9ffa35f15",
+      "reference_characters": 17,
+      "asr": {
+        "clean_asr": {
+          "text": "车半道出了点事妇人赶不上点了怎么整",
+          "character_errors": 2
+        },
+        "noisy_asr": {
+          "text": "车半道出了点事不忍赶不上点了怎么整",
+          "character_errors": 2
+        }
+      }
+    },
+    {
+      "id": "t05",
+      "text": "大夫叫我过些天回来看，我咋把下回的号先约上？",
+      "faq_id": "make_appointment",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t05.wav",
+      "sha256": "3ea670e6754d30095b6a201f77fa5980d8dba1212f11d216f7d9fc30e8fa4532",
+      "reference_characters": 20,
+      "asr": {
+        "clean_asr": {
+          "text": "大夫叫我过些天回来看我咋把下回的号先约上",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "大夫叫我过些天回来看我咋把下回的号先约上",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t06",
+      "text": "复查原本订礼拜三，能给挪到礼拜五不？",
+      "faq_id": "reschedule",
+      "voice": "Microsoft Kangkang",
+      "wav": "t06.wav",
+      "sha256": "0c39d2c45a10dda2693e4c6ab7614293c45de0d10c97b41c5be0c5385dcd5ddc",
+      "reference_characters": 16,
+      "asr": {
+        "clean_asr": {
+          "text": "复查原本定礼拜三能给挪到礼拜五不",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "不察原本定礼拜三能给挪到礼拜五不",
+          "character_errors": 3
+        }
+      }
+    },
+    {
+      "id": "t07",
+      "text": "原来挑的那个复诊号用不上了，咋给撤下来？",
+      "faq_id": "cancel_registration",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t07.wav",
+      "sha256": "8309441d2ed777ad7a836f67f83d5c73afc040f24b7d653194f2ef58db07c686",
+      "reference_characters": 18,
+      "asr": {
+        "clean_asr": {
+          "text": "原来挑的那个傅枕号用不上了咋给撤下来",
+          "character_errors": 2
+        },
+        "noisy_asr": {
+          "text": "原来挑的那个不整号用不上了拿给撤下来",
+          "character_errors": 3
+        }
+      }
+    },
+    {
+      "id": "t08",
+      "text": "我耳朵背，复查看大夫的时候能让我儿子在旁边吗？",
+      "faq_id": "family_companion",
+      "voice": "Microsoft Kangkang",
+      "wav": "t08.wav",
+      "sha256": "59d202bdfa56bcdd09795dbeed63bfc48470da5d3c9d3394eb1f69b605d6d94e",
+      "reference_characters": 21,
+      "asr": {
+        "clean_asr": {
+          "text": "我耳朵被富察看大夫的时候能让我儿子在旁边吗",
+          "character_errors": 3
+        },
+        "noisy_asr": {
+          "text": "我耳朵背不查看大夫的时候能让我儿子在旁边吗",
+          "character_errors": 1
+        }
+      }
+    },
+    {
+      "id": "t09",
+      "text": "我妈不方便出门，我能先替她把下回复诊约上么？",
+      "faq_id": "proxy_registration",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t09.wav",
+      "sha256": "e3d8a68ab0dc1b71073ca909210ea8ae557de1408e4a5b78d912589228a1dddb",
+      "reference_characters": 20,
+      "asr": {
+        "clean_asr": {
+          "text": "我妈不方便出门我能先替她把下回复诊约上吗",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "我妈不方便出门我能先替她把下回复诊约上吗",
+          "character_errors": 1
+        }
+      }
+    },
+    {
+      "id": "t10",
+      "text": "复诊那张小票找不着了，还能上哪儿打一份？",
+      "faq_id": "paper_receipt",
+      "voice": "Microsoft Kangkang",
+      "wav": "t10.wav",
+      "sha256": "6939b8fba4de044ea8f95c1dffd6125608e9ba9d1824e3b25a4d19d0e8a7ad3d",
+      "reference_characters": 18,
+      "asr": {
+        "clean_asr": {
+          "text": "复诊那张小票找不着了还能上哪儿打一份",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "不忍那张小票找不着了还能上哪儿打一份",
+          "character_errors": 2
+        }
+      }
+    },
+    {
+      "id": "t11",
+      "text": "大夫看完了，这个门诊的钱我上哪儿付？",
+      "faq_id": "payment",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t11.wav",
+      "sha256": "775f9b1d8cdc09503857b792053734efeb8e6903ced3d33aafdcd7efc9421c2a",
+      "reference_characters": 16,
+      "asr": {
+        "clean_asr": {
+          "text": "大夫看完了这个门诊的钱我上哪儿付",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "大夫看完了这个门诊的钱我上哪儿付",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t12",
+      "text": "我光拿了检查单子，身份证在家搁着，复诊咋办呢？",
+      "faq_id": "forgot_id",
+      "voice": "Microsoft Kangkang",
+      "wav": "t12.wav",
+      "sha256": "0a95a41ca0c480f160cef95066cf8390a47478341bd325166af3513de755cdf3",
+      "reference_characters": 20,
+      "asr": {
+        "clean_asr": {
+          "text": "我光拿了检查单子身份证在家搁着复诊咋办呢",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "我光拿了检查杆子身份证在家搁着不准咋办呢",
+          "character_errors": 3
+        }
+      }
+    },
+    {
+      "id": "t13",
+      "text": "我想晚点过去，下午门诊取号最迟几点？",
+      "faq_id": "clinic_hours",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t13.wav",
+      "sha256": "885393b9b0f7b052d3920fc84f6da7f5880100bb1f9b110051c0df5a921100c7",
+      "reference_characters": 16,
+      "asr": {
+        "clean_asr": {
+          "text": "我想晚点过去下午门诊取号最迟几点",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "我想晚点过去下午门诊取号最迟几点",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t14",
+      "text": "复查要抽血，我出门前还能吃口馒头不？",
+      "faq_id": "fasting_prep",
+      "voice": "Microsoft Kangkang",
+      "wav": "t14.wav",
+      "sha256": "a8cba0c5891e2b52850131ea5e52db40130266c070220d061112d76e020b795a",
+      "reference_characters": 16,
+      "asr": {
+        "clean_asr": {
+          "text": "复查要抽血我出门前还能吃口馒头不",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "不查要抽血我出门前还能吃口馒头布",
+          "character_errors": 2
+        }
+      }
+    },
+    {
+      "id": "t15",
+      "text": "明儿复查之前，我每天早晨吃的降压药还照旧吗？",
+      "faq_id": "pre_visit_medication",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t15.wav",
+      "sha256": "fdc0876ed5899516b73f222dab9f60ee75b07372ed1b656acfb0b06a80ed8723",
+      "reference_characters": 20,
+      "asr": {
+        "clean_asr": {
+          "text": "明儿复查之前我每天早晨吃的降压药还照旧吗",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "盈而不察之前我每天早晨吃的降压药还照旧吗",
+          "character_errors": 4
+        }
+      }
+    },
+    {
+      "id": "t16",
+      "text": "医生说单子已经开好了，我到哪头儿能把药领了？",
+      "faq_id": "pharmacy_pickup",
+      "voice": "Microsoft Kangkang",
+      "wav": "t16.wav",
+      "sha256": "ed8f0c1a618cd5dac14697e2c73ab1437a9c4a4052f6e2148a06d6f71edd7583",
+      "reference_characters": 20,
+      "asr": {
+        "clean_asr": {
+          "text": "医生说丹子已经开好了我到哪头儿能把药领了",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "医生说单子已经拍好了我到哪头儿能把药领了",
+          "character_errors": 1
+        }
+      }
+    },
+    {
+      "id": "t17",
+      "text": "这些中草药我回去熬不好，你们能不能帮着熬？",
+      "faq_id": "tcm_decoction",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t17.wav",
+      "sha256": "c2d0017214ba6d83075834cfe4a86d96250c06f9521560727ebf4b2ffd44489f",
+      "reference_characters": 19,
+      "asr": {
+        "clean_asr": {
+          "text": "这些中草药我回去熬不好你们能不能帮着熬",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "这些中草药我回去熬不好你们能不能帮着熬",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t18",
+      "text": "这回来复查的门诊费用，有一部分能从医保里报吗？",
+      "faq_id": "insurance_reimbursement",
+      "voice": "Microsoft Kangkang",
+      "wav": "t18.wav",
+      "sha256": "3b6906ef5f910e82b9fee05e76e1c0a0dfcc777097366f50c0a92cda9aaac00d",
+      "reference_characters": 21,
+      "asr": {
+        "clean_asr": {
+          "text": "这回来复查的门诊费用有一部分能从医保里报吗",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "这个回来不查的门诊费用有一部分能从医保里报吗",
+          "character_errors": 2
+        }
+      }
+    },
+    {
+      "id": "t19",
+      "text": "我没揣医保卡，有手机上那个码就能刷吗？",
+      "faq_id": "electronic_insurance_card",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t19.wav",
+      "sha256": "9d840639d2fc1547b1477475e11be2324d1bb02834e780ab36a113daa305aa5e",
+      "reference_characters": 17,
+      "asr": {
+        "clean_asr": {
+          "text": "我没揣医保卡有手机上那个码就能刷吗",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "我没穿医保卡有手机上那个码就能刷吗",
+          "character_errors": 1
+        }
+      }
+    },
+    {
+      "id": "t20",
+      "text": "我一走路就费劲，医院能上哪儿借个轮椅坐一下？",
+      "faq_id": "elderly_assistance",
+      "voice": "Microsoft Kangkang",
+      "wav": "t20.wav",
+      "sha256": "01d9a8d01eb19c0d9cb355924b49121d5208f0b32bee0617d942b790068ab57a",
+      "reference_characters": 20,
+      "asr": {
+        "clean_asr": {
+          "text": "我一走路就费劲医院能上哪儿借个轮椅坐一下",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "我一走路就费劲医院能上哪儿借个轮椅坐一下",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t21",
+      "text": "原来那个大夫这回不出诊，复查还能调个别的大夫么？",
+      "faq_id": "change_doctor_or_dept",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t21.wav",
+      "sha256": "f60f3c26bd425e953d38ffa23c2932b4d7260c9d2835828cb808708274c6e62c",
+      "reference_characters": 22,
+      "asr": {
+        "clean_asr": {
+          "text": "原来那个大夫这回不出诊复查还能调个别的大夫吗",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "原来那个大夫这回不出诊不查还能叫个别的大夫吗",
+          "character_errors": 3
+        }
+      }
+    },
+    {
+      "id": "t22",
+      "text": "今天这趟人都来了，号都抢空了还能塞个加号不？",
+      "faq_id": "add_on_number",
+      "voice": "Microsoft Kangkang",
+      "wav": "t22.wav",
+      "sha256": "9f70705701e853ee06b72701edafa027de3db7cd98a537c35e4a08b3474bd094",
+      "reference_characters": 20,
+      "asr": {
+        "clean_asr": {
+          "text": "今天这趟人都来了号都抢空了还能塞个加号不",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "今天这趟人都来了炮都抢空了还能塞个加号不",
+          "character_errors": 1
+        }
+      }
+    },
+    {
+      "id": "t23",
+      "text": "复查得跑两个科，想一天都看完，这号咋挂？",
+      "faq_id": "multi_department_booking",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t23.wav",
+      "sha256": "232303a15884a2d68eaf1d0e6ee67378500e47e22c19c889a00d2fa4c5ce59e7",
+      "reference_characters": 17,
+      "asr": {
+        "clean_asr": {
+          "text": "复查得跑两个科想一天都看完这好咋挂",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "不查得跑两个科想一天都看完这号咋挂",
+          "character_errors": 1
+        }
+      }
+    },
+    {
+      "id": "t24",
+      "text": "复查时怕讲不明白平常吃什么，我把那几个药瓶捎来可以吧？",
+      "faq_id": "chronic_med_list",
+      "voice": "Microsoft Kangkang",
+      "wav": "t24.wav",
+      "sha256": "76c9e6bf75b24dd4ac8b5920d539997efb6affbfdababa52a2ca42076cbe7b81",
+      "reference_characters": 25,
+      "asr": {
+        "clean_asr": {
+          "text": "复查时怕讲不明白平常吃什么我把那几个药瓶烧来可以吧",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "不察时怕讲不明白平常吃什么我把那几个药瓶烧来可以吧",
+          "character_errors": 3
+        }
+      }
+    },
+    {
+      "id": "t25",
+      "text": "大厅那台取号机我看半天不会弄，能来个人教一下不？",
+      "faq_id": "kiosk_help",
+      "voice": "Microsoft Yaoyao",
+      "wav": "t25.wav",
+      "sha256": "55504ecb4282a2baac3700cac54265ba585b8664dd848514d73f98fceb1759d3",
+      "reference_characters": 22,
+      "asr": {
+        "clean_asr": {
+          "text": "大厅那台取号机我看半天不会弄能来个人交一下不",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "大厅那台取号机我看半天不会弄能来个人教一下不",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t26",
+      "text": "我这手机只打得了电话，没微信也能走复诊流程么？",
+      "faq_id": "no_smartphone_visit",
+      "voice": "Microsoft Kangkang",
+      "wav": "t26.wav",
+      "sha256": "e8f459a2367713c878cbf084154e985c02c9e376ef28503824bfe550e0abbf14",
+      "reference_characters": 21,
+      "asr": {
+        "clean_asr": {
+          "text": "我这手机只打得了电话没微信也能走复诊流程吗",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "我这手机只打得了电话没微信也能走副本流程吗",
+          "character_errors": 3
+        }
+      }
+    },
+    {
+      "id": "t27",
+      "text": "我要去医院的地下停车场，入口往哪边拐呀？",
+      "faq_id": null,
+      "voice": "Microsoft Yaoyao",
+      "wav": "t27.wav",
+      "sha256": "78c34d5863f58d2c5be2bd662093b37040b130135d1d47959563f9e6879b64e4",
+      "reference_characters": 18,
+      "asr": {
+        "clean_asr": {
+          "text": "我要去医院的地下停车场入口往那边拐呀",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "我要去医院的地下停车场入口往那边拐呀",
+          "character_errors": 1
+        }
+      }
+    },
+    {
+      "id": "t28",
+      "text": "我媳妇住院，病房傍晚还让家里人进去探视吗？",
+      "faq_id": null,
+      "voice": "Microsoft Kangkang",
+      "wav": "t28.wav",
+      "sha256": "210b39af1225b7b18476968398caa81fb2d2321f516f145d56b1d4367bae1d47",
+      "reference_characters": 19,
+      "asr": {
+        "clean_asr": {
+          "text": "我媳妇住院病房傍晚还让家里人进去探视吗",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "我媳妇住院病房傍晚还让家里人进去探视吗",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t29",
+      "text": "我这次抽血的报告能从哪个窗口拿呀？",
+      "faq_id": null,
+      "voice": "Microsoft Yaoyao",
+      "wav": "t29.wav",
+      "sha256": "b2cc17607c20638cd2ade2b472359caeee37e4b6d6f9b3d926d6f29b0bfaea31",
+      "reference_characters": 16,
+      "asr": {
+        "clean_asr": {
+          "text": "我这次抽血的报告能从哪个窗口拿呀",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "我这次抽血的报告能从哪个窗口拿呀",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t30",
+      "text": "门诊里面配眼镜的地方开到几点钟？",
+      "faq_id": null,
+      "voice": "Microsoft Kangkang",
+      "wav": "t30.wav",
+      "sha256": "b1c0f67df27be4090aeaaf16275ff11d76f2b6a11ceda08db89caab049de2d57",
+      "reference_characters": 15,
+      "asr": {
+        "clean_asr": {
+          "text": "门诊里面配眼镜的地方开到几点钟",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "门诊里面配眼镜的地方开到几点钟",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t31",
+      "text": "住院完了想打印住院发票，该去哪层楼？",
+      "faq_id": null,
+      "voice": "Microsoft Yaoyao",
+      "wav": "t31.wav",
+      "sha256": "cbc9f08b657496e501571131662d15c9e35b9a2887bf213d64dc883a8532aeb0",
+      "reference_characters": 16,
+      "asr": {
+        "clean_asr": {
+          "text": "住院完了想打印住院发票该去哪层楼",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "敷衍完了想打印住院发票该去哪层楼",
+          "character_errors": 2
+        }
+      }
+    },
+    {
+      "id": "t32",
+      "text": "我拿到的药袋破了，在医院哪里找个新纸袋？",
+      "faq_id": null,
+      "voice": "Microsoft Kangkang",
+      "wav": "t32.wav",
+      "sha256": "b44409d50efd7307f99161fd9f40121e6d41b19558cbcdb2d51a96db3219bf87",
+      "reference_characters": 18,
+      "asr": {
+        "clean_asr": {
+          "text": "我拿到的药袋破了在医院哪里找个新纸袋",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "我拿到的要带货了在医院哪里找个新纸袋",
+          "character_errors": 3
+        }
+      }
+    },
+    {
+      "id": "t33",
+      "text": "昨天刚住进来，我想换一张靠窗的病床，找谁？",
+      "faq_id": null,
+      "voice": "Microsoft Yaoyao",
+      "wav": "t33.wav",
+      "sha256": "1fa375bc51e2d9a2b598a85f55a3759c091b65971a807d2662d8a4a0f1b4c9eb",
+      "reference_characters": 18,
+      "asr": {
+        "clean_asr": {
+          "text": "昨天刚住进来我想换一张靠窗的病床找谁",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "昨天刚住进来我想换一张靠窗的病床找谁",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t34",
+      "text": "我忘带家门钥匙了，医院附近哪儿有开锁的？",
+      "faq_id": null,
+      "voice": "Microsoft Kangkang",
+      "wav": "t34.wav",
+      "sha256": "d2688d44cc304c06bee75da31c5d4d75b0054698edd1d97c0b2fbb6cc0c5cb5b",
+      "reference_characters": 18,
+      "asr": {
+        "clean_asr": {
+          "text": "我望带家门钥匙了医院附近哪儿有开锁的",
+          "character_errors": 1
+        },
+        "noisy_asr": {
+          "text": "我望在家门要事了医院附近哪儿有开锁的",
+          "character_errors": 4
+        }
+      }
+    },
+    {
+      "id": "t35",
+      "text": "手机上显示我的公交卡没钱了，这里能充吗？",
+      "faq_id": null,
+      "voice": "Microsoft Yaoyao",
+      "wav": "t35.wav",
+      "sha256": "afac390e9b205f25d0ad4f5177e7423d7ce49737316600823c8d03c554b3cb0f",
+      "reference_characters": 18,
+      "asr": {
+        "clean_asr": {
+          "text": "手机上显示我的公交卡没钱了这里能充吗",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "手机上显示我的公交卡没钱了这里能充吗",
+          "character_errors": 0
+        }
+      }
+    },
+    {
+      "id": "t36",
+      "text": "从医院去菜市场走路要多久呀？",
+      "faq_id": null,
+      "voice": "Microsoft Kangkang",
+      "wav": "t36.wav",
+      "sha256": "61a522ab4c1a330a4efaf996ec2e1b44c8feb392a83fc0a8df9ab0829399621d",
+      "reference_characters": 13,
+      "asr": {
+        "clean_asr": {
+          "text": "从医院去菜市场走路要多久呀",
+          "character_errors": 0
+        },
+        "noisy_asr": {
+          "text": "风苑巨泰市场走路要多久呀",
+          "character_errors": 5
+        }
+      }
+    }
+  ]
+}

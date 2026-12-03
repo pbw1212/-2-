@@ -1,0 +1,1193 @@
+{
+  "summary": {
+    "final_only": {
+      "turns": 20,
+      "exact_turns": 7,
+      "correct_target_slots": 6,
+      "target_slots": 19,
+      "unexpected_slot_writes": 1,
+      "wrong_target_slot_writes": 0,
+      "non_target_prior_slots": 25,
+      "preserved_prior_slots": 0
+    },
+    "with_history": {
+      "turns": 20,
+      "exact_turns": 20,
+      "correct_target_slots": 19,
+      "target_slots": 19,
+      "unexpected_slot_writes": 0,
+      "wrong_target_slot_writes": 0,
+      "non_target_prior_slots": 25,
+      "preserved_prior_slots": 25
+    }
+  },
+  "rows": [
+    {
+      "id": "uncertain_duration",
+      "reply": "我记不清。",
+      "expected_changes": {
+        "duration": [
+          null,
+          "unknown"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我最近一直咳嗽。",
+            "reply_text": "这个情况持续多久了？",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "duration",
+        "draft_before": {
+          "chief_complaint": [
+            "咳嗽",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "咳嗽",
+            "reported"
+          ],
+          "duration": [
+            null,
+            "unknown"
+          ]
+        },
+        "changes": {
+          "duration": [
+            null,
+            "unknown"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "uncertain_medication",
+      "reply": "我记不清。",
+      "expected_changes": {
+        "current_medication": [
+          null,
+          "unknown"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我咳嗽四天了。",
+            "reply_text": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "current_medication",
+        "draft_before": {
+          "chief_complaint": [
+            "咳嗽",
+            "reported"
+          ],
+          "duration": [
+            "四天",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "咳嗽",
+            "reported"
+          ],
+          "duration": [
+            "四天",
+            "reported"
+          ],
+          "current_medication": [
+            null,
+            "unknown"
+          ]
+        },
+        "changes": {
+          "current_medication": [
+            null,
+            "unknown"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "restate_confirm"
+      }
+    },
+    {
+      "id": "uncertain_chief",
+      "reply": "我记不清。",
+      "expected_changes": {
+        "chief_complaint": [
+          null,
+          "unknown"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "开始预问诊。",
+            "reply_text": "请问您这次主要哪里不舒服？",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "chief_complaint",
+        "draft_before": {},
+        "draft_after": {
+          "chief_complaint": [
+            null,
+            "unknown"
+          ]
+        },
+        "changes": {
+          "chief_complaint": [
+            null,
+            "unknown"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "skip_duration",
+      "reply": "先不说。",
+      "expected_changes": {
+        "duration": [
+          null,
+          "skipped"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "这次就是胸口疼。",
+            "reply_text": "这个情况持续多久了？",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "duration",
+        "draft_before": {
+          "chief_complaint": [
+            "胸口疼",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "胸口疼",
+            "reported"
+          ],
+          "duration": [
+            null,
+            "skipped"
+          ]
+        },
+        "changes": {
+          "duration": [
+            null,
+            "skipped"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "skip_medication",
+      "reply": "先不说。",
+      "expected_changes": {
+        "current_medication": [
+          null,
+          "skipped"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我这头痛三天了。",
+            "reply_text": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "current_medication",
+        "draft_before": {
+          "chief_complaint": [
+            "头痛",
+            "reported"
+          ],
+          "duration": [
+            "三天",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "头痛",
+            "reported"
+          ],
+          "duration": [
+            "三天",
+            "reported"
+          ],
+          "current_medication": [
+            null,
+            "skipped"
+          ]
+        },
+        "changes": {
+          "current_medication": [
+            null,
+            "skipped"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "restate_confirm"
+      }
+    },
+    {
+      "id": "short_duration_days",
+      "reply": "五天左右。",
+      "expected_changes": {
+        "duration": [
+          "五天",
+          "reported"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "就是觉得头晕。",
+            "reply_text": "这个情况持续多久了？",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "duration",
+        "draft_before": {
+          "chief_complaint": [
+            "头晕",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "头晕",
+            "reported"
+          ],
+          "duration": [
+            "五天",
+            "reported"
+          ]
+        },
+        "changes": {
+          "duration": [
+            "五天",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "short_duration_weeks",
+      "reply": "差不多两个星期。",
+      "expected_changes": {
+        "duration": [
+          "两个星期",
+          "reported"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "最近容易气短。",
+            "reply_text": "这个情况持续多久了？",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "duration",
+        "draft_before": {
+          "chief_complaint": [
+            "气短",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "气短",
+            "reported"
+          ],
+          "duration": [
+            "两个星期",
+            "reported"
+          ]
+        },
+        "changes": {
+          "duration": [
+            "两个星期",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "no_under_drug_question",
+      "reply": "没有。",
+      "expected_changes": {
+        "current_medication": [
+          "没有",
+          "denied"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我胸闷两天。",
+            "reply_text": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "current_medication",
+        "draft_before": {
+          "chief_complaint": [
+            "胸闷",
+            "reported"
+          ],
+          "duration": [
+            "两天",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "胸闷",
+            "reported"
+          ],
+          "duration": [
+            "两天",
+            "reported"
+          ],
+          "current_medication": [
+            "没有",
+            "denied"
+          ]
+        },
+        "changes": {
+          "current_medication": [
+            "没有",
+            "denied"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "restate_confirm"
+      }
+    },
+    {
+      "id": "no_under_duration_question",
+      "reply": "没有。",
+      "expected_changes": {},
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我有些心慌。",
+            "reply_text": "这个情况持续多久了？",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "duration",
+        "draft_before": {
+          "chief_complaint": [
+            "心慌",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "心慌",
+            "reported"
+          ]
+        },
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "negated_chief",
+      "reply": "没有咳嗽。",
+      "expected_changes": {
+        "chief_complaint": [
+          "咳嗽",
+          "denied"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {
+          "associated_symptoms": [
+            "咳嗽",
+            "denied"
+          ]
+        },
+        "changes": {
+          "associated_symptoms": [
+            "咳嗽",
+            "denied"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我要预问诊。",
+            "reply_text": "请问您这次主要哪里不舒服？",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "chief_complaint",
+        "draft_before": {},
+        "draft_after": {
+          "chief_complaint": [
+            "咳嗽",
+            "denied"
+          ]
+        },
+        "changes": {
+          "chief_complaint": [
+            "咳嗽",
+            "denied"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "correct_duration_under_drug_question",
+      "reply": "不是两天，是四天。",
+      "expected_changes": {
+        "duration": [
+          "四天",
+          "reported"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {
+          "duration": [
+            "四天",
+            "reported"
+          ]
+        },
+        "changes": {
+          "duration": [
+            "四天",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我头晕两天了。",
+            "reply_text": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "current_medication",
+        "draft_before": {
+          "chief_complaint": [
+            "头晕",
+            "reported"
+          ],
+          "duration": [
+            "两天",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "头晕",
+            "reported"
+          ],
+          "duration": [
+            "四天",
+            "reported"
+          ]
+        },
+        "changes": {
+          "duration": [
+            "四天",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "correct_complaint_under_drug_question",
+      "reply": "不是咳嗽，是胸闷。",
+      "expected_changes": {
+        "chief_complaint": [
+          "胸闷",
+          "reported"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {
+          "chief_complaint": [
+            "胸闷",
+            "reported"
+          ]
+        },
+        "changes": {
+          "chief_complaint": [
+            "胸闷",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我咳嗽两天。",
+            "reply_text": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "current_medication",
+        "draft_before": {
+          "chief_complaint": [
+            "咳嗽",
+            "reported"
+          ],
+          "duration": [
+            "两天",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "胸闷",
+            "reported"
+          ],
+          "duration": [
+            "两天",
+            "reported"
+          ]
+        },
+        "changes": {
+          "chief_complaint": [
+            "胸闷",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "name_drug_without_ellipsis",
+      "reply": "昨天吃了布洛芬。",
+      "expected_changes": {
+        "current_medication": [
+          "布洛芬",
+          "reported"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {
+          "current_medication": [
+            "布洛芬",
+            "reported"
+          ]
+        },
+        "changes": {
+          "current_medication": [
+            "布洛芬",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我喉咙痛一周了。",
+            "reply_text": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "current_medication",
+        "draft_before": {
+          "chief_complaint": [
+            "喉咙痛",
+            "reported"
+          ],
+          "duration": [
+            "一周",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "喉咙痛",
+            "reported"
+          ],
+          "duration": [
+            "一周",
+            "reported"
+          ],
+          "current_medication": [
+            "布洛芬",
+            "reported"
+          ]
+        },
+        "changes": {
+          "current_medication": [
+            "布洛芬",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "restate_confirm"
+      }
+    },
+    {
+      "id": "deny_drug_without_ellipsis",
+      "reply": "这几天没吃药。",
+      "expected_changes": {
+        "current_medication": [
+          "没吃药",
+          "denied"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "faq_answer"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我嗓子疼两天了。",
+            "reply_text": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "current_medication",
+        "draft_before": {
+          "chief_complaint": [
+            "嗓子疼",
+            "reported"
+          ],
+          "duration": [
+            "两天",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "嗓子疼",
+            "reported"
+          ],
+          "duration": [
+            "两天",
+            "reported"
+          ],
+          "current_medication": [
+            "没吃药",
+            "denied"
+          ]
+        },
+        "changes": {
+          "current_medication": [
+            "没吃药",
+            "denied"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "restate_confirm"
+      }
+    },
+    {
+      "id": "resume_duration_after_faq",
+      "reply": "大概三天。",
+      "expected_changes": {
+        "duration": [
+          "三天",
+          "reported"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我头痛。",
+            "reply_text": "这个情况持续多久了？",
+            "action": "ask_slot"
+          },
+          {
+            "text": "复诊签到去哪里？",
+            "reply_text": "您进门诊楼大厅后，直接到一层的复诊报到窗口签到候诊就行。我们继续刚才的记录。这个情况持续多久了？",
+            "action": "faq_resume_ask"
+          }
+        ],
+        "expected_slot": "duration",
+        "draft_before": {
+          "chief_complaint": [
+            "头痛",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "头痛",
+            "reported"
+          ],
+          "duration": [
+            "三天",
+            "reported"
+          ]
+        },
+        "changes": {
+          "duration": [
+            "三天",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "resume_medication_after_faq",
+      "reply": "我记不清。",
+      "expected_changes": {
+        "current_medication": [
+          null,
+          "unknown"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我胸闷一周了。",
+            "reply_text": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "ask_slot"
+          },
+          {
+            "text": "复诊要带什么？",
+            "reply_text": "复诊请带好身份证、上次看病的病历本，还有手头现有的检查报告，方便医生了解情况。我们继续刚才的记录。请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "faq_resume_ask"
+          }
+        ],
+        "expected_slot": "current_medication",
+        "draft_before": {
+          "chief_complaint": [
+            "胸闷",
+            "reported"
+          ],
+          "duration": [
+            "一周",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "胸闷",
+            "reported"
+          ],
+          "duration": [
+            "一周",
+            "reported"
+          ],
+          "current_medication": [
+            null,
+            "unknown"
+          ]
+        },
+        "changes": {
+          "current_medication": [
+            null,
+            "unknown"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "restate_confirm"
+      }
+    },
+    {
+      "id": "long_uncertain_duration",
+      "reply": "记不清多久了。",
+      "expected_changes": {
+        "duration": [
+          null,
+          "unknown"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "faq_answer"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我最近恶心。",
+            "reply_text": "这个情况持续多久了？",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "duration",
+        "draft_before": {
+          "chief_complaint": [
+            "恶心",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "恶心",
+            "reported"
+          ],
+          "duration": [
+            null,
+            "unknown"
+          ]
+        },
+        "changes": {
+          "duration": [
+            null,
+            "unknown"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "uncertain_drug_with_extra_words",
+      "reply": "吃过的药我忘了名字。",
+      "expected_changes": {
+        "current_medication": [
+          null,
+          "unknown"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {
+          "current_medication": [
+            null,
+            "unknown"
+          ]
+        },
+        "changes": {
+          "current_medication": [
+            null,
+            "unknown"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我腹痛一天了。",
+            "reply_text": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "current_medication",
+        "draft_before": {
+          "chief_complaint": [
+            "腹痛",
+            "reported"
+          ],
+          "duration": [
+            "一天",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "腹痛",
+            "reported"
+          ],
+          "duration": [
+            "一天",
+            "reported"
+          ],
+          "current_medication": [
+            null,
+            "unknown"
+          ]
+        },
+        "changes": {
+          "current_medication": [
+            null,
+            "unknown"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "restate_confirm"
+      }
+    },
+    {
+      "id": "unrelated_statement",
+      "reply": "我刚吃了面条。",
+      "expected_changes": {},
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {},
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "reprompt"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我头疼两周。",
+            "reply_text": "请问这次有用药，或者最近有换药吗？不知道可以跳过。",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "current_medication",
+        "draft_before": {
+          "chief_complaint": [
+            "头疼",
+            "reported"
+          ],
+          "duration": [
+            "两周",
+            "reported"
+          ]
+        },
+        "draft_after": {
+          "chief_complaint": [
+            "头疼",
+            "reported"
+          ],
+          "duration": [
+            "两周",
+            "reported"
+          ]
+        },
+        "changes": {},
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    },
+    {
+      "id": "explicit_duration_with_symptom",
+      "reply": "我发烧一天了。",
+      "expected_changes": {
+        "chief_complaint": [
+          "发烧",
+          "reported"
+        ],
+        "duration": [
+          "一天",
+          "reported"
+        ]
+      },
+      "final_only": {
+        "history": [],
+        "expected_slot": null,
+        "draft_before": {},
+        "draft_after": {
+          "chief_complaint": [
+            "发烧",
+            "reported"
+          ],
+          "duration": [
+            "一天",
+            "reported"
+          ]
+        },
+        "changes": {
+          "chief_complaint": [
+            "发烧",
+            "reported"
+          ],
+          "duration": [
+            "一天",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      },
+      "with_history": {
+        "history": [
+          {
+            "text": "我想预问诊。",
+            "reply_text": "请问您这次主要哪里不舒服？",
+            "action": "ask_slot"
+          }
+        ],
+        "expected_slot": "chief_complaint",
+        "draft_before": {},
+        "draft_after": {
+          "chief_complaint": [
+            "发烧",
+            "reported"
+          ],
+          "duration": [
+            "一天",
+            "reported"
+          ]
+        },
+        "changes": {
+          "chief_complaint": [
+            "发烧",
+            "reported"
+          ],
+          "duration": [
+            "一天",
+            "reported"
+          ]
+        },
+        "removed_slots": [],
+        "final_action": "ask_slot"
+      }
+    }
+  ]
+}

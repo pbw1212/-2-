@@ -1,10 +1,13 @@
-"""FAQ 检索模块：支持内置词表分词与 Jieba+字符二元组分词，运行 TF-IDF 或 BM25。"""
+"""离线 FAQ 检索，支持词项、字符编辑距离和可选的拼音融合。"""
 
 import logging
 import math
+import os
 import re
 import unicodedata
 from collections import Counter
+from functools import lru_cache
+from pathlib import Path
 
 DOMAIN_TERMS = tuple(dict.fromkeys((
     "检查报告", "身份证", "医保卡", "电子医保码", "医保电子凭证", "就诊卡", "处方单",
@@ -33,13 +36,31 @@ STOP_WORDS = frozenset(
 DEFAULT_THRESHOLDS = {
     "builtin": {"tfidf": (0.30, 0.06), "bm25": (6.5, 0.50)},
     "jieba": {"tfidf": (0.25, 0.06), "bm25": (6.0, 1.0)},
+    # 新方法暂用起始阈值，正式对照用开发集校准。
+    "char": {"tfidf": (0.30, 0.06), "bm25": (8.0, 1.0)},
+    "pkuseg": {"tfidf": (0.30, 0.06), "bm25": (6.0, 1.0)},
 }
 SEGMENTERS = tuple(DEFAULT_THRESHOLDS)
-RETRIEVERS = tuple(DEFAULT_THRESHOLDS["builtin"])
+STAGE2_SEGMENTERS = ("jieba", "char", "pkuseg")
+LEXICAL_RETRIEVERS = ("tfidf", "bm25")
+RETRIEVERS = (*LEXICAL_RETRIEVERS, "edit")
+EDIT_THRESHOLDS = (0.60, 0.08)
+PINYIN_THRESHOLDS = (0.65, 0.010)
 BM25_K1 = 1.2
 BM25_B = 0.75
 BIGRAM_WEIGHT = 0.30
+PINYIN_MIN_SIMILARITY = 0.75
+RRF_K = 60
+RRF_DEPTH = 5
+PINYIN_WEIGHT = 0.5
 _PUNCT_RE = re.compile(r"[^\u3400-\u9fffa-z0-9]+")
+
+
+def add_faq_options(parser):
+    parser.add_argument("--retriever", choices=RETRIEVERS, default="tfidf")
+    parser.add_argument("--segmenter", choices=SEGMENTERS, default="builtin")
+    parser.add_argument("--pkuseg-model", type=Path, help="本地 PKUSEG 医药模型目录")
+    parser.add_argument("--pinyin-assist", action="store_true", help="启用拼音排序融合")
 
 
 def token_counts(text):
@@ -48,9 +69,52 @@ def token_counts(text):
     return Counter(word for word in TOKEN.findall(normalized) if word not in BUILTIN_STOP_WORDS)
 
 
-def make_token_counter(segmenter):
+def _normalize(text):
+    return unicodedata.normalize("NFKC", text or "").lower()
+
+
+def _compact(text):
+    return _PUNCT_RE.sub("", _normalize(text))
+
+
+def _char_counts(text):
+    normalized = _normalize(text)
+    counts = Counter()
+    for span in _PUNCT_RE.split(normalized):
+        counts.update(span)
+        counts.update(span[i:i + 2] for i in range(len(span) - 1))
+    return counts
+
+
+@lru_cache(maxsize=1)
+def _load_pkuseg(model_dir):
+    try:
+        import spacy_pkuseg
+    except ImportError as exc:
+        raise ImportError(f"无法加载 PKUSEG，请检查 spacy-pkuseg 的安装及依赖：{exc}") from exc
+    return spacy_pkuseg.pkuseg(model_name=str(model_dir), user_dict=None)
+
+
+def make_token_counter(segmenter, *, pkuseg_model=None):
     if segmenter == "builtin":
         return token_counts
+    if segmenter == "char":
+        return _char_counts
+    if segmenter == "pkuseg":
+        if pkuseg_model is None:
+            raise ValueError("使用 PKUSEG 时需指定本地医药模型目录 --pkuseg-model")
+        model_dir = Path(os.path.abspath(pkuseg_model))
+        if not all((model_dir / name).is_file() for name in ("features.pkl", "weights.npz")):
+            raise ValueError(f"PKUSEG 模型目录缺少 features.pkl 或 weights.npz：{model_dir}")
+        tokenizer = _load_pkuseg(model_dir)
+
+        def pkuseg_counts(text):
+            return Counter(
+                word for word in tokenizer.cut(_normalize(text))
+                if word and not _PUNCT_RE.fullmatch(word) and word not in STOP_WORDS
+            )
+
+        return pkuseg_counts
 
     try:
         import jieba
@@ -64,7 +128,7 @@ def make_token_counter(segmenter):
 
     def jieba_counts(text):
         """结合 jieba 词语与中文字符二元组提取特征向量（词语权重高于字二元组）。"""
-        normalized = unicodedata.normalize("NFKC", text or "").lower()
+        normalized = _normalize(text)
         words = [
             word.strip()
             for word in tokenizer.lcut(normalized, cut_all=False)
@@ -84,6 +148,72 @@ def make_token_counter(segmenter):
     return jieba_counts
 
 
+def _edit_similarity(left, right):
+    """按较长序列归一化，字符与拼音音节使用相同的编辑距离。"""
+    if not left or not right:
+        return 0.0
+    if left == right:
+        return 1.0
+    if len(left) < len(right):
+        left, right = right, left
+    previous = list(range(len(right) + 1))
+    for row, source in enumerate(left, 1):
+        current = [row]
+        for column, target in enumerate(right, 1):
+            current.append(min(
+                previous[column] + 1,
+                current[-1] + 1,
+                previous[column - 1] + (source != target),
+            ))
+        previous = current
+    return 1 - previous[-1] / len(left)
+
+
+def _make_pinyin_encoder():
+    try:
+        from pypinyin import Style, lazy_pinyin
+    except ImportError as exc:
+        raise ImportError("使用拼音辅助前请安装 pypinyin") from exc
+
+    def encode(text):
+        # 以音节计距离，保留声调和原文中的数字、字母。
+        return tuple(lazy_pinyin(
+            _compact(text), style=Style.TONE3, neutral_tone_with_five=True, errors=list,
+        ))
+
+    return encode
+
+
+def _rank_variants(documents, score_document):
+    scores = {}
+    for faq_id, document in documents:
+        scores[faq_id] = max(scores.get(faq_id, 0.0), score_document(document))
+    return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+
+
+def _fuse_ranks(lexical, phonetic, lexical_min_score):
+    phonetic = [(faq_id, score) for faq_id, score in phonetic if score >= PINYIN_MIN_SIMILARITY]
+    supported = {faq_id for faq_id, _ in phonetic}
+    lexical = [
+        (faq_id, score) for faq_id, score in lexical
+        if score > 0 and (score >= lexical_min_score or faq_id in supported)
+    ]
+    scores = Counter()
+    for ranking, weight in ((lexical, 1.0), (phonetic, PINYIN_WEIGHT)):
+        previous_score = None
+        for position, (faq_id, score) in enumerate(ranking, 1):
+            if score != previous_score:
+                rank = position
+                previous_score = score
+            if rank > RRF_DEPTH:
+                break
+            scores[faq_id] += weight / (RRF_K + rank)
+    max_rrf = (1 + PINYIN_WEIGHT) / (RRF_K + 1)
+    return [(faq_id, score / max_rrf) for faq_id, score in sorted(
+        scores.items(), key=lambda item: (-item[1], item[0]),
+    )]
+
+
 def retrieval_status(ranked, min_score, min_margin):
     if not ranked or ranked[0][1] <= 0 or ranked[0][1] < min_score:
         return "no_match"
@@ -95,23 +225,42 @@ def retrieval_status(ranked, min_score, min_margin):
 class FaqIndex:
     def __init__(
         self, entries, min_score=None, min_margin=None, *, retriever="tfidf", segmenter="builtin",
+        pkuseg_model=None, pinyin_assist=False, lexical_min_score=None,
     ):
         if retriever not in RETRIEVERS:
             raise ValueError(f"未知检索器 {retriever}")
         if segmenter not in SEGMENTERS:
             raise ValueError(f"未知分词方式 {segmenter}")
+        if retriever == "edit" and pinyin_assist:
+            raise ValueError("拼音融合需要 TF-IDF 或 BM25 作为文字检索方案")
         self.retriever = retriever
-        self.segmenter = segmenter
-        self._token_counts = make_token_counter(segmenter)
-        default_score, default_margin = DEFAULT_THRESHOLDS[segmenter][retriever]
+        self.segmenter = "none" if retriever == "edit" else segmenter
+        self.pinyin_assist = pinyin_assist
+        if retriever == "edit":
+            default_score, default_margin = EDIT_THRESHOLDS
+        else:
+            lexical_score, lexical_margin = DEFAULT_THRESHOLDS[segmenter][retriever]
+            self._lexical_min_score = lexical_score if lexical_min_score is None else lexical_min_score
+            default_score, default_margin = (
+                PINYIN_THRESHOLDS if pinyin_assist else (lexical_score, lexical_margin)
+            )
         self.entries = {entry["faq_id"]: entry for entry in entries}
         self.min_score = default_score if min_score is None else min_score
         self.min_margin = default_margin if min_margin is None else min_margin
-        documents = [
-            (entry["faq_id"], self._token_counts(question))
+        questions = [
+            (entry["faq_id"], question)
             for entry in self.entries.values()
             for question in [entry["question"], *entry["variants"]]
         ]
+        if retriever == "edit":
+            self.documents = [(faq_id, _compact(question)) for faq_id, question in questions]
+            return
+
+        if pinyin_assist:
+            self._pinyin = _make_pinyin_encoder()
+            self._pinyin_documents = [(faq_id, self._pinyin(question)) for faq_id, question in questions]
+        self._token_counts = make_token_counter(segmenter, pkuseg_model=pkuseg_model)
+        documents = [(faq_id, self._token_counts(question)) for faq_id, question in questions]
         frequencies = Counter(
             term for _, counts in documents for term in counts
         )
@@ -154,6 +303,10 @@ class FaqIndex:
         }
 
     def rank(self, question):
+        if self.retriever == "edit":
+            query = _compact(question)
+            return _rank_variants(self.documents, lambda document: _edit_similarity(query, document))
+
         counts = self._token_counts(question)
         if self.retriever == "tfidf":
             query = self._unit_vector(counts)
@@ -163,12 +316,19 @@ class FaqIndex:
                 term: (BIGRAM_WEIGHT if term.startswith("b:") else 1.0)
                 for term in counts
             }
-        scores = {}
-        for faq_id, document in self.documents:
-            similarity = sum(weight * document.get(term, 0.0) for term, weight in query.items())
-            scores[faq_id] = max(scores.get(faq_id, 0.0), similarity)
-
-        return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+        lexical = _rank_variants(
+            self.documents,
+            lambda document: sum(weight * document.get(term, 0.0) for term, weight in query.items()),
+        )
+        if not self.pinyin_assist:
+            return lexical
+        syllables = self._pinyin(question)
+        phonetic = []
+        if len(syllables) >= 2:
+            phonetic = _rank_variants(
+                self._pinyin_documents, lambda document: _edit_similarity(syllables, document),
+            )
+        return _fuse_ranks(lexical, phonetic, self._lexical_min_score)
 
     def search(self, question):
         ranked = self.rank(question)

@@ -4,12 +4,23 @@ from dataclasses import asdict, dataclass, field
 from datetime import date
 import json
 from pathlib import Path
+import re
 import sqlite3
 from uuid import uuid4
 
+from .field_model import INTENT_MODES, INTENT_ROUTES
 from .nlu import AFFIRMATION, DIRECT_BOOK_REQUEST, NEGATION, CModule, make_event, normalize
-from .previsit import LABELS, PROMPTS, FieldValue, extract_fields
+from .previsit import LABELS, MEMORY_GAP, PROMPTS, FieldValue, extract_fields
 from .registration import Registration
+
+
+PREVISIT_FOLLOWUPS = ("duration", "current_medication")
+EXPLICIT_QUESTION = re.compile(
+    r"请问|想问|问一下|问问|顺便问|先问|咋|怎么|怎样|如何|为什么|什么|哪[儿里个头边块些种]|在哪|"
+    r"多少|几点|几楼|有没有|要不要|需不需要|带不带|能不能|可不可以|"
+    r"(?:还要|还得|需要|得)(?:再|继续)?(?:吃|用|服)?(?:多久|多长时间|几天)"
+)
+MEMORY_CUE = re.compile(MEMORY_GAP)
 
 
 class SummaryStore:
@@ -80,14 +91,24 @@ class DialogService:
     def __init__(
         self, db_path=":memory:", *, reference_date=None, max_retries=2,
         retriever="tfidf", segmenter="builtin", fallback_extractor=None,
+        pkuseg_model=None, pinyin_assist=False,
+        intent_classifier=None, intent_mode="shadow", intent_observer=None,
     ):
         if type(max_retries) is not int or max_retries < 0:
             raise ValueError("max_retries must be a nonnegative integer")
+        if intent_mode not in INTENT_MODES or (intent_mode == "assist" and intent_classifier is None):
+            raise ValueError("invalid intent mode or missing intent classifier")
         self.db_path = db_path
         self.reference_date = date.fromisoformat(reference_date).isoformat() if reference_date else date.today().isoformat()
         self.max_retries = max_retries
-        self.nlu = CModule(retriever=retriever, segmenter=segmenter)
+        self.nlu = CModule(
+            retriever=retriever, segmenter=segmenter,
+            pkuseg_model=pkuseg_model, pinyin_assist=pinyin_assist,
+        )
         self.fallback_extractor = fallback_extractor
+        self.intent_classifier = intent_classifier
+        self.intent_mode = intent_mode
+        self.intent_observer = intent_observer
         self.store = SummaryStore(db_path)
         self.sessions: dict[str, Session] = {}
         self.registration: Registration | None = None
@@ -173,6 +194,10 @@ class DialogService:
             return self._registration_turn(state, nlu, text, expected)
         if intent == "cancel" or clean in ("取消预问诊", "取消这次预问诊", "取消本次预问诊"):
             return self._reply(state, "好的，本次记录已取消。", "cancel_ack", end=True)
+        updates = None
+        if intent == "faq" and state.mode == "previsit" and expected in PREVISIT_FOLLOWUPS:
+            updates = extract_fields(text, expected)
+            intent = self._previsit_faq_route(state, text, clean, expected, updates.get(expected))
         if intent == "faq":
             answer = nlu.get("answer_text") or "这个问题不在本地流程问答库，请向现场工作人员咨询。"
             if state.mode == "previsit":
@@ -186,7 +211,10 @@ class DialogService:
                 state.confirmation_revision = None
                 return self._reply(state, "好的，您想更正哪一项？", "ask_correction", phase="collecting")
 
-        updates = extract_fields(text, expected)
+        if intent == "clarify":
+            return self._reprompt(state, intent_conflict=True)
+        if updates is None:
+            updates = extract_fields(text, expected)
         if state.mode == "idle" and intent == "book" and (not updates or DIRECT_BOOK_REQUEST.match(clean)):
             return self._registration_turn(state, nlu, text, expected)
         if not updates and text and state.mode == "previsit" and self.fallback_extractor:
@@ -203,9 +231,42 @@ class DialogService:
             state.mode = "previsit"
             return self._advance(state)
 
+        return self._reprompt(state)
+
+    def _previsit_faq_route(self, state, text, clean, expected, update):
+        if EXPLICIT_QUESTION.search(clean):
+            return "faq"
+        if update and (
+            update.status in ("unknown", "skipped")
+            or not (text.rstrip().endswith(("?", "？")) or clean.endswith(("吗", "么", "嘛")))
+        ):
+            return "previsit"
+
+        has_reply_evidence = update or (expected == "duration" and MEMORY_CUE.search(clean))
+        if self.intent_classifier is None or not has_reply_evidence:
+            return "faq"
+        suggestion = self.intent_classifier(text, PROMPTS[expected])
+        if suggestion not in INTENT_ROUTES:
+            suggestion = None
+        route = suggestion if self.intent_mode == "assist" and suggestion else "faq"
+        if self.intent_observer is not None:
+            self.intent_observer({
+                "type": "intent_decision",
+                "session_id": state.context["session_id"], "turn_id": state.context["turn_id"],
+                "expected_slot": expected, "mode": self.intent_mode, "rule_route": "faq",
+                "model_route": suggestion, "selected_route": route,
+            })
+        return route
+
+    def _reprompt(self, state, *, intent_conflict=False):
         state.reprompts += 1
         if state.reprompts > self.max_retries:
             return self._reply(state, "本次对话先结束，您可以重新开始。", "exit_after_reprompt", end=True)
+        if intent_conflict:
+            return self._reply(
+                state, "您是在回答刚才的问题，还是想咨询就医流程？请再说一遍。",
+                "clarify_intent", phase="collecting", expected=state.context["payload"]["expected_slot"],
+            )
         if state.mode == "previsit":
             return self._advance(state, prefix="我没听清。")
         return self._reply(state, "请说明这次哪里不舒服，或直接问复诊流程。", "reprompt")
