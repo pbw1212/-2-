@@ -1,0 +1,5534 @@
+{
+  "dataset": "BAAI/SeniorTalk",
+  "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+  "configuration": "sentence_data",
+  "split": "test",
+  "official_test_utterances": 5869,
+  "parquet": [
+    {
+      "file": "test-00000-of-00003.parquet",
+      "sha256": "1ec60bb39dcae39b1e9458aa59e2c9d99e096af98b4833c0df06a4ab94e66819",
+      "rows": 1957
+    },
+    {
+      "file": "test-00001-of-00003.parquet",
+      "sha256": "f39307cb974c820b4bd80dfed7e2f10eb0103e7e3ce4e292ec77b64afc90d95f",
+      "rows": 1956
+    },
+    {
+      "file": "test-00002-of-00003.parquet",
+      "sha256": "ae0dc28266be9ffff989d506551d1d96237329950bff861ee73a1cf0bbcbe180",
+      "rows": 1956
+    }
+  ],
+  "selection": {
+    "method": "lowest seeded hash ranks within each filename speaker prefix",
+    "maximum_per_prefix": 15,
+    "prefix_count": 19,
+    "seed": 20261203,
+    "skip_counts": {},
+    "eligible": 5869,
+    "rank_definition": "SHA256 of ASCII seed + ':' + zero-based official test row index; use first eight bytes as unsigned big-endian integer; select smallest values",
+    "prefix_extraction": "match (Elderly\\d+)S\\d+W\\d+ at the start of the released audio filename"
+  },
+  "evaluated_utterances": 285,
+  "audio_hours": 0.18015164930555558,
+  "reference_characters": 2752,
+  "sample_formats": {
+    "16000Hz/2ch": 285
+  },
+  "repo_head": "adaaa0532cdf1c7fa37465418f9ecee8c173a8d6",
+  "model": "sherpa-onnx-x-asr-160ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05",
+  "decoder_configuration": "production Zipformer default, no hotwords",
+  "recognizer_threads_per_worker": 1,
+  "normalization": "module_a.text_metrics.normalize",
+  "timing_scope": "entire labeled utterances, local Windows, non-real-time WAV feeding",
+  "evaluation_scope": "paired ASR on same sentence boundaries; no endpoint, wake, array or Pi claims",
+  "methods": {
+    "single": {
+      "cer": 0.24600290697674418,
+      "edits": 677,
+      "empty_predictions": 42,
+      "exact_utterances": 38
+    },
+    "single_gtcrn": {
+      "cer": 0.28161337209302323,
+      "edits": 775,
+      "empty_predictions": 46,
+      "exact_utterances": 24
+    }
+  },
+  "paired": {
+    "gtcrn_fewer_errors": 23,
+    "gtcrn_more_errors": 71,
+    "same_error_count": 191,
+    "cer_delta_gtcrn_minus_single": 0.03561046511627905,
+    "within_sample_group_bootstrap_95pct_cer_delta": [
+      0.021676761236850493,
+      0.05117967332123412
+    ]
+  },
+  "per_utterance": [
+    {
+      "test_row": 44,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0045.wav",
+      "duration_seconds": 3.604,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 22,
+      "single": {
+        "edits": 8,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 76,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0077.wav",
+      "duration_seconds": 1.88,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 79,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0080.wav",
+      "duration_seconds": 2.896,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 15,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 97,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0098.wav",
+      "duration_seconds": 2.418,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 98,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0099.wav",
+      "duration_seconds": 4.169,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 20,
+      "single": {
+        "edits": 8,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 13,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 110,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0111.wav",
+      "duration_seconds": 3.909,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 23,
+      "single": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 9,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 125,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0126.wav",
+      "duration_seconds": 2.11,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 10,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 165,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0166.wav",
+      "duration_seconds": 0.77,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 170,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0171.wav",
+      "duration_seconds": 0.455,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 182,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0183.wav",
+      "duration_seconds": 1.254,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 184,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0185.wav",
+      "duration_seconds": 3.969,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 17,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 185,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0186.wav",
+      "duration_seconds": 4.4449375,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 23,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 198,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0199.wav",
+      "duration_seconds": 2.199,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 199,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0200.wav",
+      "duration_seconds": 3.521,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 15,
+      "single": {
+        "edits": 9,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 230,
+      "group": "elderly0014",
+      "utterance_id": "Elderly0014S0046W0231.wav",
+      "duration_seconds": 0.931,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 274,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0040.wav",
+      "duration_seconds": 6.742,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 27,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 296,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0062.wav",
+      "duration_seconds": 2.02,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 315,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0081.wav",
+      "duration_seconds": 4.139,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 18,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 335,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0101.wav",
+      "duration_seconds": 3.071,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 348,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0114.wav",
+      "duration_seconds": 2.008,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 358,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0124.wav",
+      "duration_seconds": 4.347,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 366,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0132.wav",
+      "duration_seconds": 4.731,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 18,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 370,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0136.wav",
+      "duration_seconds": 2.583,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 387,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0153.wav",
+      "duration_seconds": 3.503,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 399,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0165.wav",
+      "duration_seconds": 1.495,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 17,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 17,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 420,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0186.wav",
+      "duration_seconds": 1.939,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 10,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 425,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0191.wav",
+      "duration_seconds": 4.977,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 455,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0221.wav",
+      "duration_seconds": 3.478,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 18,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 465,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0231.wav",
+      "duration_seconds": 1.675,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 10,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 479,
+      "group": "elderly0015",
+      "utterance_id": "Elderly0015S0103W0245.wav",
+      "duration_seconds": 0.745,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 491,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0007.wav",
+      "duration_seconds": 2.071,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 498,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0014.wav",
+      "duration_seconds": 2.786,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 507,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0023.wav",
+      "duration_seconds": 3.274,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 521,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0037.wav",
+      "duration_seconds": 5.505,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 23,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 527,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0043.wav",
+      "duration_seconds": 2.698,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 531,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0047.wav",
+      "duration_seconds": 5.765,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 27,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 548,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0064.wav",
+      "duration_seconds": 4.2,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 18,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 550,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0066.wav",
+      "duration_seconds": 2.0779375,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 575,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0091.wav",
+      "duration_seconds": 0.463,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 615,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0131.wav",
+      "duration_seconds": 4.411,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 631,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0147.wav",
+      "duration_seconds": 3.169,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 634,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0150.wav",
+      "duration_seconds": 6.533,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 26,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 639,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0155.wav",
+      "duration_seconds": 5.801,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 21,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 640,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0156.wav",
+      "duration_seconds": 4.014,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 17,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 681,
+      "group": "elderly0027",
+      "utterance_id": "Elderly0027S0039W0197.wav",
+      "duration_seconds": 1.232,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 716,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0034.wav",
+      "duration_seconds": 2.012,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 719,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0037.wav",
+      "duration_seconds": 4.729,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 19,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 727,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0045.wav",
+      "duration_seconds": 0.905,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 772,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0090.wav",
+      "duration_seconds": 1.618,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 773,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0091.wav",
+      "duration_seconds": 1.688,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 805,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0123.wav",
+      "duration_seconds": 1.346,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 809,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0127.wav",
+      "duration_seconds": 2.814,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 821,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0139.wav",
+      "duration_seconds": 1.976,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 852,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0170.wav",
+      "duration_seconds": 3.642,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 17,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 876,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0194.wav",
+      "duration_seconds": 2.092,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 916,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0234.wav",
+      "duration_seconds": 2.866,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 931,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0249.wav",
+      "duration_seconds": 1.415,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 935,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0253.wav",
+      "duration_seconds": 2.133,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 10,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 939,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0257.wav",
+      "duration_seconds": 4.703,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 24,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 955,
+      "group": "elderly0033",
+      "utterance_id": "Elderly0033S0059W0273.wav",
+      "duration_seconds": 2.808,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 976,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0012.wav",
+      "duration_seconds": 0.7590625,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 983,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0019.wav",
+      "duration_seconds": 1.08,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1002,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0038.wav",
+      "duration_seconds": 1.592,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1018,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0054.wav",
+      "duration_seconds": 2.575,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1021,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0057.wav",
+      "duration_seconds": 2.681,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 1043,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0079.wav",
+      "duration_seconds": 4.185,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 21,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1044,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0080.wav",
+      "duration_seconds": 0.75,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1052,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0088.wav",
+      "duration_seconds": 1.717,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1105,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0141.wav",
+      "duration_seconds": 1.27,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1141,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0177.wav",
+      "duration_seconds": 1.221,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1191,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0227.wav",
+      "duration_seconds": 2.672,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1242,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0278.wav",
+      "duration_seconds": 1.003,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1259,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0295.wav",
+      "duration_seconds": 6.022,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 34,
+      "single": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1278,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0314.wav",
+      "duration_seconds": 0.885,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 1279,
+      "group": "elderly0035",
+      "utterance_id": "Elderly0035S0074W0315.wav",
+      "duration_seconds": 2.279,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1319,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0040.wav",
+      "duration_seconds": 4.193,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 19,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1349,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0070.wav",
+      "duration_seconds": 1.718,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1367,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0088.wav",
+      "duration_seconds": 1.208,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1380,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0101.wav",
+      "duration_seconds": 1.524,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1392,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0113.wav",
+      "duration_seconds": 3.428,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 21,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1405,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0126.wav",
+      "duration_seconds": 2.373,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1406,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0127.wav",
+      "duration_seconds": 2.299,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 13,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1409,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0130.wav",
+      "duration_seconds": 0.638,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1425,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0146.wav",
+      "duration_seconds": 0.943,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1430,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0151.wav",
+      "duration_seconds": 0.248,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 1434,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0155.wav",
+      "duration_seconds": 0.387,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1456,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0177.wav",
+      "duration_seconds": 1.685,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1460,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0181.wav",
+      "duration_seconds": 3.105,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1480,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0201.wav",
+      "duration_seconds": 0.387,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 1486,
+      "group": "elderly0036",
+      "utterance_id": "Elderly0036S0106W0207.wav",
+      "duration_seconds": 0.255,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1545,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0050.wav",
+      "duration_seconds": 3.034,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 17,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1570,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0075.wav",
+      "duration_seconds": 0.871,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1575,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0080.wav",
+      "duration_seconds": 2.582,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1596,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0101.wav",
+      "duration_seconds": 2.94,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 15,
+      "single": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1618,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0123.wav",
+      "duration_seconds": 0.455,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 1624,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0129.wav",
+      "duration_seconds": 2.2989375,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 15,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1638,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0143.wav",
+      "duration_seconds": 3.828,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 9,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1646,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0151.wav",
+      "duration_seconds": 5.059,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 27,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1659,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0164.wav",
+      "duration_seconds": 1.683,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1693,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0198.wav",
+      "duration_seconds": 1.382,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1713,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0218.wav",
+      "duration_seconds": 4.052,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1738,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0243.wav",
+      "duration_seconds": 2.894,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1759,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0264.wav",
+      "duration_seconds": 3.007,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 15,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1772,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0277.wav",
+      "duration_seconds": 0.661,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1773,
+      "group": "elderly0051",
+      "utterance_id": "Elderly0051S0146W0278.wav",
+      "duration_seconds": 0.511,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1848,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0011.wav",
+      "duration_seconds": 0.376,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1857,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0020.wav",
+      "duration_seconds": 0.4120625,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1859,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0022.wav",
+      "duration_seconds": 2.778,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 11,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 11,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1868,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0031.wav",
+      "duration_seconds": 1.236,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1908,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0071.wav",
+      "duration_seconds": 3.456,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 18,
+      "single": {
+        "edits": 14,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 13,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1912,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0075.wav",
+      "duration_seconds": 2.786,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 9,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1936,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0099.wav",
+      "duration_seconds": 0.54,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1989,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0152.wav",
+      "duration_seconds": 2.151,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1993,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0156.wav",
+      "duration_seconds": 0.485,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 1996,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0159.wav",
+      "duration_seconds": 1.79,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2034,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0197.wav",
+      "duration_seconds": 1.214,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2169,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0332.wav",
+      "duration_seconds": 0.591,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2171,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0334.wav",
+      "duration_seconds": 0.503,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2208,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0371.wav",
+      "duration_seconds": 1.222,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2212,
+      "group": "elderly0060",
+      "utterance_id": "Elderly0060S0196W0375.wav",
+      "duration_seconds": 0.448,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2269,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0052.wav",
+      "duration_seconds": 1.349,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 10,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2275,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0058.wav",
+      "duration_seconds": 1.998,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2293,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0076.wav",
+      "duration_seconds": 1.112,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2300,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0083.wav",
+      "duration_seconds": 1.517,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2325,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0108.wav",
+      "duration_seconds": 2.986,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 23,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2330,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0113.wav",
+      "duration_seconds": 0.696,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 3,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2337,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0120.wav",
+      "duration_seconds": 3.978,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 24,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2349,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0132.wav",
+      "duration_seconds": 4.958,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 24,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2375,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0158.wav",
+      "duration_seconds": 1.488,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2406,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0189.wav",
+      "duration_seconds": 0.361,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2440,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0223.wav",
+      "duration_seconds": 2.187,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 13,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2488,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0271.wav",
+      "duration_seconds": 1.59,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2498,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0281.wav",
+      "duration_seconds": 2.501,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 12,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2519,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0302.wav",
+      "duration_seconds": 1.907,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2562,
+      "group": "elderly0061",
+      "utterance_id": "Elderly0061S0198W0345.wav",
+      "duration_seconds": 1.3530625,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2596,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0025.wav",
+      "duration_seconds": 3.373,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2635,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0064.wav",
+      "duration_seconds": 2.042,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2637,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0066.wav",
+      "duration_seconds": 0.764,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2649,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0078.wav",
+      "duration_seconds": 3.395,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 17,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2728,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0157.wav",
+      "duration_seconds": 2.536,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2740,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0169.wav",
+      "duration_seconds": 1.9169375,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2754,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0183.wav",
+      "duration_seconds": 1.826,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2770,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0199.wav",
+      "duration_seconds": 1.255,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2771,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0200.wav",
+      "duration_seconds": 1.84,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2785,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0214.wav",
+      "duration_seconds": 0.339,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2794,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0223.wav",
+      "duration_seconds": 2.107,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2809,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0238.wav",
+      "duration_seconds": 0.456,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2847,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0276.wav",
+      "duration_seconds": 0.868,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2930,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0359.wav",
+      "duration_seconds": 0.374,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 4,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2935,
+      "group": "elderly0064",
+      "utterance_id": "Elderly0064S0209W0364.wav",
+      "duration_seconds": 0.632,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 3,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2945,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0010.wav",
+      "duration_seconds": 2.345,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2960,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0025.wav",
+      "duration_seconds": 3.853,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 10,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 2963,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0028.wav",
+      "duration_seconds": 3.923,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 13,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3006,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0071.wav",
+      "duration_seconds": 1.055,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3045,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0110.wav",
+      "duration_seconds": 0.761,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3059,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0124.wav",
+      "duration_seconds": 4.456,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 21,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3094,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0159.wav",
+      "duration_seconds": 0.801,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3099,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0164.wav",
+      "duration_seconds": 3.733,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 19,
+      "single": {
+        "edits": 8,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 9,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3105,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0170.wav",
+      "duration_seconds": 1.79,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3111,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0176.wav",
+      "duration_seconds": 2.842,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 13,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3141,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0206.wav",
+      "duration_seconds": 0.625,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 2,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3149,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0214.wav",
+      "duration_seconds": 1.228,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3166,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0231.wav",
+      "duration_seconds": 2.264,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3183,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0248.wav",
+      "duration_seconds": 1.058,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3186,
+      "group": "elderly0071",
+      "utterance_id": "Elderly0071S0233W0251.wav",
+      "duration_seconds": 3.485,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 17,
+      "single": {
+        "edits": 14,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 15,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3240,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0028.wav",
+      "duration_seconds": 1.95,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 3269,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0057.wav",
+      "duration_seconds": 0.459,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3278,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0066.wav",
+      "duration_seconds": 0.481,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 2,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3300,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0088.wav",
+      "duration_seconds": 0.547,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3302,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0090.wav",
+      "duration_seconds": 1.998,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3407,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0195.wav",
+      "duration_seconds": 4.404,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 18,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3430,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0218.wav",
+      "duration_seconds": 3.336,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 20,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3433,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0221.wav",
+      "duration_seconds": 1.254,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3448,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0236.wav",
+      "duration_seconds": 2.749,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3489,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0277.wav",
+      "duration_seconds": 4.984,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 30,
+      "single": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3499,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0287.wav",
+      "duration_seconds": 1.491,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 10,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3502,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0290.wav",
+      "duration_seconds": 2.229,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3524,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0312.wav",
+      "duration_seconds": 1.385,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 3577,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0365.wav",
+      "duration_seconds": 2.683,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3582,
+      "group": "elderly0077",
+      "utterance_id": "Elderly0077S0245W0370.wav",
+      "duration_seconds": 1.201,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3656,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0044.wav",
+      "duration_seconds": 8.606,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 26,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3665,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0065.wav",
+      "duration_seconds": 4.862,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 15,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3673,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0078.wav",
+      "duration_seconds": 4.056,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 13,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3706,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0160.wav",
+      "duration_seconds": 3.379,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3709,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0168.wav",
+      "duration_seconds": 4.927,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3713,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0175.wav",
+      "duration_seconds": 10.327,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 38,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3750,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0251.wav",
+      "duration_seconds": 2.215,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3790,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0340.wav",
+      "duration_seconds": 3.971,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3792,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0343.wav",
+      "duration_seconds": 4.469,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 17,
+      "single": {
+        "edits": 8,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 9,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3800,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0356.wav",
+      "duration_seconds": 0.421,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3803,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0362.wav",
+      "duration_seconds": 7.106,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 29,
+      "single": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3807,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0367.wav",
+      "duration_seconds": 0.674,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3812,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0379.wav",
+      "duration_seconds": 8.373,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 31,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3827,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0414.wav",
+      "duration_seconds": 0.306,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3828,
+      "group": "elderly0101",
+      "utterance_id": "Elderly0101S0004W0416.wav",
+      "duration_seconds": 3.235,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3854,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0026.wav",
+      "duration_seconds": 1.127,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3871,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0103.wav",
+      "duration_seconds": 2.313,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3903,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0251.wav",
+      "duration_seconds": 1.48,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3947,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0381.wav",
+      "duration_seconds": 3.05,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3955,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0409.wav",
+      "duration_seconds": 0.967,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 3969,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0455.wav",
+      "duration_seconds": 1.467,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3981,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0479.wav",
+      "duration_seconds": 0.364,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 3998,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0558.wav",
+      "duration_seconds": 0.684,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4012,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0638.wav",
+      "duration_seconds": 0.861,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4038,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0780.wav",
+      "duration_seconds": 0.612,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4046,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0808.wav",
+      "duration_seconds": 3.573,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 23,
+      "single": {
+        "edits": 11,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 9,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4086,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0975.wav",
+      "duration_seconds": 1.273,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4091,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W0999.wav",
+      "duration_seconds": 1.247,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4092,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W1003.wav",
+      "duration_seconds": 0.341,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4103,
+      "group": "elderly0110",
+      "utterance_id": "Elderly0110S0203W1038.wav",
+      "duration_seconds": 1.913,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 10,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4124,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0009.wav",
+      "duration_seconds": 0.7,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 3,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4159,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0146.wav",
+      "duration_seconds": 2.042,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4174,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0193.wav",
+      "duration_seconds": 1.702,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4177,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0202.wav",
+      "duration_seconds": 1.608,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4198,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0265.wav",
+      "duration_seconds": 0.368,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4212,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0308.wav",
+      "duration_seconds": 0.886,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4277,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0542.wav",
+      "duration_seconds": 1.991,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4294,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0605.wav",
+      "duration_seconds": 0.285,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4302,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0627.wav",
+      "duration_seconds": 1.32,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4312,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0661.wav",
+      "duration_seconds": 0.28,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4322,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0715.wav",
+      "duration_seconds": 0.325,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4353,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W0862.wav",
+      "duration_seconds": 0.47,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4379,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W1001.wav",
+      "duration_seconds": 0.288,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4410,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W1095.wav",
+      "duration_seconds": 1.303,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4441,
+      "group": "elderly0112",
+      "utterance_id": "Elderly0112S0228W1224.wav",
+      "duration_seconds": 1.571,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4475,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0040.wav",
+      "duration_seconds": 4.412,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 19,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4480,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0062.wav",
+      "duration_seconds": 2.392,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4505,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0121.wav",
+      "duration_seconds": 1.436,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4512,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0143.wav",
+      "duration_seconds": 4.984,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 24,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 4541,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0226.wav",
+      "duration_seconds": 2.132,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 8,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 4554,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0270.wav",
+      "duration_seconds": 2.578,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 13,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4580,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0332.wav",
+      "duration_seconds": 2.137,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 10,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4587,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0351.wav",
+      "duration_seconds": 0.437,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 3,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4611,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0423.wav",
+      "duration_seconds": 0.923,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4613,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0425.wav",
+      "duration_seconds": 1.01,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4685,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0631.wav",
+      "duration_seconds": 2.556,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 4695,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0665.wav",
+      "duration_seconds": 2.614,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4701,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0696.wav",
+      "duration_seconds": 1.793,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 4727,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0783.wav",
+      "duration_seconds": 3.686,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 8,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 9,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4776,
+      "group": "elderly0113",
+      "utterance_id": "Elderly0113S0231W0970.wav",
+      "duration_seconds": 0.806,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4804,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0020.wav",
+      "duration_seconds": 0.947,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4854,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0113.wav",
+      "duration_seconds": 1.777,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4881,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0141.wav",
+      "duration_seconds": 4.64,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 25,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4901,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0161.wav",
+      "duration_seconds": 3.153,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 17,
+      "single": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4928,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0208.wav",
+      "duration_seconds": 1.644,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 10,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 4936,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0217.wav",
+      "duration_seconds": 0.827,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 5012,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0395.wav",
+      "duration_seconds": 0.93,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5022,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0405.wav",
+      "duration_seconds": 2.906,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 20,
+      "single": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 7,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5023,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0406.wav",
+      "duration_seconds": 0.503,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5027,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0410.wav",
+      "duration_seconds": 1.375,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 9,
+      "single": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 5,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5059,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0442.wav",
+      "duration_seconds": 0.517,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5060,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0443.wav",
+      "duration_seconds": 1.167,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 6,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5098,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0481.wav",
+      "duration_seconds": 1.356,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5113,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0497.wav",
+      "duration_seconds": 0.824,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5119,
+      "group": "elderly0123",
+      "utterance_id": "Elderly0123S0015W0503.wav",
+      "duration_seconds": 0.992,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 5,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 5144,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0011.wav",
+      "duration_seconds": 0.547,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5153,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0038.wav",
+      "duration_seconds": 2.701,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5161,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0051.wav",
+      "duration_seconds": 3.583,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5163,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0075.wav",
+      "duration_seconds": 1.223,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      }
+    },
+    {
+      "test_row": 5179,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0118.wav",
+      "duration_seconds": 4.528,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 13,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5185,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0135.wav",
+      "duration_seconds": 0.623,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5187,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0147.wav",
+      "duration_seconds": 4.953,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5195,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0213.wav",
+      "duration_seconds": 5.762,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 20,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5198,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0216.wav",
+      "duration_seconds": 3.32,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5206,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0226.wav",
+      "duration_seconds": 2.079,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5213,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0236.wav",
+      "duration_seconds": 4.132,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5239,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0276.wav",
+      "duration_seconds": 3.141,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 12,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5258,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0343.wav",
+      "duration_seconds": 5.024,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 15,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5268,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0367.wav",
+      "duration_seconds": 5.505,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 16,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5282,
+      "group": "elderly0127",
+      "utterance_id": "Elderly0127S0064W0400.wav",
+      "duration_seconds": 5.76,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 14,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5326,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0167W0004.wav",
+      "duration_seconds": 1.49,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 7,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5351,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0167W0102.wav",
+      "duration_seconds": 0.959,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5414,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0167W0292.wav",
+      "duration_seconds": 1.217,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5423,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0167W0366.wav",
+      "duration_seconds": 6.476,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 24,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5424,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0167W0372.wav",
+      "duration_seconds": 3.171,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 11,
+      "single": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5425,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0167W0375.wav",
+      "duration_seconds": 5.941,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 28,
+      "single": {
+        "edits": 6,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 12,
+        "empty_prediction": false,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5434,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0167W0393.wav",
+      "duration_seconds": 0.876,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5499,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0167W0590.wav",
+      "duration_seconds": 0.827,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 2,
+      "single": {
+        "edits": 0,
+        "empty_prediction": false,
+        "exact": true
+      },
+      "single_gtcrn": {
+        "edits": 2,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5594,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0168W0036.wav",
+      "duration_seconds": 0.803,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5595,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0168W0046.wav",
+      "duration_seconds": 0.827,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5597,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0168W0051.wav",
+      "duration_seconds": 0.762,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5710,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0168W0336.wav",
+      "duration_seconds": 0.599,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5720,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0168W0359.wav",
+      "duration_seconds": 0.809,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 4,
+      "single": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 4,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5752,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0168W0450.wav",
+      "duration_seconds": 0.312,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 1,
+      "single": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 1,
+        "empty_prediction": true,
+        "exact": false
+      }
+    },
+    {
+      "test_row": 5755,
+      "group": "elderly0142",
+      "utterance_id": "Elderly0142S0168W0456.wav",
+      "duration_seconds": 3.671,
+      "sample_rate": 16000,
+      "channels": 2,
+      "reference_characters": 15,
+      "single": {
+        "edits": 4,
+        "empty_prediction": false,
+        "exact": false
+      },
+      "single_gtcrn": {
+        "edits": 3,
+        "empty_prediction": false,
+        "exact": false
+      }
+    }
+  ],
+  "processing_wall_seconds": 156.64387949999946,
+  "stage2_frontend_configuration": {
+    "reference_channel_index": 0,
+    "locate": false,
+    "beamform": false,
+    "single": "without enhancement",
+    "single_gtcrn": "same reference channel with streaming GTCRN",
+    "source_segmentation": "official sentence clips, always decode to end of file"
+  },
+  "run_date_Asia_Shanghai": "2026-12-03",
+  "dataset_url": "https://huggingface.co/datasets/BAAI/SeniorTalk",
+  "model_assets_sha256": {
+    "encoder.int8.onnx": "aad87c04ae3a6332f14560f602b830bafa669e6d8f0db9879debc7c5071765c8",
+    "decoder.onnx": "fd2ac10c5936a1411f7a68e669e8cfec882b17791dd2ca44ab9baf69bb8ab855",
+    "joiner.int8.onnx": "82e88dad29301e29144565cd3b7347fa163f07ddb30ea60346b7c4c536adf4ba",
+    "gtcrn_simple.onnx": "e77603ac0c23dac3227dd2d7135b3a585cbee2679048aecfa886657d3ae1b534"
+  },
+  "runtime": {
+    "sherpa_onnx": "2.0.3"
+  },
+  "duration_diagnostics": {
+    "at_most_1_second": {
+      "utterances": 78,
+      "reference_characters": 160,
+      "single": {
+        "empty_predictions": 39,
+        "cer": 0.60625
+      },
+      "single_gtcrn": {
+        "empty_predictions": 43,
+        "cer": 0.68125
+      }
+    },
+    "over_1_second": {
+      "utterances": 207,
+      "reference_characters": 2592,
+      "single": {
+        "empty_predictions": 3,
+        "cer": 0.22376543209876543
+      },
+      "single_gtcrn": {
+        "empty_predictions": 3,
+        "cer": 0.2569444444444444
+      }
+    }
+  }
+}
