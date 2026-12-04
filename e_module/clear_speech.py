@@ -251,10 +251,11 @@ def apply_elderly_clarity_eq(
     gain_db: float = 2.8,
 ) -> np.ndarray:
     """Zero-phase 1.5-4.0 kHz consonant clarity boost + soft-knee DRC for elderly listeners."""
-    if wav.size < 32 or abs(gain_db) < 1e-3:
+    if wav.size < 32 or abs(gain_db) < 1e-3 or sr <= 2000:
         return wav.astype(np.float32)
 
-    b, a = _peaking_eq_biquad(float(sr), center_hz, q, gain_db)
+    safe_center_hz = min(float(center_hz), 0.40 * float(sr))
+    b, a = _peaking_eq_biquad(float(sr), safe_center_hz, q, gain_db)
     sos = signal.tf2sos(b, a)
     filtered = signal.sosfiltfilt(sos, wav.astype(np.float64))
 
@@ -282,8 +283,12 @@ def measure_clarity_band_ratio_db(
         return 0.0
     x = wav.astype(np.float64)
     freqs, psd = signal.welch(x, fs=sr, nperseg=min(2048, len(x)))
-    total_mask = np.logical_and(freqs >= 100.0, freqs <= 7500.0)
-    clarity_mask = np.logical_and(freqs >= low_hz, freqs <= high_hz)
+    nyq_safe = 0.45 * float(sr)
+    total_high = min(7500.0, nyq_safe)
+    clarity_high = min(float(high_hz), nyq_safe)
+    clarity_low = min(float(low_hz), clarity_high * 0.8)
+    total_mask = np.logical_and(freqs >= 100.0, freqs <= total_high)
+    clarity_mask = np.logical_and(freqs >= clarity_low, freqs <= clarity_high)
     total_e = float(np.sum(psd[total_mask])) + 1e-18
     clarity_e = float(np.sum(psd[clarity_mask])) + 1e-18
     return round(10.0 * np.log10(clarity_e / total_e), 3)

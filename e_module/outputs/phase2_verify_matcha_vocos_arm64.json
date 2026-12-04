@@ -1,0 +1,123 @@
+{
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "python": "3.10.22",
+    "git_commit": "89417e4",
+    "aplay_l": "unavailable",
+    "arecord_l": "unavailable"
+  },
+  "tts_backend": "matcha_vocos",
+  "threads": 2,
+  "play_mode": "mock_player",
+  "audio_device": "default",
+  "sample_rate": 22050,
+  "cold_load_ms": 1266.73,
+  "warmup_ms": 42.42,
+  "mic_events": [
+    [
+      "flush_open",
+      1
+    ],
+    [
+      "pause",
+      1
+    ],
+    [
+      "flush_open",
+      2
+    ],
+    [
+      "pause",
+      2
+    ],
+    [
+      "flush_open",
+      3
+    ],
+    [
+      "pause",
+      3
+    ]
+  ],
+  "verified_cases": [
+    "continuous_two_turn_gating",
+    "t03_early_context_plus_playback_failure_retry_single_listen",
+    "stale_turn_ignored",
+    "duplicate_reply_id_reused",
+    "mutated_reply_id_rejected",
+    "stale_session_ignored",
+    "handoff_authorization_and_revision_parity"
+  ],
+  "protocol_jsonl": "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/outputs/phase2_verify_matcha_vocos_arm64_protocol.jsonl",
+  "trace_jsonl": "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/outputs/phase2_verify_matcha_vocos_arm64.jsonl",
+  "latency_analysis": {
+    "trace_path": "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/outputs/phase2_verify_matcha_vocos_arm64.jsonl",
+    "turn_count": 4,
+    "summary": {
+      "tts_total_ms_median": 195.81,
+      "tts_total_ms_p90": 279.51,
+      "e_request_to_play_start_ms_median": 71.5,
+      "e_request_to_play_start_ms_p90": 93.5,
+      "turn_stop_to_play_start_ms_median": null,
+      "turn_stop_to_play_start_ms_p90": null,
+      "uncached_rtf_median": 0.04,
+      "uncached_rtf_p90": 0.04
+    },
+    "turns": [
+      {
+        "session_id": "s_p2_01",
+        "turn_id": 1,
+        "playback_status": "completed",
+        "cache_hit": false,
+        "tts_total_ms": 91.19,
+        "e_request_to_play_start_ms": 99.0,
+        "playback_wall_ms": 0.0,
+        "audio_duration_s": 2.2549,
+        "rtf": 0.0404,
+        "turn_stop_to_play_start_ms": null,
+        "listen_start_mono_ms": 279433936
+      },
+      {
+        "session_id": "s_p2_01",
+        "turn_id": 2,
+        "playback_status": "completed",
+        "cache_hit": false,
+        "tts_total_ms": 300.44,
+        "e_request_to_play_start_ms": 44.0,
+        "playback_wall_ms": 283.0,
+        "audio_duration_s": 8.6585,
+        "rtf": 0.0347,
+        "turn_stop_to_play_start_ms": null,
+        "listen_start_mono_ms": 279434140
+      },
+      {
+        "session_id": "s_p2_01",
+        "turn_id": 3,
+        "playback_status": null,
+        "cache_hit": null,
+        "tts_total_ms": null,
+        "e_request_to_play_start_ms": null,
+        "playback_wall_ms": null,
+        "audio_duration_s": null,
+        "rtf": null,
+        "turn_stop_to_play_start_ms": null,
+        "listen_start_mono_ms": 279434468
+      },
+      {
+        "session_id": "s_p2_01",
+        "turn_id": 4,
+        "playback_status": null,
+        "cache_hit": null,
+        "tts_total_ms": null,
+        "e_request_to_play_start_ms": null,
+        "playback_wall_ms": null,
+        "audio_duration_s": null,
+        "rtf": null,
+        "turn_stop_to_play_start_ms": null,
+        "listen_start_mono_ms": null
+      }
+    ]
+  }
+}

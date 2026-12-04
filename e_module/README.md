@@ -15,7 +15,10 @@
 - `eval_objective.py`：99 句标贝真值 DTW-MCD、Attention 稳定性、Clear Speech 声学校验与流水线 TTFA 客观评测脚本。
 - `latency_analyzer.py`：读取 JSONL 事件日志并统计中位数、P90、RTF 与分段延迟。
 - `run_benchmarks.py` & `run_mock_integration.py`：消融对比实验、6 档速度/压缩评测及 6 大全组联调场景端到端回放脚本。
-- [`docs/interface_spec_v1.md`](../docs/interface_spec_v1.md)：E 模块维护的第一版冻结接口规范（位于仓库根目录 `docs/`）。
+- `fetch_models.py` & `tts_backends.py`：第三阶段离线中文语音后端下载与统一适配层，支持 `tacotron2`、`matcha_vocos`（`matcha-icefall-zh-baker` + `vocos-22khz-univ`）及 `vits_aishell3`（`vits-icefall-zh-aishell3`），并兼容 `speech_hints` 与三种播报风格。
+- `handoff_store.py` & `doctor_summary_app.py`：第三阶段同设备医生端只读摘要 SQLite 存储（严格隔离未核实声音/情绪/声纹特征，强制患者授权与版本号校验）与 `127.0.0.1` 纯本地 Web 展示页。
+- `benchmark_sets.py`、`run_phase2_verify.py`、`benchmark_phase3.py`、`listening_eval.py`：第二阶段实机/重试验收脚本、第三阶段同输入多后端受控对比矩阵生成器及去标签盲听包评估工具。
+- [`docs/interface_spec_v1.md`](../docs/interface_spec_v1.md) & [`docs/E模块板端启动与验收说明.md`](../docs/E模块板端启动与验收说明.md)：联调接口规范与第二、三阶段树莓派板端启动验收说明。
 
 ## 本地运行与测试（Mac）
 

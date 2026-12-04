@@ -89,8 +89,10 @@ def discard_pending(stream) -> None:
     import sounddevice as sd
 
     try:
-        available = stream.read_available
-        if available > 0:
+        for _ in range(512):
+            available = stream.read_available
+            if available <= 0:
+                break
             stream.read(available)
     except sd.PortAudioError as exc:
         raise CaptureFailure("input_device", str(exc)) from exc

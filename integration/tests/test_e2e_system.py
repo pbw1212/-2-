@@ -199,3 +199,40 @@ def test_local_llm_open_triage_preserves_draft_and_fallback_extracts(tmp_path: P
     coord.step_text("对的")
     assert coord.store.count_registrations() == 1
     coord.close()
+
+
+def test_max_playback_retries_ends_session_and_handoff_gate(tmp_path: Path):
+    player = MockAudioPlayer(fail_next_count=10)
+    coord = FullSystemCoordinator(
+        session_id="test-retry-cap",
+        runtime_dir=tmp_path,
+        reference_date="2026-12-01",
+        llm_enabled=False,
+        polish_replies=False,
+        tts_backend="mock",
+        max_playback_retries=2,
+        player=player,
+    )
+    coord.start(opening_greeting=None)
+    out = coord.step_text("我要预约康复科，12月5日上午")
+    pb_events = [e for e in out if e["event"] == "PLAYBACK_RESULT"]
+    assert len(pb_events) >= 2
+    assert all(e["payload"]["status"] == "failed" for e in pb_events)
+    assert not any(e["event"] == "LISTEN_START" for e in out)
+    assert coord.is_closed is True
+    assert coord.e_service.mic_open is False
+
+    # Verify coordinator.read_handoff authorization gate
+    assert coord.read_handoff("sum-e2e")["status"] == "not_found"
+    coord.handoff_store.save_summary(
+        summary_id="sum-e2e",
+        session_id="test-retry-cap",
+        revision=1,
+        fields={"chief_complaint": {"value": "膝痛", "source": "self_report"}},
+        shared=False,
+    )
+    assert coord.read_handoff("sum-e2e")["status"] == "not_shared"
+    assert coord.handoff_store.authorize_handoff("sum-e2e", revision=1) is True
+    shared = coord.read_handoff("sum-e2e")
+    assert shared["status"] == "shared" and shared["fields"]["chief_complaint"]["value"] == "膝痛"
+    coord.close()

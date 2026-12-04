@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
-from e_module.audio_player import MockAudioPlayer
+from e_module.audio_player import MockAudioPlayer, create_default_player
 from integration.coordinator import DEFAULT_RUNTIME_DIR, FullSystemCoordinator, InProcessABackend
 from integration.mic_runner import HalfDuplexMicrophone, enroll_demo_profiles
 
@@ -26,8 +26,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--identify", action="store_true", help="首轮开启 CAM++ 声纹匹配推荐档案")
     parser.add_argument("--llm", choices=("local", "off"), default="local", help="是否启用本地离线小模型")
     parser.add_argument("--no-polish", action="store_true", help="关闭小模型润色回复，仅用于 NLU 兜底与导诊")
-    parser.add_argument("--tts", choices=("real", "mock"), default="real", help="E 合成后端（real/mock）")
+    parser.add_argument(
+        "--tts",
+        choices=("real", "tacotron2", "matcha_vocos", "vits_aishell3", "mock"),
+        default="real",
+        help="E 合成后端（real/tacotron2/matcha_vocos/vits_aishell3/mock）",
+    )
     parser.add_argument("--player", choices=("auto", "mock"), default="auto", help="播放器（auto 真实播音 / mock 静音）")
+    parser.add_argument("--audio-device", default=None, help="Linux ALSA 播放设备（如 plughw:1,0）")
     parser.add_argument("--b-strategy", default="adaptive_text", help="B 端点策略（adaptive_text/adaptive_question/fixed:900）")
     parser.add_argument("--c-retriever", choices=("bm25", "tfidf"), default="bm25")
     parser.add_argument("--vad-dbfs", type=float, default=None, help="覆盖自动底噪校准的 VAD 阈值")
@@ -63,6 +69,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     def _on_reply(action: str, text: str) -> None:
         print(f"助手[{action}]> {text}", flush=True)
 
+    player = (
+        MockAudioPlayer()
+        if args.player == "mock"
+        else create_default_player(device=args.audio_device, mock=(args.tts == "mock"))
+    )
+
     coord = FullSystemCoordinator(
         session_id=args.session_id,
         db_path=args.db,
@@ -73,7 +85,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         llm_enabled=(args.llm == "local"),
         polish_replies=(not args.no_polish),
         tts_backend=args.tts,
-        player=(MockAudioPlayer() if args.player == "mock" else None),
+        player=player,
         a_backend=a_backend,
         profile_id=args.profile,
         on_mic_pause=(mic.pause if mic else None),

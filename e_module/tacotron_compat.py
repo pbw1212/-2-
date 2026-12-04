@@ -150,7 +150,17 @@ class CompatSTFT(torch.nn.Module):
         )
 
         forward_basis = torch.FloatTensor(fourier_basis[:, None, :])
-        inverse_basis = torch.FloatTensor(np.linalg.pinv(scale * fourier_basis).T[:, None, :])
+        if self.filter_length % 2 == 0:
+            # Closed-form real-DFT pseudoinverse avoids OpenBLAS svd/pinv hangs on ARM64 Linux.
+            dft_weights = np.full(2 * cutoff, 2.0, dtype=np.float64)
+            dft_weights[0] = 1.0
+            dft_weights[cutoff - 1] = 1.0
+            dft_weights[cutoff] = 0.0
+            dft_weights[2 * cutoff - 1] = 0.0
+            inverse_basis_np = fourier_basis.T * (dft_weights / (self.filter_length * scale))
+        else:
+            inverse_basis_np = torch.linalg.pinv(torch.from_numpy(scale * fourier_basis)).numpy()
+        inverse_basis = torch.FloatTensor(inverse_basis_np.T[:, None, :])
 
         if window is not None:
             assert filter_length >= win_length
@@ -290,9 +300,9 @@ class CompatTacotronSTFT(torch.nn.Module):
             fmin=mel_fmin,
             fmax=mel_fmax,
         )
-        inv_mel_basis = np.linalg.pinv(mel_basis)
+        inv_mel_basis = torch.linalg.pinv(torch.from_numpy(mel_basis).double()).float()
         self.register_buffer("mel_basis", torch.from_numpy(mel_basis).float())
-        self.register_buffer("inv_mel_basis", torch.from_numpy(inv_mel_basis).float())
+        self.register_buffer("inv_mel_basis", inv_mel_basis)
 
     def spectral_normalize(self, magnitudes: torch.Tensor) -> torch.Tensor:
         return dynamic_range_compression(magnitudes)

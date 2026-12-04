@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import platform
 import queue
 import shutil
 import threading
@@ -37,6 +39,7 @@ from e_module.config import (
     SAMPLE_RATE,
     TARGET_SEGMENT_RMS,
 )
+from e_module.events import monotonic_ms
 from e_module.tacotron_compat import (
     CompatTacotronSTFT,
     fast_griffin_lim,
@@ -108,6 +111,12 @@ class PipelinedPlaybackResult:
     error_code: Optional[str] = None
     backend: str = "unknown"
     segment_wavs: List[str] = field(default_factory=list)
+    first_chunk_ready_mono_ms: Optional[int] = None
+    planned_pause_total_ms: float = 0.0
+    extra_wait_gap_ms: float = 0.0
+    extra_wait_gaps_ms: List[float] = field(default_factory=list)
+    rtf: float = 0.0
+    proxy_timing_note: str = "process_invocation_proxy"
 
 
 class LSTMCellAsLSTM(torch.nn.Module):
@@ -259,6 +268,15 @@ class Tacotron2Engine:
         self.cache_dir = Path(cache_dir)
         self.seed = seed
 
+        # Disable oneDNN/MKL-DNN Conv1d kernels on Linux aarch64 where Cortex-A72 inference can stall.
+        if (
+            platform.system().lower() == "linux"
+            and platform.machine().lower() in ("aarch64", "arm64")
+            and os.environ.get("SPEECH_ENABLE_MKLDNN") != "1"
+            and hasattr(torch.backends, "mkldnn")
+        ):
+            torch.backends.mkldnn.enabled = False
+
         t0 = time.perf_counter()
         model = load_tacotron2_model(self.checkpoint_path, max_decoder_steps=max_decoder_steps)
         self.quant_engine = "none"
@@ -282,6 +300,7 @@ class Tacotron2Engine:
         clear_speech: bool = False,
         trim_silence: bool = False,
         entity_stretch: float = 1.18,
+        uniform_stretch: bool = False,
     ) -> Dict[str, Any]:
         torch.manual_seed(self.seed)
         np.random.seed(self.seed)
@@ -306,7 +325,15 @@ class Tacotron2Engine:
 
         mel_spans: List[Tuple[int, int, str]] = []
         stretch_ratio = 1.0
-        if clear_speech and entity_char_spans:
+        if uniform_stretch and mel.shape[2] >= 4 and abs(entity_stretch - 1.0) >= 1e-3:
+            stretched_np, stretch_ratio = stretch_mel_local(
+                mel[0].numpy(),
+                [(0, int(mel.shape[2]), "uniform")],
+                stretch_factor=entity_stretch,
+                ramp_frames=0,
+            )
+            mel = torch.from_numpy(stretched_np).unsqueeze(0)
+        elif clear_speech and entity_char_spans:
             mel_spans = locate_entity_mel_frames(
                 align_np,
                 pinyin_text,
@@ -353,6 +380,34 @@ class Tacotron2Engine:
             "mel_spans": mel_spans,
         }
 
+    @staticmethod
+    def _resolve_style_settings(
+        speaking_style: Optional[str],
+        clear_speech: bool,
+        trim_silence: bool,
+        entity_stretch: float,
+        clarity_eq_gain_db: float,
+        speech_hints: Optional[Dict[str, Any]],
+    ) -> Tuple[bool, bool, float, float, bool, Optional[List[Dict[str, str]]]]:
+        hints = speech_hints if isinstance(speech_hints, dict) else {}
+        rate = hints.get("rate", "normal")
+        raw_fields = hints.get("key_fields")
+        key_fields = raw_fields if isinstance(raw_fields, list) and raw_fields else None
+
+        if speaking_style == "default":
+            return False, False, 1.0, 0.0, trim_silence, None
+        if speaking_style == "slow_uniform":
+            return False, True, max(entity_stretch, 1.18), 0.0, trim_silence, None
+        if speaking_style == "field_protected" or clear_speech:
+            stretch = max(entity_stretch, 1.22) if rate == "slow" else entity_stretch
+            return True, False, stretch, clarity_eq_gain_db, True, key_fields
+        if key_fields:
+            stretch = max(entity_stretch, 1.22) if rate == "slow" else entity_stretch
+            return True, False, stretch, clarity_eq_gain_db, True, key_fields
+        if rate == "slow":
+            return False, True, max(entity_stretch, 1.18), 0.0, trim_silence, None
+        return False, False, 1.0, 0.0, trim_silence, None
+
     def _cache_key(
         self,
         frontend_res: FrontendResult,
@@ -362,6 +417,9 @@ class Tacotron2Engine:
         trim_silence: bool,
         entity_stretch: float,
         clarity_eq_gain_db: float,
+        speaking_style: Optional[str] = None,
+        uniform_stretch: bool = False,
+        speech_hints: Optional[Dict[str, Any]] = None,
     ) -> str:
         payload = json.dumps(
             {
@@ -375,8 +433,11 @@ class Tacotron2Engine:
                 "seed": self.seed,
                 "clear_speech": clear_speech,
                 "trim_silence": trim_silence,
-                "entity_stretch": entity_stretch if clear_speech else 1.0,
+                "entity_stretch": entity_stretch if (clear_speech or uniform_stretch) else 1.0,
                 "clarity_eq_gain_db": clarity_eq_gain_db if clear_speech else 0.0,
+                "speaking_style": speaking_style,
+                "uniform_stretch": uniform_stretch,
+                "speech_hints": speech_hints,
             },
             ensure_ascii=False,
             sort_keys=True,
@@ -397,9 +458,27 @@ class Tacotron2Engine:
         trim_silence: bool = False,
         entity_stretch: float = 1.18,
         clarity_eq_gain_db: float = 2.8,
+        speech_hints: Optional[Dict[str, Any]] = None,
+        speaking_style: Optional[str] = None,
     ) -> SynthResult:
         """Synthesize Chinese reply text to a 22050 Hz mono 16-bit PCM WAV file."""
         t_total_0 = time.perf_counter()
+
+        (
+            eff_clear,
+            uniform_stretch,
+            eff_stretch,
+            eff_eq_gain,
+            eff_trim,
+            extra_key_fields,
+        ) = self._resolve_style_settings(
+            speaking_style,
+            clear_speech,
+            trim_silence,
+            entity_stretch,
+            clarity_eq_gain_db,
+            speech_hints,
+        )
 
         t_fe_0 = time.perf_counter()
         fe_res = process_text(
@@ -408,18 +487,22 @@ class Tacotron2Engine:
             action=action,
             pause_ms=pause_ms,
             short_pause_ms=short_pause_ms,
+            extra_key_fields=extra_key_fields,
         )
         frontend_ms = (time.perf_counter() - t_fe_0) * 1000.0
 
-        is_cacheable = cacheable if cacheable is not None else (text.strip() in FIXED_CACHEABLE_PROMPTS)
+        is_cacheable = bool(cacheable) if cacheable is not None else (text.strip() in FIXED_CACHEABLE_PROMPTS)
         cache_key = self._cache_key(
             fe_res,
             pause_ms,
             short_pause_ms,
-            clear_speech,
-            trim_silence,
-            entity_stretch,
-            clarity_eq_gain_db,
+            eff_clear,
+            eff_trim,
+            eff_stretch,
+            eff_eq_gain,
+            speaking_style=speaking_style,
+            uniform_stretch=uniform_stretch,
+            speech_hints=speech_hints,
         )
         cache_wav = self.cache_dir / f"{cache_key}.wav"
         cache_meta = self.cache_dir / f"{cache_key}.json"
@@ -454,7 +537,7 @@ class Tacotron2Engine:
                 attention_monotonicity=float(meta.get("attention_monotonicity", 0.0)),
                 entity_stretch_ratio=float(meta.get("entity_stretch_ratio", 1.0)),
                 clarity_band_db=float(meta.get("clarity_band_db", 0.0)),
-                clear_speech=clear_speech,
+                clear_speech=eff_clear,
             )
 
         t2_total_ms = 0.0
@@ -504,20 +587,21 @@ class Tacotron2Engine:
                 seg_out = self._synthesize_single_pinyin(
                     seg.pinyin,
                     entity_char_spans=seg.entity_char_spans,
-                    clear_speech=clear_speech,
-                    trim_silence=trim_silence,
-                    entity_stretch=entity_stretch,
+                    clear_speech=eff_clear,
+                    trim_silence=eff_trim,
+                    entity_stretch=eff_stretch,
+                    uniform_stretch=uniform_stretch,
                 )
                 t2_total_ms += seg_out["t2_ms"]
                 voc_total_ms += seg_out["voc_ms"]
                 any_max_steps = any_max_steps or seg_out["hit_max_steps"]
                 focus_list.append(seg_out["attn_metrics"]["focus_score"])
                 mono_list.append(seg_out["attn_metrics"]["monotonicity_score"])
-                if seg_out["mel_spans"]:
+                if seg_out["mel_spans"] or uniform_stretch:
                     stretch_list.append(seg_out["stretch_ratio"])
 
                 seg_wav = seg_out["wav"]
-                if len(fe_res.segments) > 1 or clear_speech:
+                if len(fe_res.segments) > 1 or eff_clear or uniform_stretch:
                     seg_wav = _normalize_segment(seg_wav)
                 audio_chunks.append(seg_wav)
 
@@ -528,8 +612,8 @@ class Tacotron2Engine:
 
         t_post_0 = time.perf_counter()
         full_wav = np.concatenate(audio_chunks) if audio_chunks else np.zeros(int(0.1 * SAMPLE_RATE), dtype=np.float32)
-        if clear_speech and clarity_eq_gain_db > 0:
-            full_wav = apply_elderly_clarity_eq(full_wav, sr=SAMPLE_RATE, gain_db=clarity_eq_gain_db)
+        if eff_clear and eff_eq_gain > 0:
+            full_wav = apply_elderly_clarity_eq(full_wav, sr=SAMPLE_RATE, gain_db=eff_eq_gain)
 
         clarity_band_db = measure_clarity_band_ratio_db(full_wav, sr=SAMPLE_RATE)
         sr, num_samples = _save_normalized_int16_wav(full_wav, output_wav, SAMPLE_RATE)
@@ -581,7 +665,7 @@ class Tacotron2Engine:
             attention_monotonicity=avg_mono,
             entity_stretch_ratio=avg_stretch,
             clarity_band_db=clarity_band_db,
-            clear_speech=clear_speech,
+            clear_speech=eff_clear,
         )
 
     def synthesize_and_play_pipelined(
@@ -600,17 +684,36 @@ class Tacotron2Engine:
         trim_silence: bool = True,
         entity_stretch: float = 1.18,
         clarity_eq_gain_db: float = 2.8,
+        speech_hints: Optional[Dict[str, Any]] = None,
+        speaking_style: Optional[str] = None,
     ) -> PipelinedPlaybackResult:
         """Synthesize segment 0 and play immediately while synthesizing remaining segments concurrently."""
         t_wall_0 = time.perf_counter()
+        (
+            eff_clear,
+            uniform_stretch,
+            eff_stretch,
+            eff_eq_gain,
+            eff_trim,
+            extra_key_fields,
+        ) = self._resolve_style_settings(
+            speaking_style,
+            clear_speech,
+            trim_silence,
+            entity_stretch,
+            clarity_eq_gain_db,
+            speech_hints,
+        )
+
         fe_res = process_text(
             text,
             mode=mode,
             action=action,
             pause_ms=pause_ms,
             short_pause_ms=short_pause_ms,
+            extra_key_fields=extra_key_fields,
         )
-        is_cacheable = cacheable if cacheable is not None else (text.strip() in FIXED_CACHEABLE_PROMPTS)
+        is_cacheable = bool(cacheable) if cacheable is not None else (text.strip() in FIXED_CACHEABLE_PROMPTS)
 
         # Fast path for single segment or cache hit
         if use_cache and is_cacheable:
@@ -624,13 +727,16 @@ class Tacotron2Engine:
                 short_pause_ms=short_pause_ms,
                 cacheable=True,
                 use_cache=True,
-                clear_speech=clear_speech,
-                trim_silence=trim_silence,
-                entity_stretch=entity_stretch,
-                clarity_eq_gain_db=clarity_eq_gain_db,
+                clear_speech=eff_clear,
+                trim_silence=eff_trim,
+                entity_stretch=eff_stretch,
+                clarity_eq_gain_db=eff_eq_gain,
+                speech_hints=speech_hints,
+                speaking_style=speaking_style,
             )
             if res.cache_hit:
                 ttfa_ms = (time.perf_counter() - t_wall_0) * 1000.0
+                ready_mono = monotonic_ms()
                 outcome = player.play(whole_wav)
                 player.stop()
                 return PipelinedPlaybackResult(
@@ -648,11 +754,24 @@ class Tacotron2Engine:
                     error_code=outcome.error_code,
                     backend=outcome.backend,
                     segment_wavs=[str(whole_wav)],
+                    first_chunk_ready_mono_ms=ready_mono,
+                    planned_pause_total_ms=0.0,
+                    extra_wait_gap_ms=0.0,
+                    extra_wait_gaps_ms=[],
+                    rtf=res.rtf,
+                    proxy_timing_note=outcome.proxy_timing_note,
                 )
 
         output_dir.mkdir(parents=True, exist_ok=True)
         seg_queue: queue.Queue[Optional[Dict[str, Any]]] = queue.Queue(maxsize=8)
         producer_errors: List[Exception] = []
+        planned_pause_total_ms = float(
+            sum(
+                seg.pause_after_ms
+                for idx, seg in enumerate(fe_res.segments)
+                if idx < len(fe_res.segments) - 1 and seg.pause_after_ms > 0
+            )
+        )
 
         def _producer() -> None:
             try:
@@ -661,13 +780,14 @@ class Tacotron2Engine:
                     seg_out = self._synthesize_single_pinyin(
                         seg.pinyin,
                         entity_char_spans=seg.entity_char_spans,
-                        clear_speech=clear_speech,
-                        trim_silence=trim_silence,
-                        entity_stretch=entity_stretch,
+                        clear_speech=eff_clear,
+                        trim_silence=eff_trim,
+                        entity_stretch=eff_stretch,
+                        uniform_stretch=uniform_stretch,
                     )
                     seg_wav = _normalize_segment(seg_out["wav"])
-                    if clear_speech and clarity_eq_gain_db > 0:
-                        seg_wav = apply_elderly_clarity_eq(seg_wav, sr=SAMPLE_RATE, gain_db=clarity_eq_gain_db)
+                    if eff_clear and eff_eq_gain > 0:
+                        seg_wav = apply_elderly_clarity_eq(seg_wav, sr=SAMPLE_RATE, gain_db=eff_eq_gain)
                     if seg.pause_after_ms > 0 and idx < len(fe_res.segments) - 1:
                         sil = np.zeros(int(round(seg.pause_after_ms * SAMPLE_RATE / 1000.0)), dtype=np.float32)
                         seg_wav = np.concatenate([seg_wav, sil])
@@ -681,6 +801,7 @@ class Tacotron2Engine:
                             "synth_ms": seg_synth_ms,
                             "duration_s": n_samp / sr,
                             "hit_max_steps": seg_out["hit_max_steps"],
+                            "ready_mono_ms": monotonic_ms(),
                         }
                     )
             except Exception as exc:
@@ -695,11 +816,14 @@ class Tacotron2Engine:
         total_synth_ms = 0.0
         total_dur_s = 0.0
         underrun_count = 0
+        extra_wait_gaps_ms: List[float] = []
         any_max_steps = False
         seg_paths: List[str] = []
+        first_chunk_ready_mono: Optional[int] = None
         first_play_start: Optional[int] = None
         last_play_end: Optional[int] = None
         last_backend = "unknown"
+        last_proxy_note = "process_invocation_proxy"
         err_code: Optional[str] = None
         success = True
 
@@ -714,8 +838,10 @@ class Tacotron2Engine:
             idx = item["idx"]
             if idx == 0:
                 ttfa_ms = (time.perf_counter() - t_wall_0) * 1000.0
+                first_chunk_ready_mono = item.get("ready_mono_ms")
             elif was_empty and wait_ms > 5.0:
                 underrun_count += 1
+                extra_wait_gaps_ms.append(round(wait_ms, 2))
 
             total_synth_ms += item["synth_ms"]
             total_dur_s += item["duration_s"]
@@ -724,6 +850,7 @@ class Tacotron2Engine:
 
             outcome: PlaybackOutcome = player.play(item["wav_path"])
             last_backend = outcome.backend
+            last_proxy_note = outcome.proxy_timing_note
             if first_play_start is None:
                 first_play_start = outcome.playback_start_mono_ms
             last_play_end = outcome.playback_end_mono_ms
@@ -740,6 +867,8 @@ class Tacotron2Engine:
             success = False
             err_code = f"synth_error:{type(producer_errors[0]).__name__}"
 
+        extra_wait_total = round(sum(extra_wait_gaps_ms), 2)
+        pipe_rtf = round((total_synth_ms / 1000.0) / max(total_dur_s, 1e-6), 4)
         return PipelinedPlaybackResult(
             success=success,
             ttfa_ms=round(ttfa_ms, 2),
@@ -755,4 +884,10 @@ class Tacotron2Engine:
             error_code=err_code,
             backend=last_backend,
             segment_wavs=seg_paths,
+            first_chunk_ready_mono_ms=first_chunk_ready_mono,
+            planned_pause_total_ms=round(planned_pause_total_ms, 2),
+            extra_wait_gap_ms=extra_wait_total,
+            extra_wait_gaps_ms=extra_wait_gaps_ms,
+            rtf=pipe_rtf,
+            proxy_timing_note=last_proxy_note,
         )

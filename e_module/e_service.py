@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import os
 from enum import Enum
@@ -14,6 +15,7 @@ from e_module.events import (
     make_listen_start,
     make_playback_result,
     monotonic_ms,
+    parse_speech_hints,
     to_json_line,
     validate_event,
 )
@@ -53,6 +55,8 @@ class EModuleService:
         clear_speech: bool = False,
         trim_silence: bool = False,
         enable_pipelined: bool = False,
+        speaking_style: Optional[str] = None,
+        auto_open_on_complete: bool = True,
         on_mic_pause: Optional[Callable[[int], None]] = None,
         on_mic_flush_and_open: Optional[Callable[[int], None]] = None,
     ) -> None:
@@ -69,6 +73,8 @@ class EModuleService:
         self.clear_speech = clear_speech
         self.trim_silence = trim_silence
         self.enable_pipelined = enable_pipelined
+        self.speaking_style = speaking_style
+        self.auto_open_on_complete = auto_open_on_complete
         self.on_mic_pause = on_mic_pause
         self.on_mic_flush_and_open = on_mic_flush_and_open
 
@@ -76,16 +82,34 @@ class EModuleService:
         self.mic_open: bool = False
         self.session_id: Optional[str] = None
         self.active_turn_id: int = -1
+        self.current_playback_turn_id: int = -1
+        self.last_completed_turn_id: int = -1
         self.active_reply_id: Optional[str] = None
+        self.playback_in_progress: bool = False
         self.playback_finished_for_turn: bool = True
+        self.awaiting_retry: bool = False
 
         # Ready TURN_CONTEXT waiting to open mic after playback finishes
         self._pending_context: Optional[Dict[str, Any]] = None
         # Track emitted LISTEN_START per (session_id, turn_id) to guarantee single open
         self._opened_turns: set[Tuple[str, int]] = set()
-        # Dedup cache keyed by (session_id, reply_id) -> PLAYBACK_RESULT event
+        # Dedup cache & signature check keyed by (session_id, reply_id)
         self._reply_results: Dict[Tuple[str, str], Dict[str, Any]] = {}
+        self._reply_signatures: Dict[Tuple[str, str], Tuple[int, str]] = {}
+        self._seen_sessions: set[str] = set()
         self.trace_records: List[Dict[str, Any]] = []
+
+    @staticmethod
+    def _filter_supported_kwargs(fn: Any, kwargs: Dict[str, Any]) -> Dict[str, Any]:
+        """Pass only keyword arguments accepted by the target synthesizer callable."""
+        try:
+            sig = inspect.signature(fn)
+        except (TypeError, ValueError):
+            return kwargs
+        params = sig.parameters
+        if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+            return kwargs
+        return {k: v for k, v in kwargs.items() if k in params}
 
     def _record_log(self, kind: str, data: Dict[str, Any]) -> None:
         entry = {"kind": kind, "mono_ms": monotonic_ms(), **data}
@@ -100,14 +124,85 @@ class EModuleService:
                 self.on_mic_pause(turn_id)
             self._record_log("MIC_PAUSED", {"session_id": self.session_id, "turn_id": turn_id})
 
+    def start_session(self, session_id: str) -> None:
+        """Reset turn/gating state cleanly when switching to a fresh session_id."""
+        if self.session_id is not None and self.session_id != session_id:
+            self._seen_sessions.add(self.session_id)
+        self._close_mic(self.active_turn_id)
+        self.player.stop()
+        self.session_id = session_id
+        self.active_turn_id = -1
+        self.current_playback_turn_id = -1
+        self.last_completed_turn_id = -1
+        self.active_reply_id = None
+        self.playback_in_progress = False
+        self.playback_finished_for_turn = True
+        self.awaiting_retry = False
+        self._pending_context = None
+        self.state = GateState.IDLE
+        self._record_log("SESSION_STARTED", {"session_id": session_id})
+
+    def end_session(self, reason: str = "closed") -> None:
+        """Stop playback, discard any pending listen context, and return gate to IDLE."""
+        ended_sid = self.session_id
+        self.player.stop()
+        self._close_mic(self.active_turn_id)
+        self._pending_context = None
+        self.active_reply_id = None
+        self.playback_in_progress = False
+        self.playback_finished_for_turn = True
+        self.awaiting_retry = False
+        self.state = GateState.IDLE
+        if ended_sid is not None:
+            self._seen_sessions.add(ended_sid)
+        self.session_id = None
+        self._record_log("SESSION_ENDED", {"session_id": ended_sid, "reason": reason})
+
+    def _accept_or_switch_session(self, sid: str, tid: int, reply_id: Optional[str] = None) -> bool:
+        """Reject ended sessions, allow active session, or cleanly start a new session."""
+        if sid in self._seen_sessions:
+            detail: Dict[str, Any] = {
+                "reason": "stale_session",
+                "session_id": sid,
+                "turn_id": tid,
+                "active_session_id": self.session_id,
+            }
+            if reply_id is not None:
+                detail["reply_id"] = reply_id
+            self._record_log("STALE_IGNORED", detail)
+            return False
+        if self.session_id is None:
+            self.start_session(sid)
+        elif sid != self.session_id:
+            if self.playback_in_progress:
+                detail = {
+                    "reason": "session_switch_during_playback",
+                    "session_id": sid,
+                    "turn_id": tid,
+                    "active_session_id": self.session_id,
+                }
+                if reply_id is not None:
+                    detail["reply_id"] = reply_id
+                self._record_log("STALE_IGNORED", detail)
+                return False
+            self.start_session(sid)
+        return True
+
     def _maybe_open_listening(self) -> Optional[Dict[str, Any]]:
-        """Emit LISTEN_START once when playback is finished and TURN_CONTEXT is ready."""
-        if not self.playback_finished_for_turn or self._pending_context is None:
+        """Emit LISTEN_START once when playback is finished, no retry pending, and TURN_CONTEXT is ready."""
+        if (
+            self.playback_in_progress
+            or self.awaiting_retry
+            or not self.playback_finished_for_turn
+            or self._pending_context is None
+        ):
             return None
 
         ctx = self._pending_context
         sid = ctx["session_id"]
         tid = ctx["turn_id"]
+        if sid != self.session_id:
+            return None
         if tid == 0:
             # turn_id=0 is reserved for opening announcement with mic kept closed
             return None
@@ -118,6 +213,7 @@ class EModuleService:
             self.on_mic_flush_and_open(tid)
         self.mic_open = True
         self.state = GateState.LISTENING
+        self.active_turn_id = max(self.active_turn_id, tid)
         self._opened_turns.add((sid, tid))
         self._pending_context = None
 
@@ -125,8 +221,12 @@ class EModuleService:
         self._record_log("EVENT_OUT", {"envelope": ev})
         return ev
 
+    def release_pending_listen(self) -> Optional[Dict[str, Any]]:
+        """Release staged TURN_CONTEXT after upstream C has processed PLAYBACK_RESULT."""
+        return self._maybe_open_listening()
+
     def handle_turn_context(self, event: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        """Process TURN_CONTEXT from D; open mic only if previous audio has finished."""
+        """Process TURN_CONTEXT from C/D; stage without advancing playback turn if speaking or awaiting retry."""
         validate_event(event)
         if event["event"] != "TURN_CONTEXT":
             raise ValueError(f"Expected TURN_CONTEXT, got {event['event']}")
@@ -135,28 +235,42 @@ class EModuleService:
         tid = event["turn_id"]
         self._record_log("EVENT_IN", {"envelope": event})
 
-        if self.session_id is None or sid != self.session_id:
-            self.session_id = sid
-            self.active_turn_id = tid
-            self.playback_finished_for_turn = True
-            self._pending_context = None
-        elif tid < self.active_turn_id:
+        if not self._accept_or_switch_session(sid, tid):
+            return None
+
+        pending_tid = self._pending_context["turn_id"] if self._pending_context is not None else -1
+        if tid < self.active_turn_id or tid <= self.last_completed_turn_id or tid < pending_tid:
             self._record_log(
                 "STALE_IGNORED",
-                {"reason": "stale_turn_context", "session_id": sid, "turn_id": tid, "active_turn_id": self.active_turn_id},
+                {
+                    "reason": "stale_turn_context",
+                    "session_id": sid,
+                    "turn_id": tid,
+                    "active_turn_id": self.active_turn_id,
+                    "last_completed_turn_id": self.last_completed_turn_id,
+                },
             )
             return None
-        else:
-            self.active_turn_id = tid
 
         self._pending_context = event
-        if not self.playback_finished_for_turn:
-            # Keep mic paused until playback completes
+        if self.playback_in_progress or self.awaiting_retry or not self.playback_finished_for_turn:
+            # Stage next turn context without advancing current_playback_turn_id or opening mic
+            self._record_log(
+                "CONTEXT_STAGED_PENDING_PLAYBACK",
+                {
+                    "session_id": sid,
+                    "pending_turn_id": tid,
+                    "current_playback_turn_id": self.current_playback_turn_id,
+                    "awaiting_retry": self.awaiting_retry,
+                },
+            )
             return None
+
+        self.active_turn_id = max(self.active_turn_id, tid)
         return self._maybe_open_listening()
 
     def handle_reply_request(self, event: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]]]:
-        """Process REPLY_REQUEST from D.
+        """Process REPLY_REQUEST from C/D.
 
         Returns (playback_result_event, optional_listen_start_event).
         """
@@ -171,90 +285,137 @@ class EModuleService:
         reply_text = payload["reply_text"]
         action = payload.get("action")
         cacheable = payload.get("cacheable")
+        speech_hints = parse_speech_hints(payload, reply_text)
 
         self._record_log("EVENT_IN", {"envelope": event})
 
-        if self.session_id is None:
-            self.session_id = sid
+        if not self._accept_or_switch_session(sid, tid, reply_id=reply_id):
+            return None, None
 
-        # 1. Drop stale turn messages
-        if sid == self.session_id and tid < self.active_turn_id:
+        # 1. Verify reply_id consistency & deduplicate identical repeated reply_id
+        dedup_key = (sid, reply_id)
+        if dedup_key in self._reply_signatures:
+            prev_tid, prev_text = self._reply_signatures[dedup_key]
+            if (tid, reply_text) != (prev_tid, prev_text):
+                self._record_log(
+                    "PROTOCOL_ERROR",
+                    {
+                        "reason": "reply_id_mutated",
+                        "session_id": sid,
+                        "reply_id": reply_id,
+                        "expected_turn_id": prev_tid,
+                        "got_turn_id": tid,
+                    },
+                )
+                raise ValueError(
+                    f"Protocol error: reply_id '{reply_id}' reused with mismatched turn_id/reply_text"
+                )
+            if dedup_key in self._reply_results:
+                cached_res = self._reply_results[dedup_key]
+                self._record_log("DUPLICATE_REPLY_REUSED", {"session_id": sid, "turn_id": tid, "reply_id": reply_id})
+                return cached_res, None
+
+        # 2. Drop stale turn messages while allowing retries for current_playback_turn_id
+        is_same_turn_retry = self.awaiting_retry and tid == self.current_playback_turn_id
+        if not is_same_turn_retry and (tid < self.active_turn_id or tid <= self.last_completed_turn_id):
             self._record_log(
                 "STALE_IGNORED",
-                {"reason": "stale_reply_request", "session_id": sid, "turn_id": tid, "active_turn_id": self.active_turn_id, "reply_id": reply_id},
+                {
+                    "reason": "stale_reply_request",
+                    "session_id": sid,
+                    "turn_id": tid,
+                    "active_turn_id": self.active_turn_id,
+                    "last_completed_turn_id": self.last_completed_turn_id,
+                    "reply_id": reply_id,
+                },
             )
             return None, None
 
-        # 2. Deduplicate repeated reply_id by returning cached PLAYBACK_RESULT
-        dedup_key = (sid, reply_id)
-        if dedup_key in self._reply_results:
-            cached_res = self._reply_results[dedup_key]
-            self._record_log("DUPLICATE_REPLY_REUSED", {"session_id": sid, "turn_id": tid, "reply_id": reply_id})
-            return cached_res, None
-
         # 3. Close mic and enter SPEAKING state (single active reply)
+        self._reply_signatures[dedup_key] = (tid, reply_text)
+        self.current_playback_turn_id = tid
         self.active_turn_id = max(self.active_turn_id, tid)
         self.active_reply_id = reply_id
+        self.playback_in_progress = True
         self.playback_finished_for_turn = False
+        self.awaiting_retry = False
         self.state = GateState.SPEAKING
         self._close_mic(tid)
 
         wav_path = self.wav_dir / f"{sid}_t{tid}_{reply_id}.wav"
         t_req_mono_ms = event["emitted_mono_ms"]
+        effective_style = self.speaking_style or ("field_protected" if self.clear_speech else None)
+
+        def _mark_failed(error_code: str, timing: Dict[str, Any]) -> Tuple[Dict[str, Any], None]:
+            self.player.stop()
+            self.playback_in_progress = False
+            self.playback_finished_for_turn = False
+            self.awaiting_retry = True
+            self.active_reply_id = None
+            self.state = GateState.WAIT_CONTEXT
+            timing_with_receipt = {**timing, "receipt_emitted_mono_ms": monotonic_ms()}
+            err_res = make_playback_result(
+                session_id=sid,
+                turn_id=tid,
+                reply_id=reply_id,
+                status="failed",
+                error_code=error_code,
+                timing=timing_with_receipt,
+            )
+            self._reply_results[dedup_key] = err_res
+            self._record_log("EVENT_OUT", {"envelope": err_res})
+            return err_res, None
 
         # Optional chunk-pipelined synthesis + playback path to minimize TTFA on multi-segment replies
         if self.enable_pipelined and hasattr(self.synthesizer, "synthesize_and_play_pipelined"):
             try:
                 self._record_log("PLAYBACK_QUEUED", {"session_id": sid, "turn_id": tid, "reply_id": reply_id, "pipelined": True})
-                pipe_res = self.synthesizer.synthesize_and_play_pipelined(
-                    text=reply_text,
-                    output_dir=self.wav_dir,
-                    stem=f"{sid}_t{tid}_{reply_id}",
-                    player=self.player,
-                    mode=self.mode,
-                    action=action,
-                    pause_ms=self.pause_ms,
-                    cacheable=cacheable,
-                    use_cache=True,
-                    clear_speech=self.clear_speech,
-                    trim_silence=self.trim_silence or self.clear_speech,
+                pipe_kwargs = self._filter_supported_kwargs(
+                    self.synthesizer.synthesize_and_play_pipelined,
+                    {
+                        "text": reply_text,
+                        "output_dir": self.wav_dir,
+                        "stem": f"{sid}_t{tid}_{reply_id}",
+                        "player": self.player,
+                        "mode": self.mode,
+                        "action": action,
+                        "pause_ms": self.pause_ms,
+                        "cacheable": cacheable,
+                        "use_cache": True,
+                        "clear_speech": self.clear_speech,
+                        "trim_silence": self.trim_silence or self.clear_speech,
+                        "speech_hints": speech_hints,
+                        "speaking_style": effective_style,
+                    },
                 )
+                pipe_res = self.synthesizer.synthesize_and_play_pipelined(**pipe_kwargs)
             except Exception as exc:
-                self.player.stop()
-                self.playback_finished_for_turn = True
-                self.active_reply_id = None
-                self.state = GateState.WAIT_CONTEXT
-                err_res = make_playback_result(
-                    session_id=sid,
-                    turn_id=tid,
-                    reply_id=reply_id,
-                    status="failed",
-                    error_code=f"synth_error:{type(exc).__name__}",
-                    timing={"reply_request_mono_ms": t_req_mono_ms},
+                return _mark_failed(f"synth_error:{type(exc).__name__}", {"reply_request_mono_ms": t_req_mono_ms})
+
+            if not pipe_res.success:
+                return _mark_failed(
+                    pipe_res.error_code or "device_error",
+                    {
+                        "reply_request_mono_ms": t_req_mono_ms,
+                        "first_chunk_ready_mono_ms": getattr(pipe_res, "first_chunk_ready_mono_ms", None),
+                        "ttfa_ms": pipe_res.ttfa_ms,
+                    },
                 )
-                self._reply_results[dedup_key] = err_res
-                self._record_log("EVENT_OUT", {"envelope": err_res})
-                return err_res, None
 
             self.player.stop()
+            self.playback_in_progress = False
             self.playback_finished_for_turn = True
+            self.awaiting_retry = False
+            self.last_completed_turn_id = max(self.last_completed_turn_id, tid)
             self.active_reply_id = None
             self.state = GateState.WAIT_CONTEXT
-            if not pipe_res.success:
-                err_res = make_playback_result(
-                    session_id=sid,
-                    turn_id=tid,
-                    reply_id=reply_id,
-                    status="failed",
-                    error_code=pipe_res.error_code or "device_error",
-                    timing={"reply_request_mono_ms": t_req_mono_ms, "ttfa_ms": pipe_res.ttfa_ms},
-                )
-                self._reply_results[dedup_key] = err_res
-                self._record_log("EVENT_OUT", {"envelope": err_res})
-                return err_res, None
 
             self._record_log("PLAYBACK_START", {"session_id": sid, "turn_id": tid, "reply_id": reply_id, "mono_ms": pipe_res.playback_start_mono_ms})
             self._record_log("PLAYBACK_END", {"session_id": sid, "turn_id": tid, "reply_id": reply_id, "mono_ms": pipe_res.playback_end_mono_ms})
+            dur_s = float(getattr(pipe_res, "audio_duration_s", 0.0) or 0.0)
+            pipe_rtf = getattr(pipe_res, "rtf", None)
+            if not pipe_rtf:
+                pipe_rtf = round((pipe_res.total_synth_ms / 1000.0) / max(dur_s, 1e-6), 4)
             ok_res = make_playback_result(
                 session_id=sid,
                 turn_id=tid,
@@ -262,36 +423,47 @@ class EModuleService:
                 status="completed",
                 timing={
                     "reply_request_mono_ms": t_req_mono_ms,
+                    "first_chunk_ready_mono_ms": getattr(pipe_res, "first_chunk_ready_mono_ms", None),
+                    "tts_ready_mono_ms": getattr(pipe_res, "first_chunk_ready_mono_ms", None),
                     "playback_start_mono_ms": pipe_res.playback_start_mono_ms,
                     "playback_end_mono_ms": pipe_res.playback_end_mono_ms,
+                    "receipt_emitted_mono_ms": monotonic_ms(),
                     "ttfa_ms": pipe_res.ttfa_ms,
                     "tts_total_ms": pipe_res.total_synth_ms,
-                    "audio_duration_s": pipe_res.audio_duration_s,
+                    "audio_duration_s": dur_s,
+                    "rtf": pipe_rtf,
+                    "planned_pause_total_ms": getattr(pipe_res, "planned_pause_total_ms", 0.0),
+                    "extra_wait_gap_ms": getattr(pipe_res, "extra_wait_gap_ms", 0.0),
                     "underrun_count": pipe_res.underrun_count,
                     "cache_hit": pipe_res.cache_hit,
                     "backend": pipe_res.backend,
+                    "proxy_timing_note": getattr(pipe_res, "proxy_timing_note", "process_invocation_proxy"),
                     "pipelined": True,
                 },
             )
             self._reply_results[dedup_key] = ok_res
             self._record_log("EVENT_OUT", {"envelope": ok_res})
-            listen_ev = self._maybe_open_listening()
+            listen_ev = self._maybe_open_listening() if self.auto_open_on_complete else None
             return ok_res, listen_ev
 
-        # 4. Synthesize speech offline
+        # 4. Synthesize speech offline (whole-reply path)
         try:
-            synth_kwargs: Dict[str, Any] = {
-                "text": reply_text,
-                "output_wav": wav_path,
-                "mode": self.mode,
-                "action": action,
-                "pause_ms": self.pause_ms,
-                "cacheable": cacheable,
-                "use_cache": True,
-            }
-            if self.clear_speech or self.trim_silence:
-                synth_kwargs["clear_speech"] = self.clear_speech
-                synth_kwargs["trim_silence"] = self.trim_silence
+            synth_kwargs = self._filter_supported_kwargs(
+                self.synthesizer.synthesize,
+                {
+                    "text": reply_text,
+                    "output_wav": wav_path,
+                    "mode": self.mode,
+                    "action": action,
+                    "pause_ms": self.pause_ms,
+                    "cacheable": cacheable,
+                    "use_cache": True,
+                    "clear_speech": self.clear_speech,
+                    "trim_silence": self.trim_silence,
+                    "speech_hints": speech_hints,
+                    "speaking_style": effective_style,
+                },
+            )
             synth_res = self.synthesizer.synthesize(**synth_kwargs)
             tts_ready_ms = monotonic_ms()
             self._record_log(
@@ -308,55 +480,22 @@ class EModuleService:
                 },
             )
         except Exception as exc:
-            self.player.stop()
-            self.playback_finished_for_turn = True
-            self.active_reply_id = None
-            self.state = GateState.WAIT_CONTEXT
-            err_res = make_playback_result(
-                session_id=sid,
-                turn_id=tid,
-                reply_id=reply_id,
-                status="failed",
-                error_code=f"synth_error:{type(exc).__name__}",
-                timing={"reply_request_mono_ms": t_req_mono_ms},
-            )
-            self._reply_results[dedup_key] = err_res
-            self._record_log("EVENT_OUT", {"envelope": err_res})
-            return err_res, None
+            return _mark_failed(f"synth_error:{type(exc).__name__}", {"reply_request_mono_ms": t_req_mono_ms})
 
         # Validate generated WAV file before playing
         if not wav_path.exists() or os.path.getsize(wav_path) <= 44:
-            self.player.stop()
-            self.playback_finished_for_turn = True
-            self.active_reply_id = None
-            self.state = GateState.WAIT_CONTEXT
-            err_res = make_playback_result(
-                session_id=sid,
-                turn_id=tid,
-                reply_id=reply_id,
-                status="failed",
-                error_code="file_error:empty_or_missing",
-                timing={"reply_request_mono_ms": t_req_mono_ms, "tts_ready_mono_ms": tts_ready_ms},
+            return _mark_failed(
+                "file_error:empty_or_missing",
+                {"reply_request_mono_ms": t_req_mono_ms, "tts_ready_mono_ms": tts_ready_ms},
             )
-            self._reply_results[dedup_key] = err_res
-            self._record_log("EVENT_OUT", {"envelope": err_res})
-            return err_res, None
 
         # 5. Play audio synchronously while mic stays closed
         self._record_log("PLAYBACK_QUEUED", {"session_id": sid, "turn_id": tid, "reply_id": reply_id})
         outcome = self.player.play(wav_path)
         if not outcome.success:
-            self.player.stop()
-            self.playback_finished_for_turn = True
-            self.active_reply_id = None
-            self.state = GateState.WAIT_CONTEXT
-            err_res = make_playback_result(
-                session_id=sid,
-                turn_id=tid,
-                reply_id=reply_id,
-                status="failed",
-                error_code=outcome.error_code or "device_error",
-                timing={
+            return _mark_failed(
+                outcome.error_code or "device_error",
+                {
                     "reply_request_mono_ms": t_req_mono_ms,
                     "tts_ready_mono_ms": tts_ready_ms,
                     "playback_start_mono_ms": outcome.playback_start_mono_ms,
@@ -364,21 +503,23 @@ class EModuleService:
                     "proxy_timing_note": outcome.proxy_timing_note,
                 },
             )
-            self._reply_results[dedup_key] = err_res
-            self._record_log("EVENT_OUT", {"envelope": err_res})
-            return err_res, None
 
         # 6. Confirm player stopped and emit PLAYBACK_RESULT(completed)
         self.player.stop()
+        self.playback_in_progress = False
         self.playback_finished_for_turn = True
+        self.awaiting_retry = False
+        self.last_completed_turn_id = max(self.last_completed_turn_id, tid)
         self.active_reply_id = None
         self.state = GateState.WAIT_CONTEXT
 
         timing_info = {
             "reply_request_mono_ms": t_req_mono_ms,
+            "first_chunk_ready_mono_ms": tts_ready_ms,
             "tts_ready_mono_ms": tts_ready_ms,
             "playback_start_mono_ms": outcome.playback_start_mono_ms,
             "playback_end_mono_ms": outcome.playback_end_mono_ms,
+            "receipt_emitted_mono_ms": monotonic_ms(),
             "tts_total_ms": synth_res.total_ms,
             "audio_duration_s": synth_res.audio_duration_s,
             "rtf": synth_res.rtf,
@@ -399,7 +540,7 @@ class EModuleService:
         self._reply_results[dedup_key] = ok_res
         self._record_log("EVENT_OUT", {"envelope": ok_res})
 
-        listen_ev = self._maybe_open_listening()
+        listen_ev = self._maybe_open_listening() if self.auto_open_on_complete else None
         return ok_res, listen_ev
 
     def dispatch_event(self, event: Dict[str, Any]) -> List[Dict[str, Any]]:

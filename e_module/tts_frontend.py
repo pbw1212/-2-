@@ -602,9 +602,22 @@ def _group_for_prosody(normalized: str, action: Optional[str]) -> List[Tuple[str
     return final_parts
 
 
-def extract_clinic_entity_spans(normalized_text: str) -> List[Tuple[int, int, str]]:
+@dataclass
+class HintSegment:
+    """Segment descriptor for non-Attention backends (Matcha/VITS) supporting key-field emphasis."""
+
+    text: str
+    pause_after_ms: int = 0
+    is_key_field: bool = False
+    field_labels: List[str] = field(default_factory=list)
+
+
+def extract_clinic_entity_spans(
+    normalized_text: str,
+    extra_key_fields: Optional[List[Dict[str, str]]] = None,
+) -> List[Tuple[int, int, str]]:
     """Extract non-overlapping character spans of critical medical slots in normalized text."""
-    candidates: List[Tuple[int, int, str]] = []
+    candidates: List[Tuple[int, int, str, int]] = []  # (start, end, label, priority)
     for regex, label in (
         (_CLINIC_DEPT_DOC_RE, "department_doctor"),
         (_CLINIC_DATE_TIME_RE, "date_time"),
@@ -613,15 +626,114 @@ def extract_clinic_entity_spans(normalized_text: str) -> List[Tuple[int, int, st
     ):
         for m in regex.finditer(normalized_text):
             if m.end() > m.start():
-                candidates.append((m.start(), m.end(), label))
+                candidates.append((m.start(), m.end(), label, 1))
 
-    # Keep leftmost, longest non-overlapping spans
-    candidates.sort(key=lambda x: (x[0], -(x[1] - x[0])))
+    if extra_key_fields:
+        for item in extra_key_fields:
+            if not isinstance(item, dict):
+                continue
+            spoken = str(item.get("spoken_text") or "").strip()
+            field_lbl = str(item.get("field") or "key_field").strip() or "key_field"
+            if not spoken:
+                continue
+            search_terms = [spoken]
+            norm_spoken, _, _ = normalize_text(spoken)
+            norm_spoken_clean = norm_spoken.rstrip(",.?! ")
+            if norm_spoken_clean and norm_spoken_clean not in search_terms:
+                search_terms.append(norm_spoken_clean)
+            for term in search_terms:
+                for m in re.finditer(re.escape(term), normalized_text):
+                    if m.end() > m.start():
+                        candidates.append((m.start(), m.end(), field_lbl, 2))
+
+    # Keep highest priority then leftmost, longest non-overlapping spans
+    candidates.sort(key=lambda x: (-x[3], x[0], -(x[1] - x[0])))
     selected: List[Tuple[int, int, str]] = []
-    for s, e, lbl in candidates:
-        if not selected or s >= selected[-1][1]:
-            selected.append((s, e, lbl))
+    for s, e, lbl, _ in candidates:
+        if any(not (e <= ps or s >= pe) for ps, pe, _ in selected):
+            continue
+        selected.append((s, e, lbl))
+    selected.sort(key=lambda x: x[0])
     return selected
+
+
+def build_hint_aware_segments(
+    raw_text: str,
+    action: Optional[str] = None,
+    speech_hints: Optional[Dict] = None,
+    pause_ms: int = DEFAULT_PAUSE_MS,
+    short_pause_ms: int = DEFAULT_SHORT_PAUSE_MS,
+    key_pause_ms: int = 200,
+) -> Tuple[str, List[HintSegment]]:
+    """Segment normalized text for non-Attention backends (Matcha / VITS) with key-field protection."""
+    normalized, _, _ = normalize_text(raw_text)
+    extra_fields = (speech_hints or {}).get("key_fields") if isinstance(speech_hints, dict) else None
+    grouped = _group_for_prosody(normalized, action=action)
+
+    # Extract explicit spoken_text terms for targeted isolation within long clauses
+    explicit_terms: List[Tuple[str, str]] = []
+    if isinstance(extra_fields, list):
+        for item in extra_fields:
+            if not isinstance(item, dict):
+                continue
+            spoken = str(item.get("spoken_text") or "").strip()
+            lbl = str(item.get("field") or "key_field").strip() or "key_field"
+            if not spoken:
+                continue
+            norm_s = normalize_text(spoken)[0].rstrip(",.?! ")
+            for cand in dict.fromkeys([spoken, norm_s]):
+                if cand:
+                    explicit_terms.append((cand, lbl))
+
+    segments: List[HintSegment] = []
+    for idx_g, (clause, is_major) in enumerate(grouped):
+        clause_clean = clause.strip()
+        base_pause = 0 if idx_g == len(grouped) - 1 else (pause_ms if is_major else short_pause_ms)
+
+        # Check if clause has an explicit key_field preceded by >= 3 chars (e.g. "我记的是持续三天")
+        split_done = False
+        for term, lbl in explicit_terms:
+            pos = clause_clean.find(term)
+            if pos >= 3:
+                prefix = clause_clean[:pos].rstrip(", ")
+                # Keep short verbs like "持续"/"改到" attached with key field when prefix is still >= 2 chars
+                attach = re.search(r"(?:持续|改到|改为|换成|变成|约在|到)\s*$", prefix)
+                if attach and attach.start() >= 2:
+                    prefix_part = prefix[: attach.start()].strip()
+                    key_part = clause_clean[attach.start() :].strip()
+                else:
+                    prefix_part = prefix
+                    key_part = clause_clean[pos:].strip()
+                if len(prefix_part) >= 2 and len(key_part) >= 2:
+                    segments.append(HintSegment(text=prefix_part, pause_after_ms=key_pause_ms, is_key_field=False))
+                    spans = extract_clinic_entity_spans(key_part, extra_key_fields=extra_fields)
+                    labels = list(dict.fromkeys([lbl] + [l for _, _, l in spans]))
+                    segments.append(
+                        HintSegment(
+                            text=key_part,
+                            pause_after_ms=max(base_pause, key_pause_ms) if idx_g < len(grouped) - 1 else 0,
+                            is_key_field=True,
+                            field_labels=labels,
+                        )
+                    )
+                    split_done = True
+                    break
+
+        if not split_done:
+            spans = extract_clinic_entity_spans(clause_clean, extra_key_fields=extra_fields)
+            labels = list(dict.fromkeys(l for _, _, l in spans))
+            segments.append(
+                HintSegment(
+                    text=clause_clean,
+                    pause_after_ms=base_pause,
+                    is_key_field=bool(labels),
+                    field_labels=labels,
+                )
+            )
+
+    if segments:
+        segments[-1].pause_after_ms = 0
+    return normalized, segments
 
 
 def _get_prosody_predictor():
@@ -642,6 +754,7 @@ def _process_tn_psp_ec(
     pause_ms: int,
     short_pause_ms: int,
     prosody_predictor=None,
+    extra_key_fields: Optional[List[Dict[str, str]]] = None,
 ) -> FrontendResult:
     """Run data-driven BiGRU-CRF prosody prediction with EC-Viterbi medical entity constraints."""
     from e_module.prosody_model import PUNCT_TO_ID
@@ -655,7 +768,7 @@ def _process_tn_psp_ec(
         if m and m.group(1):
             working = f"{m.group(1).strip()},{m.group(2)}{m.group(3)}"
 
-    norm_entities = extract_clinic_entity_spans(working)
+    norm_entities = extract_clinic_entity_spans(working, extra_key_fields=extra_key_fields)
 
     # Split working string into contiguous entity / non-entity slices so entities remain intact
     slices: List[Tuple[str, Optional[str]]] = []
@@ -861,6 +974,7 @@ def process_text(
     pause_ms: int = DEFAULT_PAUSE_MS,
     short_pause_ms: int = DEFAULT_SHORT_PAUSE_MS,
     prosody_predictor=None,
+    extra_key_fields: Optional[List[Dict[str, str]]] = None,
 ) -> FrontendResult:
     """Process raw Chinese reply text according to the specified ablation mode."""
     if mode not in VALID_MODES:
@@ -922,6 +1036,7 @@ def process_text(
             pause_ms=pause_ms,
             short_pause_ms=short_pause_ms,
             prosody_predictor=prosody_predictor,
+            extra_key_fields=extra_key_fields,
         )
 
     grouped = _group_for_prosody(normalized, action=action)

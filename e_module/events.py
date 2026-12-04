@@ -21,9 +21,16 @@ EVENT_NAMES = {
     "PLAYBACK_RESULT",
 }
 
+BYPASS_EVENT_NAMES = {
+    "TURN_AUDIO_READY",
+    "PARALINGUISTIC_RESULT",
+    "ACOUSTIC_EVENT_RESULT",
+}
+
 VALID_DIALOG_PHASES = {"idle", "collecting", "confirming"}
 VALID_QUESTION_TYPES = {"open", "targeted", "yes_no"}
 VALID_PLAYBACK_STATUSES = {"completed", "failed"}
+VALID_SPEECH_RATES = {"normal", "slow"}
 
 
 def monotonic_ms() -> int:
@@ -58,17 +65,20 @@ def make_turn_context(
     question_type: str,
     expected_slots: List[str],
     reference_date: str,
+    draft_revision: Optional[int] = None,
     emitted_mono_ms: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Create TURN_CONTEXT with expected_slots primary and derived expected_slot."""
     derived_slot = expected_slots[0] if len(expected_slots) == 1 else None
-    payload = {
+    payload: Dict[str, Any] = {
         "dialog_phase": dialog_phase,
         "question_type": question_type,
         "expected_slots": list(expected_slots),
         "expected_slot": derived_slot,
         "reference_date": reference_date,
     }
+    if draft_revision is not None:
+        payload["draft_revision"] = int(draft_revision)
     return make_event("TURN_CONTEXT", session_id, turn_id, payload, emitted_mono_ms)
 
 
@@ -92,6 +102,7 @@ def make_reply_request(
     reply_text: str,
     action: str = "ask_slot",
     cacheable: Optional[bool] = None,
+    speech_hints: Optional[Dict[str, Any]] = None,
     emitted_mono_ms: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Create REPLY_REQUEST sent from D to E."""
@@ -102,7 +113,43 @@ def make_reply_request(
     }
     if cacheable is not None:
         payload["cacheable"] = cacheable
+    if speech_hints is not None:
+        payload["speech_hints"] = speech_hints
     return make_event("REPLY_REQUEST", session_id, turn_id, payload, emitted_mono_ms)
+
+
+def parse_speech_hints(payload: Dict[str, Any], reply_text: str) -> Dict[str, Any]:
+    """Safely extract validated speech_hints from REPLY_REQUEST payload.
+
+    Malformed or missing hints fall back to {"rate": "normal", "key_fields": []}
+    without raising, matching the Phase 2/3 interface fallback contract.
+    """
+    raw_hints = payload.get("speech_hints")
+    if not isinstance(raw_hints, dict):
+        return {"rate": "normal", "key_fields": []}
+
+    raw_rate = raw_hints.get("rate")
+    rate = raw_rate if isinstance(raw_rate, str) and raw_rate in VALID_SPEECH_RATES else "normal"
+
+    key_fields: List[Dict[str, str]] = []
+    seen_spoken: set[str] = set()
+    raw_fields = raw_hints.get("key_fields")
+    if isinstance(raw_fields, list):
+        for item in raw_fields:
+            if not isinstance(item, dict):
+                continue
+            spoken_text = item.get("spoken_text")
+            if not isinstance(spoken_text, str):
+                continue
+            spoken_clean = spoken_text.strip()
+            if not spoken_clean or spoken_clean not in reply_text or spoken_clean in seen_spoken:
+                continue
+            field_name = item.get("field")
+            field_str = field_name.strip() if isinstance(field_name, str) and field_name.strip() else "key_field"
+            key_fields.append({"field": field_str, "spoken_text": spoken_clean})
+            seen_spoken.add(spoken_clean)
+
+    return {"rate": rate, "key_fields": key_fields}
 
 
 def make_playback_result(

@@ -35,3 +35,6 @@ e_module/outputs/exp4_pipelined/
 e_module/outputs/mock_integration/
 e_module/outputs/prompt_cache/
 e_module/outputs/service_runtime/
+e_module/outputs/phase2_verify/
+e_module/outputs/listening_pack/
+e_module/models/sherpa/

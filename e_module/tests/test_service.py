@@ -16,6 +16,7 @@ from e_module.events import (
     from_json_line,
     make_reply_request,
     make_turn_context,
+    parse_speech_hints,
     to_json_line,
 )
 from e_module.latency_analyzer import analyze_trace_file
@@ -183,3 +184,134 @@ def test_synth_and_playback_failure_recovery(tmp_path: Path):
     report = analyze_trace_file(svc.log_path)
     assert report["turn_count"] >= 1
     assert svc.state in (GateState.WAIT_CONTEXT, GateState.LISTENING)
+
+
+def test_t03_early_context_mid_playback_then_failure_and_retry(tmp_path: Path):
+    """T03: TURN_CONTEXT(2) arrives during turn 1 playback -> playback fails -> retry turn 1 -> LISTEN_START(2) once."""
+    synth = _StubSynthesizer()
+    mic_events: list[tuple] = []
+
+    class _EarlyCtxFailPlayer(MockAudioPlayer):
+        service_ref: Optional[EModuleService] = None
+        injected: bool = False
+
+        def play(self, wav_path: Path):
+            if self.service_ref is not None and not self.injected:
+                self.injected = True
+                # Next-turn context arrives early while turn 1 is playing and before failure occurs
+                early = self.service_ref.handle_turn_context(
+                    make_turn_context("s01", 2, "confirming", "yes_no", ["confirm"], "2026-12-01", draft_revision=1)
+                )
+                assert early is None
+                assert self.service_ref.mic_open is False
+            return super().play(wav_path)
+
+    player = _EarlyCtxFailPlayer(fail_next_count=1)
+    svc = EModuleService(
+        synthesizer=synth,
+        player=player,
+        work_dir=tmp_path,
+        on_mic_pause=lambda tid: mic_events.append(("pause", tid)),
+        on_mic_flush_and_open=lambda tid: mic_events.append(("open", tid)),
+    )
+    player.service_ref = svc
+
+    l1 = svc.handle_turn_context(make_turn_context("s01", 1, "collecting", "targeted", ["duration"], "2026-12-01"))
+    assert l1 is not None and l1["turn_id"] == 1
+
+    # Turn 1 initial attempt fails after TURN_CONTEXT(2) was staged
+    fail_res, fail_listen = svc.handle_reply_request(make_reply_request("s01", 1, "r1-1", "持续几天了？"))
+    assert fail_res is not None and fail_res["payload"]["status"] == "failed"
+    assert fail_listen is None
+    assert svc.mic_open is False
+    assert svc.awaiting_retry is True
+
+    # Sending TURN_CONTEXT(2) again while awaiting retry still keeps mic closed
+    assert svc.handle_turn_context(make_turn_context("s01", 2, "confirming", "yes_no", ["confirm"], "2026-12-01")) is None
+    assert svc.mic_open is False
+
+    # Retry turn 1 with new reply_id -> succeeds and releases staged turn 2 LISTEN_START exactly once
+    ok_res, l2 = svc.handle_reply_request(make_reply_request("s01", 1, "r1-2", "持续几天了？", action="retry_playback"))
+    assert ok_res is not None and ok_res["payload"]["status"] == "completed"
+    assert l2 is not None and l2["turn_id"] == 2
+    assert svc.mic_open is True
+    assert mic_events.count(("open", 2)) == 1
+
+    # Late new reply_id for already-completed turn 1 must now be dropped as stale
+    late_res, late_listen = svc.handle_reply_request(make_reply_request("s01", 1, "r1-late", "迟到的消息"))
+    assert late_res is None and late_listen is None
+
+
+def test_protocol_error_on_mutated_reply_id_and_stale_session_drop(tmp_path: Path):
+    synth = _StubSynthesizer()
+    player = MockAudioPlayer()
+    svc = EModuleService(synthesizer=synth, player=player, work_dir=tmp_path)
+
+    svc.handle_turn_context(make_turn_context("s01", 1, "idle", "open", [], "2026-12-01"))
+    r1, _ = svc.handle_reply_request(make_reply_request("s01", 1, "r1-1", "原始文本"))
+    assert r1 is not None and r1["payload"]["status"] == "completed"
+
+    with pytest.raises(ValueError, match="reply_id"):
+        svc.handle_reply_request(make_reply_request("s01", 1, "r1-1", "不同文本"))
+
+    svc.end_session("done")
+    assert svc.mic_open is False
+    assert svc.state == GateState.IDLE
+
+    # Stale session events are ignored cleanly
+    assert svc.handle_turn_context(make_turn_context("s01", 2, "idle", "open", [], "2026-12-01")) is None
+    stale_r, stale_l = svc.handle_reply_request(make_reply_request("s01", 2, "r2-1", "旧会话"))
+    assert stale_r is None and stale_l is None
+
+    # Fresh session starts cleanly
+    l_new = svc.handle_turn_context(make_turn_context("s02", 1, "idle", "open", [], "2026-12-01"))
+    assert l_new is not None and l_new["session_id"] == "s02" and l_new["turn_id"] == 1
+
+
+def test_deferred_listen_release_and_speech_hints_fallback(tmp_path: Path):
+    synth = _StubSynthesizer()
+
+    class _InjectCtxPlayer(MockAudioPlayer):
+        service_ref: Optional[EModuleService] = None
+
+        def play(self, wav_path: Path):
+            if self.service_ref is not None:
+                early = self.service_ref.handle_turn_context(
+                    make_turn_context("s01", 2, "confirming", "yes_no", ["confirm"], "2026-12-01")
+                )
+                assert early is None
+            return super().play(wav_path)
+
+    player = _InjectCtxPlayer()
+    svc = EModuleService(synthesizer=synth, player=player, work_dir=tmp_path, auto_open_on_complete=False)
+    player.service_ref = svc
+
+    svc.handle_turn_context(make_turn_context("s01", 1, "idle", "open", [], "2026-12-01"))
+    res, listen_immediate = svc.handle_reply_request(make_reply_request("s01", 1, "r1", "请确认三天。"))
+    assert res is not None and res["payload"]["status"] == "completed"
+    # auto_open_on_complete=False defers LISTEN_START(2) until C consumes PLAYBACK_RESULT
+    assert listen_immediate is None
+    assert svc.mic_open is False
+
+    l2 = svc.release_pending_listen()
+    assert l2 is not None and l2["turn_id"] == 2 and svc.mic_open is True
+    assert svc.release_pending_listen() is None
+
+    # Test speech_hints parser tolerance on malformed or mismatched values
+    parsed_bad = parse_speech_hints({"speech_hints": "invalid"}, "持续三天")
+    assert parsed_bad == {"rate": "normal", "key_fields": []}
+
+    parsed_ok = parse_speech_hints(
+        {
+            "speech_hints": {
+                "rate": "slow",
+                "key_fields": [
+                    {"field": "duration", "spoken_text": "三天"},
+                    {"field": "missing", "spoken_text": "不存在的词"},
+                    "not_a_dict",
+                ],
+            }
+        },
+        "我记的是持续三天，对吗？",
+    )
+    assert parsed_ok == {"rate": "slow", "key_fields": [{"field": "duration", "spoken_text": "三天"}]}

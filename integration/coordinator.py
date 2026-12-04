@@ -41,6 +41,8 @@ from e_module.audio_player import AudioPlayer, MockAudioPlayer, create_default_p
 from e_module.config import DEFAULT_FAST_GL_ITERS, DEFAULT_PAUSE_MS, OUTPUTS_DIR  # noqa: E402
 from e_module.e_service import EModuleService  # noqa: E402
 from e_module.events import make_reply_request, validate_event as e_validate_event  # noqa: E402
+from e_module.handoff_store import HandoffStore  # noqa: E402
+from e_module.tts_backends import create_tts_engine  # noqa: E402
 
 from integration.local_llm import LocalLLM  # noqa: E402
 
@@ -144,6 +146,7 @@ class FullSystemCoordinator:
         llm_enabled: bool = True,
         polish_replies: bool = True,
         tts_backend: str = "real",
+        max_playback_retries: int = 2,
         player: Optional[AudioPlayer] = None,
         synthesizer: Optional[Any] = None,
         a_backend: Optional[Any] = None,
@@ -157,10 +160,12 @@ class FullSystemCoordinator:
         self.runtime_dir = Path(runtime_dir)
         self.runtime_dir.mkdir(parents=True, exist_ok=True)
         self.db_path = Path(db_path) if db_path else (self.runtime_dir / "registrations.sqlite")
+        self.handoff_db_path = self.runtime_dir / "handoff_summaries.sqlite3"
         self.log_path = Path(log_path) if log_path else (self.runtime_dir / f"protocol_{session_id}.jsonl")
         self.e_trace_path = Path(e_trace_path) if e_trace_path else (self.runtime_dir / f"e_trace_{session_id}.jsonl")
         self.reference_date = reference_date or datetime.date.today().isoformat()
         self.polish_replies = bool(polish_replies)
+        self.max_playback_retries = max(0, int(max_playback_retries))
         self.on_agent_reply = on_agent_reply
 
         # Clear fresh protocol log if explicitly initializing a new session run? Preserve append safety if desired.
@@ -177,6 +182,7 @@ class FullSystemCoordinator:
         self.profiles = load_profiles(d_default_path("config", "profiles.json"))
         self.policy_cfg = load_policy(d_default_path("config", "policy.json"))
         self.store = RegistrationStore(str(self.db_path))
+        self.handoff_store = HandoffStore(self.handoff_db_path)
         self.d_manager = DialogManager(
             self.store,
             self.lexicon,
@@ -189,21 +195,14 @@ class FullSystemCoordinator:
         self.b_config = b_paths.load_config()
         self.b_strategy = b_strategies.build_strategy(b_strategy, self.b_config)
 
-        # 5. E Module (Tacotron2 INT8 + Clear Speech + Half-Duplex Gate)
-        self.player = player if player is not None else create_default_player(mock=(tts_backend != "real"))
+        # 5. E Module (Tacotron2/Matcha/VITS + Clear Speech + Half-Duplex Gate)
+        self.player = player if player is not None else create_default_player(mock=(tts_backend == "mock"))
         if synthesizer is not None:
             self.synthesizer = synthesizer
         elif tts_backend == "mock":
             self.synthesizer = _LightweightMockSynthesizer()
         else:
-            from e_module.tts_engine import Tacotron2Engine
-
-            self.synthesizer = Tacotron2Engine(
-                quantize_mode="lstm_converted",
-                vocoder_mode="fast_griffin_lim",
-                gl_iters=DEFAULT_FAST_GL_ITERS,
-                max_decoder_steps=1000,
-            )
+            self.synthesizer = create_tts_engine(backend=tts_backend)
             self.synthesizer.warmup()
 
         self.e_service = EModuleService(
@@ -215,7 +214,8 @@ class FullSystemCoordinator:
             mode="tn_psp_ec",
             clear_speech=True,
             trim_silence=True,
-            enable_pipelined=(tts_backend == "real" and synthesizer is None),
+            speaking_style="field_protected",
+            enable_pipelined=(tts_backend != "mock" and synthesizer is None),
             on_mic_pause=on_mic_pause,
             on_mic_flush_and_open=on_mic_flush_and_open,
         )
@@ -362,6 +362,7 @@ class FullSystemCoordinator:
 
         pending_replies = list(replies)
         last_completed = True
+        fail_count = 0
 
         while pending_replies:
             req = pending_replies.pop(0)
@@ -390,6 +391,16 @@ class FullSystemCoordinator:
             last_completed = pb_res["payload"]["status"] == "completed"
 
             follow_ups = self.d_manager.handle(pb_res)
+            if not last_completed:
+                fail_count += 1
+                if fail_count > self.max_playback_retries:
+                    self.e_service.end_session("max_retries_exceeded")
+                    d_state.closed = True
+                    self._closed = True
+                    return emitted
+            else:
+                fail_count = 0
+
             for item in follow_ups:
                 if item["event"] == "REPLY_REQUEST":
                     pending_replies.append(item)
@@ -397,6 +408,12 @@ class FullSystemCoordinator:
                     next_contexts.append(item)
 
         self._closed = d_state.closed
+        if not last_completed:
+            self.e_service.end_session("playback_failed")
+            d_state.closed = True
+            self._closed = True
+            return emitted
+
         if not self._closed and last_completed and next_contexts:
             for ctx in next_contexts:
                 listen_ev = self._broadcast_turn_context(ctx)
@@ -511,9 +528,17 @@ class FullSystemCoordinator:
         ]
         return self.run_pcm_turn(chunked, identify=identify)
 
+    def read_handoff(self, summary_id: str) -> Dict[str, Any]:
+        """Expose local read-only doctor handoff endpoint enforcing authorization."""
+        return self.handoff_store.read_handoff(summary_id)
+
     def close(self) -> None:
         try:
             self.store.close()
+        except Exception:
+            pass
+        try:
+            self.handoff_store.close()
         except Exception:
             pass
 
