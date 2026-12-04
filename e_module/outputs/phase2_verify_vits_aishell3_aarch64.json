@@ -4,17 +4,17 @@
     "release": "6.18.50+rpt-rpi-v8",
     "machine": "aarch64",
     "python": "3.13.5",
-    "git_commit": "fatal: not a git repository (or any of the parent directories): .git",
-    "aplay_l": "**** List of PLAYBACK Hardware Devices ****\ncard 0: vc4hdmi0 [vc4-hdmi-0], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 1: vc4hdmi1 [vc4-hdmi-1], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 2: Headphones [bcm2835 Headphones], device 0: bcm2835 Headphones [bcm2835 Headphones]\n  Subdevices: 8/8\n  Subdevice #0: subdevice #0\n  Subdevice #1: subdevice #1\n  Subdevice #2: subdevice #2\n  Subdevice #3: subdevice #3\n  Subdevice #4: subdevice #4\n  Subdevice #5: subdevice #5\n  Subdevice #6: subdevice #6\n  Subdevice #7: subdevice #7",
-    "arecord_l": "**** List of CAPTURE Hardware Devices ****"
+    "git_commit": "5945fe0",
+    "aplay_l": "**** List of PLAYBACK Hardware Devices ****\ncard 0: vc4hdmi0 [vc4-hdmi-0], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 1: vc4hdmi1 [vc4-hdmi-1], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 2: Headphones [bcm2835 Headphones], device 0: bcm2835 Headphones [bcm2835 Headphones]\n  Subdevices: 8/8\n  Subdevice #0: subdevice #0\n  Subdevice #1: subdevice #1\n  Subdevice #2: subdevice #2\n  Subdevice #3: subdevice #3\n  Subdevice #4: subdevice #4\n  Subdevice #5: subdevice #5\n  Subdevice #6: subdevice #6\n  Subdevice #7: subdevice #7\ncard 3: seeed8micvoicec [seeed-8mic-voicecard], device 0: bcm2835-i2s-ac10x-codec0 ac10x-codec0-0 [bcm2835-i2s-ac10x-codec0 ac10x-codec0-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0",
+    "arecord_l": "**** List of CAPTURE Hardware Devices ****\ncard 3: seeed8micvoicec [seeed-8mic-voicecard], device 0: bcm2835-i2s-ac10x-codec0 ac10x-codec0-0 [bcm2835-i2s-ac10x-codec0 ac10x-codec0-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0"
   },
   "tts_backend": "vits_aishell3",
   "threads": 4,
   "play_mode": "real_audio",
   "audio_device": "plughw:2,0",
   "sample_rate": 8000,
-  "cold_load_ms": 2789.91,
-  "warmup_ms": 322.78,
+  "cold_load_ms": 2843.91,
+  "warmup_ms": 358.85,
   "mic_events": [
     [
       "flush_open",
@@ -56,14 +56,14 @@
     "trace_path": "/home/group_2/speech-pro/e_module/outputs/phase2_verify_vits_aishell3_aarch64.jsonl",
     "turn_count": 4,
     "summary": {
-      "tts_total_ms_median": 1329.19,
-      "tts_total_ms_p90": 1891.91,
-      "e_request_to_play_start_ms_median": 481.0,
-      "e_request_to_play_start_ms_p90": 613.8,
+      "tts_total_ms_median": 1261.51,
+      "tts_total_ms_p90": 1828.52,
+      "e_request_to_play_start_ms_median": 437.0,
+      "e_request_to_play_start_ms_p90": 541.8,
       "turn_stop_to_play_start_ms_median": null,
       "turn_stop_to_play_start_ms_p90": null,
-      "uncached_rtf_median": 0.28,
-      "uncached_rtf_p90": 0.28
+      "uncached_rtf_median": 0.29,
+      "uncached_rtf_p90": 0.3
     },
     "turns": [
       {
@@ -71,26 +71,26 @@
         "turn_id": 1,
         "playback_status": "completed",
         "cache_hit": false,
-        "tts_total_ms": 625.8,
-        "e_request_to_play_start_ms": 647.0,
-        "playback_wall_ms": 2264.0,
-        "audio_duration_s": 2.216,
-        "rtf": 0.2824,
+        "tts_total_ms": 552.75,
+        "e_request_to_play_start_ms": 568.0,
+        "playback_wall_ms": 1896.0,
+        "audio_duration_s": 1.846,
+        "rtf": 0.2994,
         "turn_stop_to_play_start_ms": null,
-        "listen_start_mono_ms": 15630914
+        "listen_start_mono_ms": 6564656
       },
       {
         "session_id": "s_p2_01",
         "turn_id": 2,
         "playback_status": "completed",
         "cache_hit": false,
-        "tts_total_ms": 2032.59,
-        "e_request_to_play_start_ms": 315.0,
-        "playback_wall_ms": 7475.0,
-        "audio_duration_s": 7.13,
-        "rtf": 0.2851,
+        "tts_total_ms": 1970.27,
+        "e_request_to_play_start_ms": 306.0,
+        "playback_wall_ms": 7464.0,
+        "audio_duration_s": 6.988,
+        "rtf": 0.282,
         "turn_stop_to_play_start_ms": null,
-        "listen_start_mono_ms": 15634432
+        "listen_start_mono_ms": 6567754
       },
       {
         "session_id": "s_p2_01",
@@ -103,7 +103,7 @@
         "audio_duration_s": null,
         "rtf": null,
         "turn_stop_to_play_start_ms": null,
-        "listen_start_mono_ms": 15642226
+        "listen_start_mono_ms": 6575527
       },
       {
         "session_id": "s_p2_01",
