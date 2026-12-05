@@ -1,9 +1,0 @@
-{
-  "model": "spectral",
-  "threshold": 0.90,
-  "min_voiced_ms": 1200,
-  "top_k": 2,
-  "max_templates": 5,
-  "templates_path": "config/speaker_templates.json",
-  "note": "spectral 后端用 0.90（按样例校准）；换 CAM++ 时改回 0.55 并重新校准"
-}
