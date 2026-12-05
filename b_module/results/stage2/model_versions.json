@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-04T22:08:00+08:00",
+  "python": "3.13.9",
+  "executable": "D:\\projects\\-2-\\b_module\\.venv\\Scripts\\python.exe",
+  "libraries": {
+    "torch": "2.15.0+cpu",
+    "funasr": "1.4.29",
+    "modelscope": "1.40.3",
+    "silero-vad": "6.3",
+    "numpy": "2.5.5"
+  },
+  "models": {
+    "iic/SenseVoiceSmall": {
+      "path": "b_module\\.cache\\modelscope\\models\\iic--SenseVoiceSmall\\snapshots\\master\\model.pt",
+      "size_mb": 892.9,
+      "sha256": "833ca2dcfdf8ec91bd4f31cfac36d6124e0c459074d5e909aec9cabe6204a3ea",
+      "available": true,
+      "version": "iic/SenseVoiceSmall@833ca2dcfdf8"
+    },
+    "iic/emotion2vec_plus_base": {
+      "path": "b_module\\.cache\\modelscope\\models\\iic--emotion2vec_plus_base\\snapshots\\master\\model.pt",
+      "size_mb": 1066.4,
+      "sha256": "60710b5aae1dbe69bdac8920028fb05882d4314fd09031922b4b61ee9e7aadbd",
+      "available": true,
+      "version": "iic/emotion2vec_plus_base@60710b5aae1d"
+    }
+  },
+  "datasets": {
+    "SeniorTalk(train-0012.tar)": {
+      "path": "b_module\\.cache\\datasets\\SeniorTalk\\dialogue_data\\wav\\train\\train-0012.tar",
+      "size_mb": 271.7,
+      "sha256": "49945877390ce04a31d92060e15de3408bec2b9579a7b1782c7f2ca9df6a9c98",
+      "available": true,
+      "version": "49945877390c"
+    },
+    "ESD(ESD.zip)": {
+      "path": "b_module\\.cache\\datasets\\ESD\\ESD.zip",
+      "size_mb": 2333.1,
+      "sha256": "36e076368d132b46cd97a040430c34f597a3ce65db7d8d4b9b695bcb62cf5122",
+      "available": true,
+      "version": "36e076368d13"
+    }
+  }
+}

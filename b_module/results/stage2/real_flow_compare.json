@@ -1,0 +1,1379 @@
+{
+  "reference_source": "seniortalk-transcript-bounds",
+  "tolerance_ms": 300.0,
+  "min_pause_ms": 200.0,
+  "backends": {
+    "energy": {
+      "summary": {
+        "cases": 16,
+        "pauses_ref": 27,
+        "pauses_detected": 101,
+        "matched": 27,
+        "missed": 0,
+        "spurious": 74,
+        "recall": 1.0,
+        "max_pause_abs_error": {
+          "mean": 652.3,
+          "p50": 654.5,
+          "p90": 727.5,
+          "max": 807.0
+        },
+        "start_abs_error": {
+          "mean": 319.7,
+          "p50": 313.0,
+          "p90": 393.0,
+          "max": 419.0
+        },
+        "end_abs_error": {
+          "mean": 337.6,
+          "p50": 335.0,
+          "p90": 391.6,
+          "max": 414.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__00",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 2140.0,
+              "end_ms": 2500.0
+            },
+            {
+              "start_ms": 3140.0,
+              "end_ms": 3360.0
+            },
+            {
+              "start_ms": 3660.0,
+              "end_ms": 4400.0
+            },
+            {
+              "start_ms": 5480.0,
+              "end_ms": 5980.0
+            },
+            {
+              "start_ms": 6740.0,
+              "end_ms": 6980.0
+            },
+            {
+              "start_ms": 7460.0,
+              "end_ms": 8100.0
+            },
+            {
+              "start_ms": 8420.0,
+              "end_ms": 8780.0
+            },
+            {
+              "start_ms": 10320.0,
+              "end_ms": 11080.0
+            },
+            {
+              "start_ms": 12460.0,
+              "end_ms": 13080.0
+            },
+            {
+              "start_ms": 13880.0,
+              "end_ms": 15780.0
+            },
+            {
+              "start_ms": 17800.0,
+              "end_ms": 18460.0
+            },
+            {
+              "start_ms": 20260.0,
+              "end_ms": 20700.0
+            },
+            {
+              "start_ms": 22200.0,
+              "end_ms": 22620.0
+            }
+          ],
+          "max_ref_ms": 1367.0,
+          "max_det_ms": 1900.0,
+          "max_pause_abs_error": 533.0,
+          "start_errors": [
+            -216.0
+          ],
+          "end_errors": [
+            317.0
+          ],
+          "missed": 0,
+          "spurious": 12
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__01",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 700.0,
+              "end_ms": 1020.0
+            },
+            {
+              "start_ms": 2220.0,
+              "end_ms": 2480.0
+            },
+            {
+              "start_ms": 3600.0,
+              "end_ms": 4460.0
+            },
+            {
+              "start_ms": 5300.0,
+              "end_ms": 5620.0
+            },
+            {
+              "start_ms": 7200.0,
+              "end_ms": 7560.0
+            },
+            {
+              "start_ms": 8220.0,
+              "end_ms": 10140.0
+            },
+            {
+              "start_ms": 12360.0,
+              "end_ms": 12860.0
+            },
+            {
+              "start_ms": 13360.0,
+              "end_ms": 13780.0
+            },
+            {
+              "start_ms": 16040.0,
+              "end_ms": 16640.0
+            },
+            {
+              "start_ms": 17340.0,
+              "end_ms": 17660.0
+            },
+            {
+              "start_ms": 18520.0,
+              "end_ms": 18840.0
+            }
+          ],
+          "max_ref_ms": 1276.0,
+          "max_det_ms": 1920.0,
+          "max_pause_abs_error": 644.0,
+          "start_errors": [
+            -309.0
+          ],
+          "end_errors": [
+            335.0
+          ],
+          "missed": 0,
+          "spurious": 10
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__02",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 2720.0,
+              "end_ms": 3360.0
+            },
+            {
+              "start_ms": 3800.0,
+              "end_ms": 4100.0
+            },
+            {
+              "start_ms": 5580.0,
+              "end_ms": 7360.0
+            },
+            {
+              "start_ms": 8280.0,
+              "end_ms": 8660.0
+            },
+            {
+              "start_ms": 9320.0,
+              "end_ms": 9660.0
+            },
+            {
+              "start_ms": 10360.0,
+              "end_ms": 10900.0
+            },
+            {
+              "start_ms": 14500.0,
+              "end_ms": 14960.0
+            },
+            {
+              "start_ms": 15420.0,
+              "end_ms": 15860.0
+            },
+            {
+              "start_ms": 16600.0,
+              "end_ms": 17000.0
+            }
+          ],
+          "max_ref_ms": 1207.0,
+          "max_det_ms": 1780.0,
+          "max_pause_abs_error": 573.0,
+          "start_errors": [
+            -269.0
+          ],
+          "end_errors": [
+            304.0
+          ],
+          "missed": 0,
+          "spurious": 8
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__03",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 2,
+          "detected": [
+            {
+              "start_ms": 720.0,
+              "end_ms": 940.0
+            },
+            {
+              "start_ms": 1340.0,
+              "end_ms": 3220.0
+            },
+            {
+              "start_ms": 3940.0,
+              "end_ms": 4960.0
+            },
+            {
+              "start_ms": 5920.0,
+              "end_ms": 6540.0
+            },
+            {
+              "start_ms": 7800.0,
+              "end_ms": 8300.0
+            },
+            {
+              "start_ms": 8860.0,
+              "end_ms": 9120.0
+            }
+          ],
+          "max_ref_ms": 1199.0,
+          "max_det_ms": 1880.0,
+          "max_pause_abs_error": 681.0,
+          "start_errors": [
+            -386.0,
+            -316.0
+          ],
+          "end_errors": [
+            295.0,
+            281.0
+          ],
+          "missed": 0,
+          "spurious": 4
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__04",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 100.0,
+              "end_ms": 480.0
+            },
+            {
+              "start_ms": 2400.0,
+              "end_ms": 2940.0
+            },
+            {
+              "start_ms": 5200.0,
+              "end_ms": 5580.0
+            },
+            {
+              "start_ms": 5780.0,
+              "end_ms": 7540.0
+            },
+            {
+              "start_ms": 8120.0,
+              "end_ms": 8900.0
+            },
+            {
+              "start_ms": 10000.0,
+              "end_ms": 10320.0
+            }
+          ],
+          "max_ref_ms": 1148.0,
+          "max_det_ms": 1760.0,
+          "max_pause_abs_error": 612.0,
+          "start_errors": [
+            -325.0
+          ],
+          "end_errors": [
+            287.0
+          ],
+          "missed": 0,
+          "spurious": 5
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__05",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1600.0,
+              "end_ms": 3400.0
+            }
+          ],
+          "max_ref_ms": 1134.0,
+          "max_det_ms": 1800.0,
+          "max_pause_abs_error": 666.0,
+          "start_errors": [
+            -304.0
+          ],
+          "end_errors": [
+            362.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__06",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 3180.0,
+              "end_ms": 4840.0
+            },
+            {
+              "start_ms": 7780.0,
+              "end_ms": 8000.0
+            },
+            {
+              "start_ms": 8400.0,
+              "end_ms": 8640.0
+            }
+          ],
+          "max_ref_ms": 1090.0,
+          "max_det_ms": 1660.0,
+          "max_pause_abs_error": 570.0,
+          "start_errors": [
+            -251.0
+          ],
+          "end_errors": [
+            319.0
+          ],
+          "missed": 0,
+          "spurious": 2
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__07",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 3,
+          "detected": [
+            {
+              "start_ms": 1920.0,
+              "end_ms": 2600.0
+            },
+            {
+              "start_ms": 3480.0,
+              "end_ms": 3860.0
+            },
+            {
+              "start_ms": 4820.0,
+              "end_ms": 5380.0
+            },
+            {
+              "start_ms": 6600.0,
+              "end_ms": 8280.0
+            },
+            {
+              "start_ms": 8340.0,
+              "end_ms": 8720.0
+            },
+            {
+              "start_ms": 8860.0,
+              "end_ms": 9080.0
+            },
+            {
+              "start_ms": 10780.0,
+              "end_ms": 12320.0
+            },
+            {
+              "start_ms": 12800.0,
+              "end_ms": 14540.0
+            },
+            {
+              "start_ms": 15100.0,
+              "end_ms": 15500.0
+            }
+          ],
+          "max_ref_ms": 1065.0,
+          "max_det_ms": 1740.0,
+          "max_pause_abs_error": 675.0,
+          "start_errors": [
+            -306.0,
+            -293.0,
+            -351.0
+          ],
+          "end_errors": [
+            309.0,
+            350.0,
+            349.0
+          ],
+          "missed": 0,
+          "spurious": 6
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__00",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 3,
+          "detected": [
+            {
+              "start_ms": 1920.0,
+              "end_ms": 3020.0
+            },
+            {
+              "start_ms": 3660.0,
+              "end_ms": 4500.0
+            },
+            {
+              "start_ms": 4800.0,
+              "end_ms": 6680.0
+            },
+            {
+              "start_ms": 8360.0,
+              "end_ms": 8660.0
+            },
+            {
+              "start_ms": 8960.0,
+              "end_ms": 10000.0
+            },
+            {
+              "start_ms": 10960.0,
+              "end_ms": 11280.0
+            }
+          ],
+          "max_ref_ms": 1221.0,
+          "max_det_ms": 1880.0,
+          "max_pause_abs_error": 659.0,
+          "start_errors": [
+            -323.0,
+            -331.0,
+            -389.0
+          ],
+          "end_errors": [
+            397.0,
+            328.0,
+            337.0
+          ],
+          "missed": 0,
+          "spurious": 3
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__01",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 2,
+          "detected": [
+            {
+              "start_ms": 2380.0,
+              "end_ms": 3880.0
+            },
+            {
+              "start_ms": 6720.0,
+              "end_ms": 7460.0
+            },
+            {
+              "start_ms": 8880.0,
+              "end_ms": 9100.0
+            },
+            {
+              "start_ms": 10020.0,
+              "end_ms": 10360.0
+            },
+            {
+              "start_ms": 10960.0,
+              "end_ms": 11460.0
+            },
+            {
+              "start_ms": 14040.0,
+              "end_ms": 15860.0
+            }
+          ],
+          "max_ref_ms": 1203.0,
+          "max_det_ms": 1820.0,
+          "max_pause_abs_error": 617.0,
+          "start_errors": [
+            -308.0,
+            -293.0
+          ],
+          "end_errors": [
+            306.0,
+            324.0
+          ],
+          "missed": 0,
+          "spurious": 4
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__02",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 2260.0,
+              "end_ms": 4080.0
+            },
+            {
+              "start_ms": 4800.0,
+              "end_ms": 6220.0
+            }
+          ],
+          "max_ref_ms": 1193.0,
+          "max_det_ms": 1820.0,
+          "max_pause_abs_error": 627.0,
+          "start_errors": [
+            -213.0
+          ],
+          "end_errors": [
+            414.0
+          ],
+          "missed": 0,
+          "spurious": 1
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__03",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 180.0,
+              "end_ms": 580.0
+            },
+            {
+              "start_ms": 1960.0,
+              "end_ms": 3740.0
+            },
+            {
+              "start_ms": 4560.0,
+              "end_ms": 5180.0
+            }
+          ],
+          "max_ref_ms": 1112.0,
+          "max_det_ms": 1780.0,
+          "max_pause_abs_error": 668.0,
+          "start_errors": [
+            -309.0
+          ],
+          "end_errors": [
+            359.0
+          ],
+          "missed": 0,
+          "spurious": 2
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__04",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 2,
+          "detected": [
+            {
+              "start_ms": 1360.0,
+              "end_ms": 1760.0
+            },
+            {
+              "start_ms": 3020.0,
+              "end_ms": 3860.0
+            },
+            {
+              "start_ms": 5520.0,
+              "end_ms": 7220.0
+            },
+            {
+              "start_ms": 7500.0,
+              "end_ms": 7900.0
+            },
+            {
+              "start_ms": 8600.0,
+              "end_ms": 9880.0
+            },
+            {
+              "start_ms": 10600.0,
+              "end_ms": 11260.0
+            },
+            {
+              "start_ms": 13540.0,
+              "end_ms": 14340.0
+            }
+          ],
+          "max_ref_ms": 1050.0,
+          "max_det_ms": 1700.0,
+          "max_pause_abs_error": 650.0,
+          "start_errors": [
+            -314.0,
+            -410.0
+          ],
+          "end_errors": [
+            336.0,
+            316.0
+          ],
+          "missed": 0,
+          "spurious": 5
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__05",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1100.0,
+              "end_ms": 1820.0
+            },
+            {
+              "start_ms": 3020.0,
+              "end_ms": 4800.0
+            },
+            {
+              "start_ms": 5360.0,
+              "end_ms": 5640.0
+            },
+            {
+              "start_ms": 6580.0,
+              "end_ms": 7220.0
+            }
+          ],
+          "max_ref_ms": 973.0,
+          "max_det_ms": 1780.0,
+          "max_pause_abs_error": 807.0,
+          "start_errors": [
+            -419.0
+          ],
+          "end_errors": [
+            388.0
+          ],
+          "missed": 0,
+          "spurious": 3
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__06",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 3,
+          "detected": [
+            {
+              "start_ms": 2140.0,
+              "end_ms": 3160.0
+            },
+            {
+              "start_ms": 4480.0,
+              "end_ms": 5040.0
+            },
+            {
+              "start_ms": 6400.0,
+              "end_ms": 8060.0
+            },
+            {
+              "start_ms": 11200.0,
+              "end_ms": 12380.0
+            },
+            {
+              "start_ms": 13320.0,
+              "end_ms": 13880.0
+            },
+            {
+              "start_ms": 14620.0,
+              "end_ms": 15200.0
+            }
+          ],
+          "max_ref_ms": 940.0,
+          "max_det_ms": 1660.0,
+          "max_pause_abs_error": 720.0,
+          "start_errors": [
+            -399.0,
+            -372.0,
+            -304.0
+          ],
+          "end_errors": [
+            322.0,
+            348.0,
+            344.0
+          ],
+          "missed": 0,
+          "spurious": 3
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__07",
+          "group": "seniortalk",
+          "backend": "energy",
+          "refs": 3,
+          "detected": [
+            {
+              "start_ms": 1520.0,
+              "end_ms": 1920.0
+            },
+            {
+              "start_ms": 2360.0,
+              "end_ms": 2700.0
+            },
+            {
+              "start_ms": 3400.0,
+              "end_ms": 4400.0
+            },
+            {
+              "start_ms": 5500.0,
+              "end_ms": 7120.0
+            },
+            {
+              "start_ms": 7460.0,
+              "end_ms": 7740.0
+            },
+            {
+              "start_ms": 12380.0,
+              "end_ms": 12900.0
+            },
+            {
+              "start_ms": 13640.0,
+              "end_ms": 14380.0
+            },
+            {
+              "start_ms": 16440.0,
+              "end_ms": 17400.0
+            },
+            {
+              "start_ms": 19160.0,
+              "end_ms": 19440.0
+            }
+          ],
+          "max_ref_ms": 885.0,
+          "max_det_ms": 1620.0,
+          "max_pause_abs_error": 735.0,
+          "start_errors": [
+            -313.0,
+            -324.0,
+            -285.0
+          ],
+          "end_errors": [
+            356.0,
+            411.0,
+            322.0
+          ],
+          "missed": 0,
+          "spurious": 6
+        }
+      ],
+      "skipped": []
+    },
+    "silero": {
+      "summary": {
+        "cases": 16,
+        "pauses_ref": 27,
+        "pauses_detected": 63,
+        "matched": 27,
+        "missed": 0,
+        "spurious": 36,
+        "recall": 1.0,
+        "max_pause_abs_error": {
+          "mean": 445.1,
+          "p50": 464.0,
+          "p90": 579.0,
+          "max": 600.0
+        },
+        "start_abs_error": {
+          "mean": 173.8,
+          "p50": 183.0,
+          "p90": 274.2,
+          "max": 301.0
+        },
+        "end_abs_error": {
+          "mean": 279.9,
+          "p50": 288.0,
+          "p90": 337.6,
+          "max": 368.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__00",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 3806.0,
+              "end_ms": 4354.0
+            },
+            {
+              "start_ms": 7646.0,
+              "end_ms": 8034.0
+            },
+            {
+              "start_ms": 10462.0,
+              "end_ms": 11042.0
+            },
+            {
+              "start_ms": 12606.0,
+              "end_ms": 13058.0
+            },
+            {
+              "start_ms": 14046.0,
+              "end_ms": 15586.0
+            },
+            {
+              "start_ms": 17918.0,
+              "end_ms": 18434.0
+            },
+            {
+              "start_ms": 20414.0,
+              "end_ms": 20642.0
+            }
+          ],
+          "max_ref_ms": 1367.0,
+          "max_det_ms": 1540.0,
+          "max_pause_abs_error": 173.0,
+          "start_errors": [
+            -50.0
+          ],
+          "end_errors": [
+            123.0
+          ],
+          "missed": 0,
+          "spurious": 6
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__01",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 3742.0,
+              "end_ms": 4386.0
+            },
+            {
+              "start_ms": 8478.0,
+              "end_ms": 10082.0
+            },
+            {
+              "start_ms": 12510.0,
+              "end_ms": 12834.0
+            },
+            {
+              "start_ms": 13470.0,
+              "end_ms": 13730.0
+            }
+          ],
+          "max_ref_ms": 1276.0,
+          "max_det_ms": 1604.0,
+          "max_pause_abs_error": 328.0,
+          "start_errors": [
+            -51.0
+          ],
+          "end_errors": [
+            277.0
+          ],
+          "missed": 0,
+          "spurious": 3
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__02",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 2878.0,
+              "end_ms": 3330.0
+            },
+            {
+              "start_ms": 5726.0,
+              "end_ms": 7330.0
+            },
+            {
+              "start_ms": 10526.0,
+              "end_ms": 10786.0
+            },
+            {
+              "start_ms": 14654.0,
+              "end_ms": 14914.0
+            },
+            {
+              "start_ms": 15582.0,
+              "end_ms": 15810.0
+            }
+          ],
+          "max_ref_ms": 1207.0,
+          "max_det_ms": 1604.0,
+          "max_pause_abs_error": 397.0,
+          "start_errors": [
+            -123.0
+          ],
+          "end_errors": [
+            274.0
+          ],
+          "missed": 0,
+          "spurious": 4
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__03",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 2,
+          "detected": [
+            {
+              "start_ms": 1534.0,
+              "end_ms": 3170.0
+            },
+            {
+              "start_ms": 4158.0,
+              "end_ms": 4898.0
+            },
+            {
+              "start_ms": 6078.0,
+              "end_ms": 6370.0
+            },
+            {
+              "start_ms": 7966.0,
+              "end_ms": 8194.0
+            }
+          ],
+          "max_ref_ms": 1199.0,
+          "max_det_ms": 1636.0,
+          "max_pause_abs_error": 437.0,
+          "start_errors": [
+            -192.0,
+            -98.0
+          ],
+          "end_errors": [
+            245.0,
+            219.0
+          ],
+          "missed": 0,
+          "spurious": 2
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__04",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 5918.0,
+              "end_ms": 7490.0
+            },
+            {
+              "start_ms": 8254.0,
+              "end_ms": 8834.0
+            }
+          ],
+          "max_ref_ms": 1148.0,
+          "max_det_ms": 1572.0,
+          "max_pause_abs_error": 424.0,
+          "start_errors": [
+            -187.0
+          ],
+          "end_errors": [
+            237.0
+          ],
+          "missed": 0,
+          "spurious": 1
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__05",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1726.0,
+              "end_ms": 3330.0
+            }
+          ],
+          "max_ref_ms": 1134.0,
+          "max_det_ms": 1604.0,
+          "max_pause_abs_error": 470.0,
+          "start_errors": [
+            -178.0
+          ],
+          "end_errors": [
+            292.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__06",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 3358.0,
+              "end_ms": 4738.0
+            }
+          ],
+          "max_ref_ms": 1090.0,
+          "max_det_ms": 1380.0,
+          "max_pause_abs_error": 290.0,
+          "start_errors": [
+            -73.0
+          ],
+          "end_errors": [
+            217.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__07",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 3,
+          "detected": [
+            {
+              "start_ms": 2078.0,
+              "end_ms": 2530.0
+            },
+            {
+              "start_ms": 4958.0,
+              "end_ms": 5346.0
+            },
+            {
+              "start_ms": 6750.0,
+              "end_ms": 8226.0
+            },
+            {
+              "start_ms": 10942.0,
+              "end_ms": 12258.0
+            },
+            {
+              "start_ms": 13022.0,
+              "end_ms": 14434.0
+            }
+          ],
+          "max_ref_ms": 1065.0,
+          "max_det_ms": 1476.0,
+          "max_pause_abs_error": 411.0,
+          "start_errors": [
+            -156.0,
+            -131.0,
+            -129.0
+          ],
+          "end_errors": [
+            255.0,
+            288.0,
+            243.0
+          ],
+          "missed": 0,
+          "spurious": 2
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__00",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 3,
+          "detected": [
+            {
+              "start_ms": 2302.0,
+              "end_ms": 2978.0
+            },
+            {
+              "start_ms": 3838.0,
+              "end_ms": 4482.0
+            },
+            {
+              "start_ms": 4958.0,
+              "end_ms": 6658.0
+            },
+            {
+              "start_ms": 9118.0,
+              "end_ms": 9954.0
+            },
+            {
+              "start_ms": 13246.0,
+              "end_ms": 13922.0
+            }
+          ],
+          "max_ref_ms": 1221.0,
+          "max_det_ms": 1700.0,
+          "max_pause_abs_error": 479.0,
+          "start_errors": [
+            59.0,
+            -173.0,
+            -231.0
+          ],
+          "end_errors": [
+            355.0,
+            306.0,
+            291.0
+          ],
+          "missed": 0,
+          "spurious": 2
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__01",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 2,
+          "detected": [
+            {
+              "start_ms": 2494.0,
+              "end_ms": 3874.0
+            },
+            {
+              "start_ms": 6846.0,
+              "end_ms": 7426.0
+            },
+            {
+              "start_ms": 10078.0,
+              "end_ms": 10338.0
+            },
+            {
+              "start_ms": 11134.0,
+              "end_ms": 11426.0
+            },
+            {
+              "start_ms": 14142.0,
+              "end_ms": 15842.0
+            }
+          ],
+          "max_ref_ms": 1203.0,
+          "max_det_ms": 1700.0,
+          "max_pause_abs_error": 497.0,
+          "start_errors": [
+            -194.0,
+            -191.0
+          ],
+          "end_errors": [
+            300.0,
+            306.0
+          ],
+          "missed": 0,
+          "spurious": 3
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__02",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 2366.0,
+              "end_ms": 4034.0
+            },
+            {
+              "start_ms": 4926.0,
+              "end_ms": 6178.0
+            }
+          ],
+          "max_ref_ms": 1193.0,
+          "max_det_ms": 1668.0,
+          "max_pause_abs_error": 475.0,
+          "start_errors": [
+            -107.0
+          ],
+          "end_errors": [
+            368.0
+          ],
+          "missed": 0,
+          "spurious": 1
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__03",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 318.0,
+              "end_ms": 546.0
+            },
+            {
+              "start_ms": 2046.0,
+              "end_ms": 3682.0
+            },
+            {
+              "start_ms": 4670.0,
+              "end_ms": 5154.0
+            }
+          ],
+          "max_ref_ms": 1112.0,
+          "max_det_ms": 1636.0,
+          "max_pause_abs_error": 524.0,
+          "start_errors": [
+            -223.0
+          ],
+          "end_errors": [
+            301.0
+          ],
+          "missed": 0,
+          "spurious": 2
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__04",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 2,
+          "detected": [
+            {
+              "start_ms": 3134.0,
+              "end_ms": 3810.0
+            },
+            {
+              "start_ms": 5662.0,
+              "end_ms": 7170.0
+            },
+            {
+              "start_ms": 7646.0,
+              "end_ms": 7906.0
+            },
+            {
+              "start_ms": 8734.0,
+              "end_ms": 9762.0
+            },
+            {
+              "start_ms": 13662.0,
+              "end_ms": 14242.0
+            }
+          ],
+          "max_ref_ms": 1050.0,
+          "max_det_ms": 1508.0,
+          "max_pause_abs_error": 458.0,
+          "start_errors": [
+            -172.0,
+            -276.0
+          ],
+          "end_errors": [
+            286.0,
+            198.0
+          ],
+          "missed": 0,
+          "spurious": 3
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__05",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1214.0,
+              "end_ms": 1794.0
+            },
+            {
+              "start_ms": 3166.0,
+              "end_ms": 4738.0
+            },
+            {
+              "start_ms": 6686.0,
+              "end_ms": 7170.0
+            }
+          ],
+          "max_ref_ms": 973.0,
+          "max_det_ms": 1572.0,
+          "max_pause_abs_error": 599.0,
+          "start_errors": [
+            -273.0
+          ],
+          "end_errors": [
+            326.0
+          ],
+          "missed": 0,
+          "spurious": 2
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__06",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 3,
+          "detected": [
+            {
+              "start_ms": 2238.0,
+              "end_ms": 3138.0
+            },
+            {
+              "start_ms": 4574.0,
+              "end_ms": 5026.0
+            },
+            {
+              "start_ms": 6494.0,
+              "end_ms": 8034.0
+            },
+            {
+              "start_ms": 11262.0,
+              "end_ms": 12322.0
+            },
+            {
+              "start_ms": 13438.0,
+              "end_ms": 13826.0
+            },
+            {
+              "start_ms": 14878.0,
+              "end_ms": 15170.0
+            }
+          ],
+          "max_ref_ms": 940.0,
+          "max_det_ms": 1540.0,
+          "max_pause_abs_error": 600.0,
+          "start_errors": [
+            -301.0,
+            -278.0,
+            -242.0
+          ],
+          "end_errors": [
+            300.0,
+            322.0,
+            286.0
+          ],
+          "missed": 0,
+          "spurious": 3
+        },
+        {
+          "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__07",
+          "group": "seniortalk",
+          "backend": "silero",
+          "refs": 3,
+          "detected": [
+            {
+              "start_ms": 3486.0,
+              "end_ms": 4322.0
+            },
+            {
+              "start_ms": 5630.0,
+              "end_ms": 7074.0
+            },
+            {
+              "start_ms": 12478.0,
+              "end_ms": 12866.0
+            },
+            {
+              "start_ms": 13758.0,
+              "end_ms": 14370.0
+            },
+            {
+              "start_ms": 16542.0,
+              "end_ms": 17378.0
+            }
+          ],
+          "max_ref_ms": 885.0,
+          "max_det_ms": 1444.0,
+          "max_pause_abs_error": 559.0,
+          "start_errors": [
+            -227.0,
+            -194.0,
+            -183.0
+          ],
+          "end_errors": [
+            278.0,
+            365.0,
+            300.0
+          ],
+          "missed": 0,
+          "spurious": 2
+        }
+      ],
+      "skipped": []
+    }
+  }
+}

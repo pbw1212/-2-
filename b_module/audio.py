@@ -87,6 +87,37 @@ def wav_info(path: str | Path) -> WavInfo:
         )
 
 
+def decode_pcm16(pcm: bytes, *, channels: int = 1) -> np.ndarray:
+    """把**无头**的 16 bit 小端 PCM 解码成 [-1,1) 的 float32（多声道取平均）。
+
+    A 的 ``TURN_AUDIO_READY.audio_ref`` 就是这种无头文件：没有 WAV 头，采样率与声道数
+    由事件里的 ``sample_rate_hz`` / ``channels`` 给出。
+    """
+    if not pcm:
+        raise AudioFormatError("空 PCM 数据")
+    if len(pcm) % 2:
+        raise AudioFormatError(f"16 bit PCM 的字节数必须是偶数：{len(pcm)}")
+    if channels < 1:
+        raise AudioFormatError(f"声道数非法：{channels}")
+
+    data = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
+    if channels > 1:
+        if data.size % channels:
+            raise AudioFormatError(f"采样数与声道数不整除：{data.size} / {channels}")
+        data = data.reshape(-1, channels).mean(axis=1)
+    return data
+
+
+def read_pcm16(path: str | Path, *, channels: int = 1) -> np.ndarray:
+    """读取无头 16 bit PCM 文件，返回 float32 单声道采样。"""
+    path = Path(path)
+    try:
+        pcm = path.read_bytes()
+    except OSError as exc:
+        raise AudioFormatError(f"读不到 PCM 文件：{path}（{exc}）") from exc
+    return decode_pcm16(pcm, channels=channels)
+
+
 def write_wav(path: str | Path, samples: np.ndarray, sample_rate: int) -> Path:
     """写出 16 bit 单声道 WAV（内部缓存用）。"""
     path = Path(path)

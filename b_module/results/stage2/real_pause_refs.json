@@ -1,0 +1,729 @@
+{
+  "schema_version": 1,
+  "source": "seniortalk-transcript-bounds",
+  "note": "停顿由数据集转写里的句子起止时间给出；不是逐帧听辨，弱尾音边界需人工复核",
+  "min_pause_ms": 200.0,
+  "cases": [
+    {
+      "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__00",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__242__1123657_00.wav",
+      "sample_rate": 16000,
+      "duration_ms": 23489.0,
+      "designed_pause_ms": 1367.0,
+      "pauses": [
+        {
+          "start_ms": 14096.0,
+          "end_ms": 15463.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 3920.0,
+          "text": "[*]想想也不好意思，我说[*]。"
+        },
+        {
+          "start_ms": 4117.0,
+          "end_ms": 7800.0,
+          "text": "借了五千块钱，我说我先给你五千块钱。"
+        },
+        {
+          "start_ms": 7814.0,
+          "end_ms": 10647.0,
+          "text": "后来我给了他哦五百。"
+        },
+        {
+          "start_ms": 10749.0,
+          "end_ms": 12776.0,
+          "text": "给了他五百以后啊。"
+        },
+        {
+          "start_ms": 12823.0,
+          "end_ms": 14096.0,
+          "text": "我说你那个。"
+        },
+        {
+          "start_ms": 15463.0,
+          "end_ms": 18085.0,
+          "text": "合同要给我，合同不给我了。"
+        },
+        {
+          "start_ms": 18198.0,
+          "end_ms": 23189.0,
+          "text": "后来我想想哎哟回家我又又傻了，后来我想哎呀算了。"
+        }
+      ]
+    },
+    {
+      "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__01",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__242__307734_01.wav",
+      "sample_rate": 16000,
+      "duration_ms": 19886.0,
+      "designed_pause_ms": 1276.0,
+      "pauses": [
+        {
+          "start_ms": 8529.0,
+          "end_ms": 9805.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 850.0,
+          "text": "[+]我。（呀）[+]"
+        },
+        {
+          "start_ms": 891.0,
+          "end_ms": 3917.0,
+          "text": "还有一家在在那个叫什么。"
+        },
+        {
+          "start_ms": 4066.0,
+          "end_ms": 8529.0,
+          "text": "在新区的，新区那个叫在。"
+        },
+        {
+          "start_ms": 9805.0,
+          "end_ms": 12608.0,
+          "text": "在[*]大桥下去。"
+        },
+        {
+          "start_ms": 12638.0,
+          "end_ms": 16181.0,
+          "text": "我叫两个两个女的叫南京。"
+        },
+        {
+          "start_ms": 16209.0,
+          "end_ms": 19586.0,
+          "text": "嗯，南京的呢吴雪梅，啊叫吴雪梅。"
+        }
+      ]
+    },
+    {
+      "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__02",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__242__1603489_02.wav",
+      "sample_rate": 16000,
+      "duration_ms": 17200.0,
+      "designed_pause_ms": 1207.0,
+      "pauses": [
+        {
+          "start_ms": 5849.0,
+          "end_ms": 7056.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 1171.0,
+          "text": "[+]我知道。（那你）[+]"
+        },
+        {
+          "start_ms": 1179.0,
+          "end_ms": 3049.0,
+          "text": "人家给打我电话他说。"
+        },
+        {
+          "start_ms": 3056.0,
+          "end_ms": 5849.0,
+          "text": "关掉了，我后来打盈盈电话我说。"
+        },
+        {
+          "start_ms": 7056.0,
+          "end_ms": 10600.0,
+          "text": "我说姐我说钱怎么样，我说关掉了。"
+        },
+        {
+          "start_ms": 10629.0,
+          "end_ms": 15726.0,
+          "text": "她说好了好了我前几天去吃，我说你去看看看有没有。"
+        },
+        {
+          "start_ms": 15733.0,
+          "end_ms": 16900.0,
+          "text": "后来真的没有。"
+        }
+      ]
+    },
+    {
+      "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__03",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__242__801307_03.wav",
+      "sample_rate": 16000,
+      "duration_ms": 9314.0,
+      "designed_pause_ms": 1199.0,
+      "pauses": [
+        {
+          "start_ms": 1726.0,
+          "end_ms": 2925.0
+        },
+        {
+          "start_ms": 4256.0,
+          "end_ms": 4679.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 1726.0,
+          "text": "掏不出钱来。"
+        },
+        {
+          "start_ms": 2925.0,
+          "end_ms": 4256.0,
+          "text": "掏不出钱来。"
+        },
+        {
+          "start_ms": 4679.0,
+          "end_ms": 6199.0,
+          "text": "啊门要关了。"
+        },
+        {
+          "start_ms": 6265.0,
+          "end_ms": 7216.0,
+          "text": "[+]浙浙江人。（就是啊又）[+]"
+        },
+        {
+          "start_ms": 7245.0,
+          "end_ms": 8007.0,
+          "text": "浙江。"
+        },
+        {
+          "start_ms": 8037.0,
+          "end_ms": 9014.0,
+          "text": "浙江人呀。"
+        }
+      ]
+    },
+    {
+      "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__04",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__242__773839_04.wav",
+      "sample_rate": 16000,
+      "duration_ms": 10499.0,
+      "designed_pause_ms": 1148.0,
+      "pauses": [
+        {
+          "start_ms": 6105.0,
+          "end_ms": 7253.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 898.0,
+          "text": "[+]哎。（走了[NOISE]）[+]"
+        },
+        {
+          "start_ms": 906.0,
+          "end_ms": 6105.0,
+          "text": "哎木渎那家你有没有投，木渎在天平山那个就是天。"
+        },
+        {
+          "start_ms": 7253.0,
+          "end_ms": 8427.0,
+          "text": "天平山。"
+        },
+        {
+          "start_ms": 8569.0,
+          "end_ms": 10199.0,
+          "text": "就是木渎中学。"
+        }
+      ]
+    },
+    {
+      "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__05",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__241__1083965_05.wav",
+      "sample_rate": 16000,
+      "duration_ms": 5482.0,
+      "designed_pause_ms": 1134.0,
+      "pauses": [
+        {
+          "start_ms": 1904.0,
+          "end_ms": 3038.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 1335.0,
+          "text": "我给他五千块钱。"
+        },
+        {
+          "start_ms": 1339.0,
+          "end_ms": 1904.0,
+          "text": "[+]钱。（嗯）[+]"
+        },
+        {
+          "start_ms": 3038.0,
+          "end_ms": 5182.0,
+          "text": "他那天又又叫我了。"
+        }
+      ]
+    },
+    {
+      "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__06",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__242__657596_06.wav",
+      "sample_rate": 16000,
+      "duration_ms": 10050.0,
+      "designed_pause_ms": 1090.0,
+      "pauses": [
+        {
+          "start_ms": 3431.0,
+          "end_ms": 4521.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 3431.0,
+          "text": "那天我同学跟我讲，他说那个什么。"
+        },
+        {
+          "start_ms": 4521.0,
+          "end_ms": 9750.0,
+          "text": "天宇大厦八楼的那个吃黄鱼的，炸海鲜你没投吧。"
+        }
+      ]
+    },
+    {
+      "case_id": "241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__07",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/241_242-79_80-F_F-JIANGSU_JIANGSU-HUAWE__241__521905_07.wav",
+      "sample_rate": 16000,
+      "duration_ms": 15599.0,
+      "designed_pause_ms": 1065.0,
+      "pauses": [
+        {
+          "start_ms": 6906.0,
+          "end_ms": 7971.0
+        },
+        {
+          "start_ms": 11073.0,
+          "end_ms": 11970.0
+        },
+        {
+          "start_ms": 13151.0,
+          "end_ms": 14191.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 2269.0,
+          "text": "我跟你说看不好的。"
+        },
+        {
+          "start_ms": 2316.0,
+          "end_ms": 5018.0,
+          "text": "基本上看不好的，投一家逃一家。"
+        },
+        {
+          "start_ms": 5058.0,
+          "end_ms": 6906.0,
+          "text": "我在一家什么公司啊。"
+        },
+        {
+          "start_ms": 7971.0,
+          "end_ms": 11073.0,
+          "text": "在那那家公司也[*]在。"
+        },
+        {
+          "start_ms": 11970.0,
+          "end_ms": 13151.0,
+          "text": "这个。"
+        },
+        {
+          "start_ms": 14191.0,
+          "end_ms": 15299.0,
+          "text": "中盛艾美。"
+        }
+      ]
+    },
+    {
+      "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__00",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__250__1020622_00.wav",
+      "sample_rate": 16000,
+      "duration_ms": 15253.0,
+      "designed_pause_ms": 1221.0,
+      "pauses": [
+        {
+          "start_ms": 2243.0,
+          "end_ms": 2623.0
+        },
+        {
+          "start_ms": 5131.0,
+          "end_ms": 6352.0
+        },
+        {
+          "start_ms": 9349.0,
+          "end_ms": 9663.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 2243.0,
+          "text": "我年轻的时候后悔呀。"
+        },
+        {
+          "start_ms": 2623.0,
+          "end_ms": 5131.0,
+          "text": "就是说太多了。"
+        },
+        {
+          "start_ms": 6352.0,
+          "end_ms": 9349.0,
+          "text": "哎，都哪方面呢，自己。"
+        },
+        {
+          "start_ms": 9663.0,
+          "end_ms": 11107.0,
+          "text": "不努力学习。"
+        },
+        {
+          "start_ms": 11136.0,
+          "end_ms": 12204.0,
+          "text": "也是刚才我说。"
+        },
+        {
+          "start_ms": 12218.0,
+          "end_ms": 14953.0,
+          "text": "[+]说年轻人讲，不知知辛苦。（[NOISE]）[+]"
+        }
+      ]
+    },
+    {
+      "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__01",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__250__1344365_01.wav",
+      "sample_rate": 16000,
+      "duration_ms": 17462.0,
+      "designed_pause_ms": 1203.0,
+      "pauses": [
+        {
+          "start_ms": 2688.0,
+          "end_ms": 3574.0
+        },
+        {
+          "start_ms": 14333.0,
+          "end_ms": 15536.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 2688.0,
+          "text": "想干点啥那阵都都可以。"
+        },
+        {
+          "start_ms": 3574.0,
+          "end_ms": 7059.0,
+          "text": "那阵你就是脑瓜活了，那阵你骑个自行车。"
+        },
+        {
+          "start_ms": 7089.0,
+          "end_ms": 11245.0,
+          "text": "出去倒腾买卖去回，按那那时候回就是说。"
+        },
+        {
+          "start_ms": 11278.0,
+          "end_ms": 14333.0,
+          "text": "一天挣好几十挣百八，那都小资本家。"
+        },
+        {
+          "start_ms": 15536.0,
+          "end_ms": 17162.0,
+          "text": "[+]跟那时候比就是小资本家。（小）[+]"
+        }
+      ]
+    },
+    {
+      "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__02",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__250__1308198_02.wav",
+      "sample_rate": 16000,
+      "duration_ms": 7506.0,
+      "designed_pause_ms": 1193.0,
+      "pauses": [
+        {
+          "start_ms": 2473.0,
+          "end_ms": 3666.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 2473.0,
+          "text": "这是我亲身经历的跟你说实在。"
+        },
+        {
+          "start_ms": 3666.0,
+          "end_ms": 5091.0,
+          "text": "相当苦。"
+        },
+        {
+          "start_ms": 5109.0,
+          "end_ms": 5941.0,
+          "text": "[SONANT]"
+        },
+        {
+          "start_ms": 5992.0,
+          "end_ms": 7206.0,
+          "text": "额。"
+        }
+      ]
+    },
+    {
+      "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__03",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__250__1857742_03.wav",
+      "sample_rate": 16000,
+      "duration_ms": 6353.0,
+      "designed_pause_ms": 1112.0,
+      "pauses": [
+        {
+          "start_ms": 2269.0,
+          "end_ms": 3381.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 2269.0,
+          "text": "[+]你看我这天天。（反正是）[+]"
+        },
+        {
+          "start_ms": 3381.0,
+          "end_ms": 4890.0,
+          "text": "早起。"
+        },
+        {
+          "start_ms": 4931.0,
+          "end_ms": 6053.0,
+          "text": "早睡早起。"
+        }
+      ]
+    },
+    {
+      "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__04",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__250__1147122_04.wav",
+      "sample_rate": 16000,
+      "duration_ms": 15529.0,
+      "designed_pause_ms": 1050.0,
+      "pauses": [
+        {
+          "start_ms": 5834.0,
+          "end_ms": 6884.0
+        },
+        {
+          "start_ms": 9010.0,
+          "end_ms": 9564.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 3351.0,
+          "text": "还温饱呢，那阵我跟你说，那都是。"
+        },
+        {
+          "start_ms": 3512.0,
+          "end_ms": 5834.0,
+          "text": "我是我最年轻时候那时候。"
+        },
+        {
+          "start_ms": 6884.0,
+          "end_ms": 9010.0,
+          "text": "家庭太困难。"
+        },
+        {
+          "start_ms": 9564.0,
+          "end_ms": 13851.0,
+          "text": "哎，那别说了，吃饭一天你三顿饭你两顿饭。"
+        },
+        {
+          "start_ms": 13964.0,
+          "end_ms": 15229.0,
+          "text": "吃上就不错。"
+        }
+      ]
+    },
+    {
+      "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__05",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__250__970168_05.wav",
+      "sample_rate": 16000,
+      "duration_ms": 8730.0,
+      "designed_pause_ms": 973.0,
+      "pauses": [
+        {
+          "start_ms": 3439.0,
+          "end_ms": 4412.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 1412.0,
+          "text": "它不是郊区。"
+        },
+        {
+          "start_ms": 1484.0,
+          "end_ms": 3439.0,
+          "text": "那时候吉林五个区啊。"
+        },
+        {
+          "start_ms": 4412.0,
+          "end_ms": 8430.0,
+          "text": "郊区，宽城，二道，南关，朝阳。"
+        }
+      ]
+    },
+    {
+      "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__06",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__250__1995168_06.wav",
+      "sample_rate": 16000,
+      "duration_ms": 18578.0,
+      "designed_pause_ms": 940.0,
+      "pauses": [
+        {
+          "start_ms": 2539.0,
+          "end_ms": 2838.0
+        },
+        {
+          "start_ms": 6772.0,
+          "end_ms": 7712.0
+        },
+        {
+          "start_ms": 11504.0,
+          "end_ms": 12036.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 2539.0,
+          "text": "对，这是对的。"
+        },
+        {
+          "start_ms": 2838.0,
+          "end_ms": 6772.0,
+          "text": "你比如说相当于你看，我现在就发现这样。"
+        },
+        {
+          "start_ms": 7712.0,
+          "end_ms": 11504.0,
+          "text": "二十年前以前人家研研究这些这个。"
+        },
+        {
+          "start_ms": 12036.0,
+          "end_ms": 14829.0,
+          "text": "健康产品，这几年我才发现。"
+        },
+        {
+          "start_ms": 14887.0,
+          "end_ms": 17567.0,
+          "text": "人有头脑的，头二十年前人就就研。"
+        },
+        {
+          "start_ms": 17582.0,
+          "end_ms": 18278.0,
+          "text": "[+][*]（[NOISE]）[+]"
+        }
+      ]
+    },
+    {
+      "case_id": "249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__07",
+      "group": "seniortalk",
+      "question_type": null,
+      "audio": "b_module/.cache/datasets/SeniorTalk/turns/249_250-76_78-F_M-CHANGCHUN_CHANGCHUN-HUAWEI_Mate60__250__1035704_07.wav",
+      "sample_rate": 16000,
+      "duration_ms": 19624.0,
+      "designed_pause_ms": 885.0,
+      "pauses": [
+        {
+          "start_ms": 3713.0,
+          "end_ms": 4044.0
+        },
+        {
+          "start_ms": 5824.0,
+          "end_ms": 6709.0
+        },
+        {
+          "start_ms": 16725.0,
+          "end_ms": 17078.0
+        }
+      ],
+      "utterances": [
+        {
+          "start_ms": 300.0,
+          "end_ms": 1689.0,
+          "text": "不知这生活从哪儿。"
+        },
+        {
+          "start_ms": 1711.0,
+          "end_ms": 3713.0,
+          "text": "下手这是一个。"
+        },
+        {
+          "start_ms": 4044.0,
+          "end_ms": 5824.0,
+          "text": "现在我想起来啊。"
+        },
+        {
+          "start_ms": 6709.0,
+          "end_ms": 8762.0,
+          "text": "最最后悔的一件事。"
+        },
+        {
+          "start_ms": 8802.0,
+          "end_ms": 10818.0,
+          "text": "因为你年轻没打好基础。"
+        },
+        {
+          "start_ms": 10855.0,
+          "end_ms": 12601.0,
+          "text": "学习学习跟不上。"
+        },
+        {
+          "start_ms": 12641.0,
+          "end_ms": 13903.0,
+          "text": "额。"
+        },
+        {
+          "start_ms": 14070.0,
+          "end_ms": 16725.0,
+          "text": "劳动经验没有，社会经验没有。"
+        },
+        {
+          "start_ms": 17078.0,
+          "end_ms": 19324.0,
+          "text": "你说是不是怎么办吧你说。"
+        }
+      ]
+    }
+  ]
+}

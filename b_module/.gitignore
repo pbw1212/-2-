@@ -8,3 +8,6 @@ __pycache__/
 
 # 临时评测输出
 results/tmp/
+
+# 本地回放的派生音频（跑 tools/make_stage2_demo.py 可重建）
+results/stage2/demo_events/*.pcm

@@ -1,0 +1,1615 @@
+{
+  "configs": {
+    "fixed": {
+      "summary": {
+        "cases": 29,
+        "splits": 0,
+        "splits_needed": 4,
+        "splits_correct": 0,
+        "splits_unnecessary": 0,
+        "splits_missed": 4,
+        "turns": 29,
+        "extra_turns": 0,
+        "info_points": 87,
+        "info_points_per_question": 3.0
+      },
+      "cases": [
+        {
+          "case_id": "dev_01",
+          "config": "fixed",
+          "needs_split": true,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_02",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_03",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_04",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_05",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_06",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_07",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_08",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_01",
+          "config": "fixed",
+          "needs_split": true,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_02",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_03",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_04",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_05",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_06",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_07",
+          "config": "fixed",
+          "needs_split": true,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_08",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_09",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_10",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_11",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_12",
+          "config": "fixed",
+          "needs_split": true,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_13",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_14",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_15",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_16",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_17",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_18",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_19",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_20",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        },
+        {
+          "case_id": "smoke_short",
+          "config": "fixed",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "固定问法，不用本轮线索",
+          "second_turn": null
+        }
+      ]
+    },
+    "flow_only": {
+      "summary": {
+        "cases": 29,
+        "splits": 4,
+        "splits_needed": 4,
+        "splits_correct": 4,
+        "splits_unnecessary": 0,
+        "splits_missed": 0,
+        "turns": 33,
+        "extra_turns": 4,
+        "info_points": 87,
+        "info_points_per_question": 3.0
+      },
+      "cases": [
+        {
+          "case_id": "dev_01",
+          "config": "flow_only",
+          "needs_split": true,
+          "did_split": true,
+          "turns": 2,
+          "info_points_total": 3,
+          "action": "split_first",
+          "question": "请问要复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "最长停顿 1020 ms ≥ 800 ms",
+          "second_turn": "那想约哪一天、上午还是下午？"
+        },
+        {
+          "case_id": "dev_02",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_03",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_04",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_05",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_06",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_07",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_08",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_01",
+          "config": "flow_only",
+          "needs_split": true,
+          "did_split": true,
+          "turns": 2,
+          "info_points_total": 3,
+          "action": "split_first",
+          "question": "请问要复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "最长停顿 800 ms ≥ 800 ms",
+          "second_turn": "那想约哪一天、上午还是下午？"
+        },
+        {
+          "case_id": "test_02",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_03",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_04",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_05",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_06",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_07",
+          "config": "flow_only",
+          "needs_split": true,
+          "did_split": true,
+          "turns": 2,
+          "info_points_total": 3,
+          "action": "split_first",
+          "question": "请问要复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "最长停顿 840 ms ≥ 800 ms",
+          "second_turn": "那想约哪一天、上午还是下午？"
+        },
+        {
+          "case_id": "test_08",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_09",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_10",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_11",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_12",
+          "config": "flow_only",
+          "needs_split": true,
+          "did_split": true,
+          "turns": 2,
+          "info_points_total": 3,
+          "action": "split_first",
+          "question": "请问要复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "最长停顿 1220 ms ≥ 800 ms",
+          "second_turn": "那想约哪一天、上午还是下午？"
+        },
+        {
+          "case_id": "test_13",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_14",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_15",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_16",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_17",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_18",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_19",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_20",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "smoke_short",
+          "config": "flow_only",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        }
+      ]
+    },
+    "flow_emotion": {
+      "summary": {
+        "cases": 29,
+        "splits": 4,
+        "splits_needed": 4,
+        "splits_correct": 4,
+        "splits_unnecessary": 0,
+        "splits_missed": 0,
+        "turns": 33,
+        "extra_turns": 4,
+        "info_points": 81,
+        "info_points_per_question": 2.79
+      },
+      "cases": [
+        {
+          "case_id": "dev_01",
+          "config": "flow_emotion",
+          "needs_split": true,
+          "did_split": true,
+          "turns": 2,
+          "info_points_total": 3,
+          "action": "split_first",
+          "question": "请问要复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "最长停顿 1020 ms ≥ 800 ms",
+          "second_turn": "那想约哪一天、上午还是下午？"
+        },
+        {
+          "case_id": "dev_02",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_03",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_04",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_05",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_06",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_07",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "dev_08",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_01",
+          "config": "flow_emotion",
+          "needs_split": true,
+          "did_split": true,
+          "turns": 2,
+          "info_points_total": 3,
+          "action": "split_first",
+          "question": "请问要复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "最长停顿 800 ms ≥ 800 ms",
+          "second_turn": "那想约哪一天、上午还是下午？"
+        },
+        {
+          "case_id": "test_02",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_03",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_04",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_05",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_06",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_07",
+          "config": "flow_emotion",
+          "needs_split": true,
+          "did_split": true,
+          "turns": 2,
+          "info_points_total": 3,
+          "action": "split_first",
+          "question": "请问要复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "最长停顿 840 ms ≥ 800 ms",
+          "second_turn": "那想约哪一天、上午还是下午？"
+        },
+        {
+          "case_id": "test_08",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_09",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_10",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_11",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_12",
+          "config": "flow_emotion",
+          "needs_split": true,
+          "did_split": true,
+          "turns": 2,
+          "info_points_total": 3,
+          "action": "split_first",
+          "question": "请问要复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "最长停顿 1220 ms ≥ 800 ms",
+          "second_turn": "那想约哪一天、上午还是下午？"
+        },
+        {
+          "case_id": "test_13",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_14",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 1,
+          "action": "restate",
+          "question": "请慢慢说：您主要想复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "情感 angry 置信 0.85 ≥ 0.60",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_15",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_16",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_17",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 1,
+          "action": "restate",
+          "question": "请慢慢说：您主要想复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "情感 angry 置信 0.94 ≥ 0.60",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_18",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_19",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "test_20",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
+          "info_points": [
+            "科室",
+            "日期",
+            "时段"
+          ],
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
+          "second_turn": null
+        },
+        {
+          "case_id": "smoke_short",
+          "config": "flow_emotion",
+          "needs_split": false,
+          "did_split": false,
+          "turns": 1,
+          "info_points_total": 1,
+          "action": "restate",
+          "question": "请慢慢说：您主要想复诊哪个科室？",
+          "info_points": [
+            "科室"
+          ],
+          "used_clue": true,
+          "reason": "情感 angry 置信 1.00 ≥ 0.60",
+          "second_turn": null
+        }
+      ]
+    }
+  },
+  "thresholds": {
+    "split_pause_ms": 800.0,
+    "restate_rate_chars_per_s": 2.5,
+    "rate_min_chars": 4,
+    "restate_emotions": [
+      "sad",
+      "angry"
+    ],
+    "emotion_min_score": 0.6,
+    "comment": "长停顿优先触发拆问；语速过慢（至少 4 个字才判）或高置信负向情感触发重述；都不满足给 none。"
+  },
+  "meta": {
+    "backend": "energy",
+    "emotion": "emotion2vec",
+    "cases": 29,
+    "elapsed_ms": 23708.3,
+    "per_turn_ms": 817.5,
+    "reference_source": "constructed"
+  }
+}

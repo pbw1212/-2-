@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>B 模块：句中停顿标注</title>
+<style>
+  :root { --blue:#1a63b8; --grey:#b9c4d0; --ok:#1f7a4d; --warn:#a35700; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Microsoft YaHei",system-ui,sans-serif; background:#f4f6f9; color:#1e2530; }
+  header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid #dde3ea;
+           padding:10px 18px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; }
+  .meta { color:#5b6675; font-size:13px; }
+  .grow { flex:1; }
+  button { font:inherit; padding:5px 12px; border-radius:6px; border:1px solid #c7d0da;
+           background:#fff; cursor:pointer; }
+  button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  button.ghost { border-style:dashed; color:#5b6675; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  main { padding:14px 18px 40px; max-width:1100px; margin:0 auto; }
+  .card { background:#fff; border:1px solid #dde3ea; border-radius:10px; padding:12px 14px;
+          margin-bottom:12px; }
+  .card.done { border-color:#bfe0cd; box-shadow:0 0 0 1px #bfe0cd inset; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .idx { font-weight:700; color:var(--blue); }
+  .badge { font-size:12px; padding:1px 8px; border-radius:999px; background:#eef1f5; color:#5b6675; }
+  .badge.done { background:#e6f4ec; color:var(--ok); }
+  .text { margin:6px 0 8px; font-size:14px; line-height:1.5; color:#333; }
+  .bar { position:relative; height:34px; background:#eef1f5; border-radius:6px; cursor:pointer;
+         overflow:hidden; user-select:none; }
+  .seg { position:absolute; top:0; bottom:0; opacity:.85; }
+  .seg.ref { background:var(--grey); }
+  .seg.mine { background:var(--blue); opacity:.55; }
+  .head { position:absolute; top:0; bottom:0; width:2px; background:#d0342c; pointer-events:none; }
+  .legend { display:flex; gap:14px; font-size:12px; color:#5b6675; margin-top:6px; }
+  .swatch { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
+  .times { font-size:12px; color:#5b6675; margin-top:6px; font-variant-numeric:tabular-nums; }
+  .toast { position:fixed; right:18px; bottom:18px; background:#1f7a4d; color:#fff; padding:8px 14px;
+           border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+  kbd { font-family:inherit; font-size:12px; border:1px solid #c7d0da; border-bottom-width:2px;
+        border-radius:4px; padding:0 5px; background:#fafbfc; }
+  input[type=text] { padding:5px 8px; border:1px solid #c7d0da; border-radius:6px; font:inherit; width:160px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>句中停顿标注</h1>
+  <span class="meta" id="progress">加载中…</span>
+  <span class="grow"></span>
+  <label class="meta">标注人 <input type="text" id="annotator" placeholder="你的名字/编号"></label>
+  <button id="saveAll">保存全部已改</button>
+</header>
+
+<main>
+  <p class="meta">
+    玩法：先 <b>播放</b>，听到句中停顿时在暂停点按 <kbd>[</kbd> 标起点、<kbd>]</kbd> 标终点；
+    灰色是转写给出的参考停顿，蓝色是你的标注。按 <kbd>空格</kbd> 播放/暂停，<kbd>Enter</kbd> 保存本段。
+    改完点"保存全部已改"即可，结果会直接写回仓库，不用再发给我。
+  </p>
+  <div id="cards"></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const state = { items: [], labels: {}, dirty: new Set() };
+
+const fmt = ms => (ms/1000).toFixed(2) + "s";
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1400);
+}
+
+function renderBar(bar, audio, refPauses, mine) {
+  bar.innerHTML = "";
+  const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration * 1000 : 1;
+  refPauses.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "seg ref";
+    d.style.left = (p.start_ms / dur * 100) + "%";
+    d.style.width = Math.max(0.3, (p.end_ms - p.start_ms) / dur * 100) + "%";
+    d.title = "参考 " + fmt(p.start_ms) + " – " + fmt(p.end_ms);
+    bar.appendChild(d);
+  });
+  mine.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "seg mine";
+    d.style.left = (p.start_ms / dur * 100) + "%";
+    d.style.width = Math.max(0.3, (p.end_ms - p.start_ms) / dur * 100) + "%";
+    d.title = "我的 " + fmt(p.start_ms) + " – " + fmt(p.end_ms);
+    bar.appendChild(d);
+  });
+  const head = document.createElement("div");
+  head.className = "head";
+  head.style.left = "0%";
+  bar.appendChild(head);
+  bar.dataset.duration = String(dur);
+  return head;
+}
+
+function cardTemplate(item, index) {
+  const card = document.createElement("section");
+  card.className = "card";
+  card.dataset.item = item.item_id;
+  const saved = state.labels.items && state.labels.items[item.item_id];
+  const mine = saved ? saved.pauses.map(p => ({...p})) : [];
+  card.innerHTML = `
+    <div class="row">
+      <span class="idx">#${index + 1}</span>
+      <span class="meta">说话人 ${item.speaker} · ${fmt(item.duration_ms)}</span>
+      <span class="badge ${saved ? "done" : ""}">${saved ? "已保存" : "未标"}</span>
+      <span class="grow"></span>
+      <button class="play">播放</button>
+      <button class="markStart">[ 标起点</button>
+      <button class="markEnd">] 标终点</button>
+      <button class="undo">撤销</button>
+      <button class="clear">清空</button>
+      <button class="ghost fillRef">填入参考</button>
+      <button class="primary save">保存本段</button>
+    </div>
+    <div class="text">${item.transcript}</div>
+    <audio preload="metadata" src="/audio/${encodeURI(item.audio)}"></audio>
+    <div class="bar"></div>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--grey)"></i>转写参考</span>
+      <span><i class="swatch" style="background:var(--blue)"></i>我的标注</span>
+      <span class="times"></span>
+    </div>`;
+  const audio = card.querySelector("audio");
+  const bar = card.querySelector(".bar");
+  const times = card.querySelector(".times");
+  let head = renderBar(bar, audio, item.reference_pauses, mine);
+  let pendingStart = null;
+
+  const draw = () => {
+    head = renderBar(bar, audio, item.reference_pauses, mine);
+    head.style.left = (audio.currentTime / (audio.duration || 1) * 100) + "%";
+    times.textContent = mine.length
+      ? "我的停顿：" + mine.map(p => `${fmt(p.start_ms)}–${fmt(p.end_ms)}`).join("；")
+      : "还没有标注";
+  };
+  const markDirty = () => {
+    state.dirty.add(item.item_id);
+    const b = card.querySelector(".badge");
+    b.textContent = "未保存"; b.className = "badge";
+  };
+
+  audio.addEventListener("loadedmetadata", draw);
+  audio.addEventListener("timeupdate", () => {
+    head.style.left = (audio.currentTime / (audio.duration || 1) * 100) + "%";
+  });
+  bar.addEventListener("click", ev => {
+    const rect = bar.getBoundingClientRect();
+    audio.currentTime = (ev.clientX - rect.left) / rect.width * (audio.duration || 0);
+    draw();
+  });
+
+  card.querySelector(".play").addEventListener("click", () => {
+    if (audio.paused) { audio.play(); card.querySelector(".play").textContent = "暂停"; }
+    else { audio.pause(); card.querySelector(".play").textContent = "播放"; }
+  });
+  audio.addEventListener("pause", () => card.querySelector(".play").textContent = "播放");
+  audio.addEventListener("ended", () => card.querySelector(".play").textContent = "播放");
+
+  card.querySelector(".markStart").addEventListener("click", () => {
+    audio.pause();
+    pendingStart = audio.currentTime * 1000;
+    toast("起点 " + fmt(pendingStart));
+  });
+  card.querySelector(".markEnd").addEventListener("click", () => {
+    audio.pause();
+    if (pendingStart === null) return toast("先标起点");
+    const end = audio.currentTime * 1000;
+    if (end <= pendingStart) return toast("终点要在起点之后");
+    mine.push({ start_ms: Math.round(pendingStart * 10) / 10, end_ms: Math.round(end * 10) / 10 });
+    mine.sort((a, b) => a.start_ms - b.start_ms);
+    pendingStart = null;
+    markDirty(); draw();
+  });
+  card.querySelector(".undo").addEventListener("click", () => {
+    mine.pop(); markDirty(); draw();
+  });
+  card.querySelector(".clear").addEventListener("click", () => {
+    mine.length = 0; markDirty(); draw();
+  });
+  card.querySelector(".fillRef").addEventListener("click", () => {
+    mine.length = 0;
+    item.reference_pauses.forEach(p => mine.push({ start_ms: p.start_ms, end_ms: p.end_ms }));
+    markDirty(); draw(); toast("已填入参考，按需微调");
+  });
+  card.querySelector(".save").addEventListener("click", () => saveItem(item, mine, card));
+  card.addEventListener("keydown", ev => { if (ev.key === "Enter") saveItem(item, mine, card); });
+
+  setTimeout(draw, 50);
+  return card;
+}
+
+async function saveItem(item, pauses, card) {
+  const annotator = document.getElementById("annotator").value.trim();
+  const res = await fetch("/api/labels", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ item_id: item.item_id, pauses, annotator })
+  });
+  const data = await res.json();
+  if (!res.ok) return toast("保存失败：" + (data.error || res.status));
+  state.labels.items = state.labels.items || {};
+  state.labels.items[item.item_id] = { pauses };
+  state.dirty.delete(item.item_id);
+  const badge = card.querySelector(".badge");
+  badge.textContent = "已保存"; badge.className = "badge done";
+  card.classList.add("done");
+  updateProgress(data.summary);
+  toast("已保存 #" + (state.items.indexOf(item) + 1));
+}
+
+function updateProgress(summary) {
+  if (!summary) return;
+  document.getElementById("progress").textContent =
+    `已保存 ${summary.annotated} / ${summary.total} 条`;
+}
+
+async function load() {
+  const data = await (await fetch("/api/items")).json();
+  state.items = data.items;
+  state.labels = data.labels || { items: {} };
+  const box = document.getElementById("cards");
+  box.innerHTML = "";
+  data.items.forEach((item, i) => {
+    const card = cardTemplate(item, i);
+    if (state.labels.items && state.labels.items[item.item_id]) card.classList.add("done");
+    box.appendChild(card);
+  });
+  updateProgress(data.summary);
+  if (state.labels.annotator) document.getElementById("annotator").value = state.labels.annotator;
+}
+
+document.getElementById("saveAll").addEventListener("click", async () => {
+  if (!state.dirty.size) return toast("没有未保存的改动");
+  for (const id of Array.from(state.dirty)) {
+    const card = document.querySelector(`.card[data-item="${CSS.escape(id)}"]`);
+    const item = state.items.find(x => x.item_id === id);
+    const saved = state.labels.items[id];
+    if (card && item) await saveItem(item, saved ? saved.pauses : [], card);
+  }
+  toast("全部保存完成");
+});
+
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT") return;
+  const card = document.querySelector(".card:hover");
+  if (!card) return;
+  const audio = card.querySelector("audio");
+  if (ev.code === "Space") { ev.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+  if (ev.key === "[") card.querySelector(".markStart").click();
+  if (ev.key === "]") card.querySelector(".markEnd").click();
+});
+
+load();
+</script>
+</body>
+</html>

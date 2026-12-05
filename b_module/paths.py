@@ -20,6 +20,12 @@ CACHE_DIR = MODULE_DIR / ".cache"
 
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 ANNOTATIONS_PATH = DATA_DIR / "annotations.json"
+PARALINGUISTIC_CONFIG_PATH = MODULE_DIR / "config" / "paralinguistic.json"
+
+
+def load_paralinguistic_config(path: str | None = None) -> Dict[str, Any]:
+    """第二、三阶段的参数（语流阈值、情感模型、提示规则）。"""
+    return load_config(str(path) if path else str(PARALINGUISTIC_CONFIG_PATH))
 
 
 @lru_cache(maxsize=4)

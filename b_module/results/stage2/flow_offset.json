@@ -1,0 +1,59 @@
+{
+  "source": "seniortalk-transcript-bounds",
+  "variants": {
+    "energy-45": {
+      "matched": 27,
+      "start": {
+        "mean_ms": -319.7,
+        "std_ms": 51.1,
+        "p50_ms": -313.0
+      },
+      "end": {
+        "mean_ms": 337.6,
+        "std_ms": 34.2,
+        "p50_ms": 335.0
+      },
+      "residual_ms": 51.1,
+      "backend": "energy",
+      "threshold_dbfs": -45.0,
+      "reference_pauses": 27,
+      "recall": 1.0
+    },
+    "energy-60": {
+      "matched": 15,
+      "start": {
+        "mean_ms": -72.2,
+        "std_ms": 224.2,
+        "p50_ms": -191.0
+      },
+      "end": {
+        "mean_ms": 132.7,
+        "std_ms": 281.2,
+        "p50_ms": 247.0
+      },
+      "residual_ms": 281.2,
+      "backend": "energy",
+      "threshold_dbfs": -60.0,
+      "reference_pauses": 27,
+      "recall": 0.556
+    },
+    "silero": {
+      "matched": 27,
+      "start": {
+        "mean_ms": -169.4,
+        "std_ms": 80.1,
+        "p50_ms": -183.0
+      },
+      "end": {
+        "mean_ms": 279.9,
+        "std_ms": 51.7,
+        "p50_ms": 288.0
+      },
+      "residual_ms": 80.1,
+      "backend": "silero",
+      "threshold_dbfs": null,
+      "reference_pauses": 27,
+      "recall": 1.0
+    }
+  }
+}

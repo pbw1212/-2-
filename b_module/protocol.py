@@ -30,6 +30,9 @@ EVENT_NAMES = {
     "PROFILE_SUGGESTION",
     "REPLY_REQUEST",
     "PLAYBACK_RESULT",
+    # 第二、三阶段新增：A 发布轮次音频，B 回传语流/情感线索
+    "TURN_AUDIO_READY",
+    "PARALINGUISTIC_RESULT",
 }
 
 REASONS = ("fixed_silence", "adaptive_silence", "no_speech", "timeout")

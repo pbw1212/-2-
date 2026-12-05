@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "source": "constructed",
+  "note": "合成样本的停顿由构造已知；真实实录需人工标注后替换",
+  "cases": [
+    {
+      "case_id": "dev_01",
+      "group": "open_pause",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/dev_01__e7664742e7fa.wav",
+      "sample_rate": 22050,
+      "duration_ms": 5560.0,
+      "designed_pause_ms": 1000.0,
+      "pauses": [
+        {
+          "start_ms": 1400.0,
+          "end_ms": 2400.0
+        }
+      ]
+    },
+    {
+      "case_id": "dev_02",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/dev_02__77b7fe2da07a.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4020.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "dev_03",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/dev_03__eacec5655068.wav",
+      "sample_rate": 22050,
+      "duration_ms": 3800.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "dev_04",
+      "group": "open_full",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/dev_04__4b0849212002.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4480.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "dev_05",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/dev_05__e42d36496d35.wav",
+      "sample_rate": 22050,
+      "duration_ms": 5100.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "dev_06",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/dev_06__dc10e1ab02cd.wav",
+      "sample_rate": 22050,
+      "duration_ms": 3320.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "dev_07",
+      "group": "open_long",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/dev_07__e1f4548309a6.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4160.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "dev_08",
+      "group": "open_long",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/dev_08__cd9a8758caaf.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4020.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_01",
+      "group": "open_pause",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_01__9b5c09d76ba5.wav",
+      "sample_rate": 22050,
+      "duration_ms": 5500.0,
+      "designed_pause_ms": 800.0,
+      "pauses": [
+        {
+          "start_ms": 1640.0,
+          "end_ms": 2440.0
+        }
+      ]
+    },
+    {
+      "case_id": "test_02",
+      "group": "open_pause",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_02__efe2606cb9aa.wav",
+      "sample_rate": 22050,
+      "duration_ms": 5429.977324263038,
+      "designed_pause_ms": 650.0,
+      "pauses": [
+        {
+          "start_ms": 1160.0,
+          "end_ms": 1810.0
+        }
+      ]
+    },
+    {
+      "case_id": "test_03",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/test_03__8c5f7c0d9c0d.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4500.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_04",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/test_04__cc65d9d2db69.wav",
+      "sample_rate": 22050,
+      "duration_ms": 3980.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_05",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/test_05__8ddd0437f72e.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4400.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_06",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/test_06__62fe4122c332.wav",
+      "sample_rate": 22050,
+      "duration_ms": 3580.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_07",
+      "group": "open_pause",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_07__fd2c7eb14144.wav",
+      "sample_rate": 22050,
+      "duration_ms": 5489.977324263038,
+      "designed_pause_ms": 850.0,
+      "pauses": [
+        {
+          "start_ms": 1580.0,
+          "end_ms": 2430.0
+        }
+      ]
+    },
+    {
+      "case_id": "test_08",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/test_08__dd4e87fc8766.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4120.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_09",
+      "group": "open_pause",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_09__da4a852b04ee.wav",
+      "sample_rate": 22050,
+      "duration_ms": 5580.0,
+      "designed_pause_ms": 700.0,
+      "pauses": [
+        {
+          "start_ms": 1260.0,
+          "end_ms": 1960.0
+        }
+      ]
+    },
+    {
+      "case_id": "test_10",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/test_10__c8164284575d.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4140.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_11",
+      "group": "targeted",
+      "question_type": "targeted",
+      "audio": "b_module/.cache/wav/test_11__ecb20766329b.wav",
+      "sample_rate": 22050,
+      "duration_ms": 3920.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_12",
+      "group": "open_pause",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_12__ee6bb45f0080.wav",
+      "sample_rate": 22050,
+      "duration_ms": 6780.0,
+      "designed_pause_ms": 1000.0,
+      "pauses": [
+        {
+          "start_ms": 2340.0,
+          "end_ms": 3340.0
+        }
+      ]
+    },
+    {
+      "case_id": "test_13",
+      "group": "open_long",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_13__2e24901dbb3f.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4540.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_14",
+      "group": "open_long",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_14__d86b69c03a0c.wav",
+      "sample_rate": 22050,
+      "duration_ms": 3660.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_15",
+      "group": "open_long",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_15__f0b07a859d37.wav",
+      "sample_rate": 22050,
+      "duration_ms": 3600.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_16",
+      "group": "open_long",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_16__d1d78b122345.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4260.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_17",
+      "group": "open_long",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_17__dd21ac50cb28.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4160.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_18",
+      "group": "open_long",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_18__ff604ae1ea29.wav",
+      "sample_rate": 22050,
+      "duration_ms": 4460.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_19",
+      "group": "open_long",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_19__f5d943170871.wav",
+      "sample_rate": 22050,
+      "duration_ms": 3860.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "test_20",
+      "group": "open_long",
+      "question_type": "open",
+      "audio": "b_module/.cache/wav/test_20__e9f1646c3f82.wav",
+      "sample_rate": 22050,
+      "duration_ms": 3740.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    },
+    {
+      "case_id": "smoke_short",
+      "group": "yes_no_proxy",
+      "question_type": "yes_no",
+      "audio": "b_module/.cache/wav/smoke_short__95f087815dd0.wav",
+      "sample_rate": 22050,
+      "duration_ms": 2180.0,
+      "designed_pause_ms": 0.0,
+      "pauses": []
+    }
+  ]
+}

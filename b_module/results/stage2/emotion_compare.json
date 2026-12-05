@@ -1,0 +1,373 @@
+{
+  "split": "test",
+  "speakers": [
+    "0016",
+    "0017",
+    "0018",
+    "0019",
+    "0020"
+  ],
+  "samples": 500,
+  "models": {
+    "sensevoice": {
+      "samples": 400,
+      "accuracy": 0.465,
+      "macro_f1": 0.5641,
+      "per_class": {
+        "happy": {
+          "precision": 1.0,
+          "recall": 0.27,
+          "f1": 0.4252
+        },
+        "sad": {
+          "precision": 0.9846,
+          "recall": 0.64,
+          "f1": 0.7758
+        },
+        "angry": {
+          "precision": 1.0,
+          "recall": 0.11,
+          "f1": 0.1982
+        },
+        "neutral": {
+          "precision": 0.875,
+          "recall": 0.84,
+          "f1": 0.8571
+        }
+      },
+      "unknown_ratio": 0.5025,
+      "confusion": {
+        "happy": {
+          "happy": 27,
+          "sad": 0,
+          "angry": 0,
+          "neutral": 6,
+          "unknown": 67
+        },
+        "sad": {
+          "happy": 0,
+          "sad": 64,
+          "angry": 0,
+          "neutral": 5,
+          "unknown": 31
+        },
+        "angry": {
+          "happy": 0,
+          "sad": 0,
+          "angry": 11,
+          "neutral": 1,
+          "unknown": 88
+        },
+        "neutral": {
+          "happy": 0,
+          "sad": 1,
+          "angry": 0,
+          "neutral": 84,
+          "unknown": 15
+        }
+      },
+      "errors": [
+        {
+          "utt_id": "0016_000373",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000394",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000398",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000415",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000417",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000428",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000440",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000488",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000489",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000508",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000509",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000537",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000567",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000568",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000576",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000629",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000636",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000675",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000699",
+          "speaker": "0016",
+          "gold": "angry",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0016_000701",
+          "speaker": "0016",
+          "gold": "happy",
+          "pred": "neutral"
+        }
+      ]
+    },
+    "emotion2vec": {
+      "samples": 400,
+      "accuracy": 0.9225,
+      "macro_f1": 0.9245,
+      "per_class": {
+        "happy": {
+          "precision": 0.988,
+          "recall": 0.82,
+          "f1": 0.8962
+        },
+        "sad": {
+          "precision": 1.0,
+          "recall": 0.88,
+          "f1": 0.9362
+        },
+        "angry": {
+          "precision": 0.9259,
+          "recall": 1.0,
+          "f1": 0.9615
+        },
+        "neutral": {
+          "precision": 0.8319,
+          "recall": 0.99,
+          "f1": 0.9041
+        }
+      },
+      "unknown_ratio": 0.005,
+      "confusion": {
+        "happy": {
+          "happy": 82,
+          "sad": 0,
+          "angry": 6,
+          "neutral": 10,
+          "unknown": 2
+        },
+        "sad": {
+          "happy": 0,
+          "sad": 88,
+          "angry": 2,
+          "neutral": 10,
+          "unknown": 0
+        },
+        "angry": {
+          "happy": 0,
+          "sad": 0,
+          "angry": 100,
+          "neutral": 0,
+          "unknown": 0
+        },
+        "neutral": {
+          "happy": 1,
+          "sad": 0,
+          "angry": 0,
+          "neutral": 99,
+          "unknown": 0
+        }
+      },
+      "errors": [
+        {
+          "utt_id": "0018_000250",
+          "speaker": "0018",
+          "gold": "neutral",
+          "pred": "happy"
+        },
+        {
+          "utt_id": "0018_001230",
+          "speaker": "0018",
+          "gold": "sad",
+          "pred": "neutral"
+        },
+        {
+          "utt_id": "0018_001233",
+          "speaker": "0018",
+          "gold": "sad",
+          "pred": "angry"
+        },
+        {
+          "utt_id": "0018_001240",
+          "speaker": "0018",
+          "gold": "sad",
+          "pred": "angry"
+        },
+        {
+          "utt_id": "0018_001284",
+          "speaker": "0018",
+          "gold": "sad",
+          "pred": "neutral"
+        },
+        {
+          "utt_id": "0018_001304",
+          "speaker": "0018",
+          "gold": "sad",
+          "pred": "neutral"
+        },
+        {
+          "utt_id": "0018_001333",
+          "speaker": "0018",
+          "gold": "sad",
+          "pred": "neutral"
+        },
+        {
+          "utt_id": "0018_001349",
+          "speaker": "0018",
+          "gold": "sad",
+          "pred": "neutral"
+        },
+        {
+          "utt_id": "0018_001350",
+          "speaker": "0018",
+          "gold": "sad",
+          "pred": "neutral"
+        },
+        {
+          "utt_id": "0018_001406",
+          "speaker": "0018",
+          "gold": "unknown",
+          "pred": "happy"
+        },
+        {
+          "utt_id": "0020_000707",
+          "speaker": "0020",
+          "gold": "happy",
+          "pred": "angry"
+        },
+        {
+          "utt_id": "0020_000775",
+          "speaker": "0020",
+          "gold": "happy",
+          "pred": "angry"
+        },
+        {
+          "utt_id": "0020_000777",
+          "speaker": "0020",
+          "gold": "happy",
+          "pred": "neutral"
+        },
+        {
+          "utt_id": "0020_000783",
+          "speaker": "0020",
+          "gold": "happy",
+          "pred": "angry"
+        },
+        {
+          "utt_id": "0020_000787",
+          "speaker": "0020",
+          "gold": "happy",
+          "pred": "angry"
+        },
+        {
+          "utt_id": "0020_000809",
+          "speaker": "0020",
+          "gold": "happy",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0020_000826",
+          "speaker": "0020",
+          "gold": "happy",
+          "pred": "unknown"
+        },
+        {
+          "utt_id": "0020_000849",
+          "speaker": "0020",
+          "gold": "happy",
+          "pred": "angry"
+        },
+        {
+          "utt_id": "0020_000867",
+          "speaker": "0020",
+          "gold": "happy",
+          "pred": "neutral"
+        },
+        {
+          "utt_id": "0020_000870",
+          "speaker": "0020",
+          "gold": "happy",
+          "pred": "neutral"
+        }
+      ]
+    }
+  }
+}

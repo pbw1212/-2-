@@ -1,0 +1,18 @@
+# B 模块第二、三阶段运行依赖（CPU 版，Python 3.13 虚拟环境）
+#
+# 建立独立环境（不要用 Anaconda base，它的 torch 导入会报 OMP #15）：
+#   python -m venv b_module/.venv
+#   b_module/.venv/Scripts/python.exe -m pip install -U pip
+#   b_module/.venv/Scripts/python.exe -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+#   b_module/.venv/Scripts/python.exe -m pip install -r b_module/requirements-stage23.txt
+#
+# torch / torchaudio 必须走上一条命令的 CPU 索引，否则会拉几百 MB 的 CUDA 依赖。
+# 权重与数据集不进仓库：缓存目录见 README「第二、三阶段环境」一节。
+
+numpy>=2.0
+funasr>=1.4
+modelscope>=1.20
+silero-vad>=6.0
+soundfile>=0.12
+matplotlib>=3.8
+pytest>=8.0

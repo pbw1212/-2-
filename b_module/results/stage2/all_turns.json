@@ -1,0 +1,1928 @@
+{
+  "turns": [
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 1,
+      "emitted_mono_ms": 126928336,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2540.0,
+        "pause_ms_max": 1020.0,
+        "speech_rate_chars_per_s": 4.33,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "split_question",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1400.0
+            },
+            {
+              "start_ms": 2420.0,
+              "end_ms": 3560.0
+            }
+          ],
+          "pause_ms_total": 1020.0,
+          "char_count": 11,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              1.7527122864180456e-08,
+              2.095154805203947e-08,
+              4.659868491074803e-09,
+              8.67368115109457e-08,
+              0.9999998807907104,
+              5.61204682725247e-09,
+              4.522319940747366e-08,
+              2.3934301207617636e-09,
+              7.50406492500133e-09
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "最长停顿 1020 ms ≥ 800 ms",
+          "case_id": "dev_01"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 2,
+      "emitted_mono_ms": 126928605,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2000.0,
+        "speech_rate_chars_per_s": 4.0,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 2000.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 8,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              3.402031438781705e-07,
+              1.6297506988394161e-07,
+              2.116340525049054e-08,
+              3.323250666653621e-06,
+              0.9999958276748657,
+              2.0576266024363576e-08,
+              3.19563554285196e-07,
+              3.654561098187514e-08,
+              1.1238277863867552e-08
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "dev_02"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 3,
+      "emitted_mono_ms": 126928864,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 1800.0,
+        "speech_rate_chars_per_s": 5.0,
+        "emotion": {
+          "label": "neutral",
+          "score": 0.9999,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1800.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 9,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              3.291505709057674e-05,
+              1.592601984157227e-05,
+              2.4892037799872924e-06,
+              3.998990905529354e-06,
+              0.9999347925186157,
+              6.265026399887574e-07,
+              7.961563824210316e-06,
+              9.085201213565597e-07,
+              3.1832712465984514e-07
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 0.9999,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "dev_03"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 4,
+      "emitted_mono_ms": 126929132,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2440.0,
+        "speech_rate_chars_per_s": 4.51,
+        "emotion": {
+          "label": "neutral",
+          "score": 0.999,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 20.0,
+              "end_ms": 2460.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 11,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              8.183019417629112e-06,
+              6.229268365132157e-06,
+              3.723276904565864e-07,
+              0.000975356379058212,
+              0.9989954829216003,
+              3.6392515312400064e-07,
+              1.2034960491291713e-05,
+              1.7421507436665706e-06,
+              1.9342542145750485e-07
+            ],
+            "mapped": {
+              "happy": 0.001,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 0.999,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "dev_04"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 5,
+      "emitted_mono_ms": 126929562,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 3020.0,
+        "speech_rate_chars_per_s": 3.97,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 40.0,
+              "end_ms": 3060.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 12,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              1.6535343927426283e-10,
+              6.786712858364297e-11,
+              1.066382485787054e-11,
+              5.380423218070973e-09,
+              1.0,
+              5.9882333466876325e-12,
+              1.1436785962715135e-09,
+              9.235626152737098e-11,
+              5.716999356558672e-12
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "dev_05"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 6,
+      "emitted_mono_ms": 126929777,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 1320.0,
+        "speech_rate_chars_per_s": 5.3,
+        "emotion": {
+          "label": "neutral",
+          "score": 0.6883,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1320.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 7,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              0.19509835541248322,
+              0.014094473794102669,
+              0.0005416228668764234,
+              0.1007814109325409,
+              0.6883063912391663,
+              4.0344722947338596e-05,
+              0.0009454090613871813,
+              0.0001379599270876497,
+              5.408557990449481e-05
+            ],
+            "mapped": {
+              "happy": 0.1008,
+              "sad": 0.0009,
+              "angry": 0.2092,
+              "neutral": 0.6883,
+              "unknown": 0.0008
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "dev_06"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 7,
+      "emitted_mono_ms": 126930051,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2160.0,
+        "speech_rate_chars_per_s": 5.09,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 2160.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 11,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              4.775993645012022e-08,
+              2.990679348613412e-08,
+              5.1948014778702145e-09,
+              6.822049414267894e-08,
+              0.9999998807907104,
+              1.5075491965887977e-09,
+              2.4794122310822786e-08,
+              7.849700445206054e-09,
+              1.5980061718323668e-09
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "dev_07"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 8,
+      "emitted_mono_ms": 126930341,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2020.0,
+        "speech_rate_chars_per_s": 4.95,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 2020.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 10,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              3.553810046241779e-08,
+              7.802724688588114e-09,
+              8.231010317771847e-10,
+              1.5399573172203418e-08,
+              0.9999998807907104,
+              2.638049778624918e-10,
+              7.025804826810145e-09,
+              2.349022309999782e-09,
+              2.456668479755564e-10
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "dev_08"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 9,
+      "emitted_mono_ms": 126930673,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2700.0,
+        "pause_ms_max": 800.0,
+        "speech_rate_chars_per_s": 4.81,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "split_question",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1640.0
+            },
+            {
+              "start_ms": 2440.0,
+              "end_ms": 3500.0
+            }
+          ],
+          "pause_ms_total": 800.0,
+          "char_count": 13,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              7.362584431014341e-10,
+              4.4218814720942134e-10,
+              1.3682864563602237e-10,
+              2.6676869602226816e-09,
+              1.0,
+              6.978773114951764e-11,
+              2.7697630855527677e-09,
+              1.8959998848711024e-10,
+              5.6646843465957275e-11
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "最长停顿 800 ms ≥ 800 ms",
+          "case_id": "test_01"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 10,
+      "emitted_mono_ms": 126930976,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2800.0,
+        "pause_ms_max": 640.0,
+        "speech_rate_chars_per_s": 4.64,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1160.0
+            },
+            {
+              "start_ms": 1800.0,
+              "end_ms": 3440.0
+            }
+          ],
+          "pause_ms_total": 640.0,
+          "char_count": 13,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              3.1042338832776295e-07,
+              1.9555467645204772e-07,
+              3.0843722242934746e-08,
+              9.82859319265117e-07,
+              0.9999980926513672,
+              8.568621367999185e-09,
+              2.589018777143792e-07,
+              8.01057495891655e-08,
+              4.252443730479172e-09
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_02"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 11,
+      "emitted_mono_ms": 126931275,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2500.0,
+        "speech_rate_chars_per_s": 4.4,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 2500.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 11,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              2.051531583502353e-10,
+              1.2175944974490704e-10,
+              3.047079255580343e-11,
+              8.461135680981613e-10,
+              1.0,
+              1.6155561263775375e-11,
+              8.079464319799001e-10,
+              1.1532175214767904e-10,
+              1.4723588667719945e-11
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_03"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 12,
+      "emitted_mono_ms": 126931550,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 1980.0,
+        "speech_rate_chars_per_s": 5.56,
+        "emotion": {
+          "label": "happy",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1980.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 11,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              1.4713431255586329e-06,
+              4.178198480531137e-07,
+              9.333709272141277e-08,
+              0.9999825954437256,
+              1.3608226254291367e-05,
+              2.0438935877109543e-08,
+              1.1475179917397327e-06,
+              5.728752512368374e-07,
+              1.4972165729432163e-08
+            ],
+            "mapped": {
+              "happy": 1.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 0.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_04"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 13,
+      "emitted_mono_ms": 126931830,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2220.0,
+        "speech_rate_chars_per_s": 4.5,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 20.0,
+              "end_ms": 2240.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 10,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              6.600371307285968e-06,
+              1.4928587006579619e-06,
+              7.998976911949285e-07,
+              3.6775998069060734e-06,
+              0.999984860420227,
+              9.304207537752518e-08,
+              1.8202315459348029e-06,
+              6.089875341785955e-07,
+              4.8629249960185916e-08
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_05"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 14,
+      "emitted_mono_ms": 126932064,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 1440.0,
+        "speech_rate_chars_per_s": 5.56,
+        "emotion": {
+          "label": "neutral",
+          "score": 0.9913,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 20.0,
+              "end_ms": 1460.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 8,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              0.0005005510174669325,
+              8.492832421325147e-05,
+              5.0090252443624195e-06,
+              0.008002044633030891,
+              0.991302490234375,
+              1.0970821904265904e-06,
+              3.326719888718799e-05,
+              7.033516885712743e-05,
+              3.0688562446812284e-07
+            ],
+            "mapped": {
+              "happy": 0.008,
+              "sad": 0.0,
+              "angry": 0.0006,
+              "neutral": 0.9913,
+              "unknown": 0.0001
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_06"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 15,
+      "emitted_mono_ms": 126932379,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2640.0,
+        "pause_ms_max": 840.0,
+        "speech_rate_chars_per_s": 4.92,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "split_question",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1580.0
+            },
+            {
+              "start_ms": 2420.0,
+              "end_ms": 3480.0
+            }
+          ],
+          "pause_ms_total": 840.0,
+          "char_count": 13,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              8.96247728809918e-11,
+              3.089496020125537e-11,
+              1.5277992412854324e-11,
+              4.53124604504751e-09,
+              1.0,
+              9.332642297854576e-12,
+              3.1256193189221904e-09,
+              5.8399986235802e-11,
+              9.673735770765468e-12
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "最长停顿 840 ms ≥ 800 ms",
+          "case_id": "test_07"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 16,
+      "emitted_mono_ms": 126932674,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2120.0,
+        "speech_rate_chars_per_s": 4.72,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 2120.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 10,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              2.6796500574022275e-09,
+              7.927983824984608e-10,
+              2.73495087688147e-10,
+              2.2446056391345337e-07,
+              0.9999997615814209,
+              1.600579807581326e-10,
+              1.8752279729028487e-08,
+              7.534809443043855e-10,
+              2.077595179228453e-10
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_08"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 17,
+      "emitted_mono_ms": 126933041,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2880.0,
+        "pause_ms_max": 700.0,
+        "speech_rate_chars_per_s": 4.86,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1260.0
+            },
+            {
+              "start_ms": 1960.0,
+              "end_ms": 3580.0
+            }
+          ],
+          "pause_ms_total": 700.0,
+          "char_count": 14,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              3.4079811889187184e-11,
+              3.6519073355612e-12,
+              9.936436439275664e-13,
+              2.3689039618801644e-10,
+              1.0,
+              3.7500487741135013e-13,
+              1.4876368192862088e-10,
+              1.1476500305640513e-11,
+              8.986432474891726e-13
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_09"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 18,
+      "emitted_mono_ms": 126933320,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2140.0,
+        "speech_rate_chars_per_s": 4.67,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 2140.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 10,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              2.9045489213785913e-07,
+              1.9848316412662825e-07,
+              1.04342113615985e-07,
+              7.228501317513292e-07,
+              0.9999974966049194,
+              3.257694913827436e-08,
+              1.1857177923957352e-06,
+              4.053292457228963e-08,
+              1.910452063214052e-08
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_10"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 19,
+      "emitted_mono_ms": 126933578,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 1760.0,
+        "speech_rate_chars_per_s": 5.11,
+        "emotion": {
+          "label": "happy",
+          "score": 0.8952,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 20.0,
+              "end_ms": 1780.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 9,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              0.0005397961940616369,
+              0.00104145344812423,
+              8.65348738443572e-06,
+              0.8952313661575317,
+              0.10305165499448776,
+              1.3226213013695087e-05,
+              7.199177343863994e-05,
+              3.359589754836634e-05,
+              8.204858204408083e-06
+            ],
+            "mapped": {
+              "happy": 0.8952,
+              "sad": 0.0001,
+              "angry": 0.0016,
+              "neutral": 0.1031,
+              "unknown": 0.0001
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_11"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 20,
+      "emitted_mono_ms": 126934033,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 3320.0,
+        "pause_ms_max": 1220.0,
+        "speech_rate_chars_per_s": 4.22,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "split_question",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 20.0,
+              "end_ms": 2140.0
+            },
+            {
+              "start_ms": 3360.0,
+              "end_ms": 4560.0
+            }
+          ],
+          "pause_ms_total": 1220.0,
+          "char_count": 14,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              1.9076565414138935e-12,
+              8.316431039916833e-14,
+              2.1887309334194492e-14,
+              2.5703543026639464e-12,
+              1.0,
+              7.490686741132464e-15,
+              6.11313473800057e-12,
+              5.866608197499512e-13,
+              5.357634840874419e-14
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "最长停顿 1220 ms ≥ 800 ms",
+          "case_id": "test_12"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 21,
+      "emitted_mono_ms": 126934293,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2320.0,
+        "speech_rate_chars_per_s": 4.74,
+        "emotion": {
+          "label": "neutral",
+          "score": 0.9999,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 20.0,
+              "end_ms": 2340.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 11,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              3.6503624301076343e-07,
+              8.087949510127146e-08,
+              8.424597908174292e-09,
+              5.4124124289955944e-05,
+              0.9999443292617798,
+              4.868990099993198e-09,
+              9.75859620666597e-07,
+              1.255860837545697e-07,
+              2.727908121613609e-09
+            ],
+            "mapped": {
+              "happy": 0.0001,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 0.9999,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_13"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 22,
+      "emitted_mono_ms": 126934497,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 1660.0,
+        "speech_rate_chars_per_s": 4.82,
+        "emotion": {
+          "label": "angry",
+          "score": 0.8515,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "restate",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1660.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 8,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              0.8180742859840393,
+              0.0334315299987793,
+              0.002374557312577963,
+              0.09444184601306915,
+              0.039628785103559494,
+              0.0002673777926247567,
+              0.004095076583325863,
+              0.007392214611172676,
+              0.0002944548905361444
+            ],
+            "mapped": {
+              "happy": 0.0944,
+              "sad": 0.0041,
+              "angry": 0.8515,
+              "neutral": 0.0396,
+              "unknown": 0.0103
+            }
+          },
+          "interaction_reason": "情感 angry 置信 0.85 ≥ 0.60",
+          "case_id": "test_14"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 23,
+      "emitted_mono_ms": 126934723,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 1600.0,
+        "speech_rate_chars_per_s": 5.62,
+        "emotion": {
+          "label": "neutral",
+          "score": 0.9236,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1600.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 9,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              0.06293082237243652,
+              0.006130794528871775,
+              0.00011707912926794961,
+              0.005118295084685087,
+              0.9235879182815552,
+              3.5974477214040235e-05,
+              0.0007276204414665699,
+              0.001320957555435598,
+              3.0519149731844664e-05
+            ],
+            "mapped": {
+              "happy": 0.0051,
+              "sad": 0.0007,
+              "angry": 0.0691,
+              "neutral": 0.9236,
+              "unknown": 0.0015
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_15"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 24,
+      "emitted_mono_ms": 126934985,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2260.0,
+        "speech_rate_chars_per_s": 3.98,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 2260.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 9,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              6.085987269699444e-10,
+              3.5745409410203877e-10,
+              6.161753746125598e-11,
+              2.247437791425e-09,
+              1.0,
+              6.758539561335652e-11,
+              1.557862616685668e-09,
+              1.383771291996183e-10,
+              1.5984019663406457e-10
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_16"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 25,
+      "emitted_mono_ms": 126935216,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2160.0,
+        "speech_rate_chars_per_s": 4.63,
+        "emotion": {
+          "label": "angry",
+          "score": 0.9416,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "restate",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 2160.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 10,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              0.912811279296875,
+              0.028835222125053406,
+              0.00018156309670303017,
+              0.003096161177381873,
+              0.05431373044848442,
+              2.1033194570918567e-05,
+              0.0003961299080401659,
+              0.000312002666760236,
+              3.2909370929701254e-05
+            ],
+            "mapped": {
+              "happy": 0.0031,
+              "sad": 0.0004,
+              "angry": 0.9416,
+              "neutral": 0.0543,
+              "unknown": 0.0005
+            }
+          },
+          "interaction_reason": "情感 angry 置信 0.94 ≥ 0.60",
+          "case_id": "test_17"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 26,
+      "emitted_mono_ms": 126935492,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 2260.0,
+        "speech_rate_chars_per_s": 4.87,
+        "emotion": {
+          "label": "neutral",
+          "score": 0.9999,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 20.0,
+              "end_ms": 2280.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 11,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              9.286749445891473e-06,
+              1.0009250672737835e-06,
+              2.3682338223807164e-07,
+              9.731655154610053e-05,
+              0.999887228012085,
+              9.194685191005192e-08,
+              4.393184553919127e-06,
+              3.515353625971329e-07,
+              3.642842116846623e-08
+            ],
+            "mapped": {
+              "happy": 0.0001,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 0.9999,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_18"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 27,
+      "emitted_mono_ms": 126935723,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 1860.0,
+        "speech_rate_chars_per_s": 4.3,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 1860.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 8,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              4.009510057301213e-09,
+              2.593820269680691e-09,
+              2.5630522704211955e-10,
+              1.5631978556029935e-07,
+              0.9999998807907104,
+              2.822796163481911e-10,
+              1.6382383449808913e-08,
+              1.650211078896291e-09,
+              1.6529225210781817e-10
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_19"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 28,
+      "emitted_mono_ms": 126936002,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 1560.0,
+        "speech_rate_chars_per_s": 5.77,
+        "emotion": {
+          "label": "neutral",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "none",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "human",
+          "segments": [
+            {
+              "start_ms": 20.0,
+              "end_ms": 1580.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": 9,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              1.3292864423419815e-05,
+              1.8486800854589092e-06,
+              1.7703841592719982e-07,
+              6.10518782195868e-06,
+              0.9999759197235107,
+              1.681938641695524e-07,
+              1.3580668110080296e-06,
+              1.136220021180634e-06,
+              3.2925562720720336e-08
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 0.0,
+              "neutral": 1.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "未触发拆问或重述",
+          "case_id": "test_20"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "PARALINGUISTIC_RESULT",
+      "session_id": "batch-stage2",
+      "turn_id": 29,
+      "emitted_mono_ms": 126936159,
+      "payload": {
+        "status": "ok",
+        "speech_ms": 160.0,
+        "emotion": {
+          "label": "angry",
+          "score": 1.0,
+          "model": "emotion2vec+base"
+        },
+        "interaction_hint": "restate",
+        "detail": {
+          "backend": "energy",
+          "transcript_source": "asr",
+          "segments": [
+            {
+              "start_ms": 0.0,
+              "end_ms": 160.0
+            }
+          ],
+          "pause_ms_total": 0.0,
+          "char_count": null,
+          "emotion_model": "emotion2vec+base",
+          "emotion_raw": {
+            "labels": [
+              "生气/angry",
+              "厌恶/disgusted",
+              "恐惧/fearful",
+              "开心/happy",
+              "中立/neutral",
+              "其他/other",
+              "难过/sad",
+              "吃惊/surprised",
+              "<unk>"
+            ],
+            "scores": [
+              0.9999942779541016,
+              2.7186029001313727e-06,
+              1.430290978987614e-07,
+              5.378233254305087e-07,
+              1.7842742181528592e-06,
+              5.1658641808671746e-08,
+              1.790068182572213e-07,
+              1.9002149542757252e-07,
+              1.7443515076820404e-08
+            ],
+            "mapped": {
+              "happy": 0.0,
+              "sad": 0.0,
+              "angry": 1.0,
+              "neutral": 0.0,
+              "unknown": 0.0
+            }
+          },
+          "interaction_reason": "情感 angry 置信 1.00 ≥ 0.60",
+          "case_id": "smoke_short"
+        }
+      }
+    }
+  ],
+  "cases": {
+    "dev_01": true,
+    "dev_02": false,
+    "dev_03": false,
+    "dev_04": false,
+    "dev_05": false,
+    "dev_06": false,
+    "dev_07": false,
+    "dev_08": false,
+    "test_01": true,
+    "test_02": false,
+    "test_03": false,
+    "test_04": false,
+    "test_05": false,
+    "test_06": false,
+    "test_07": true,
+    "test_08": false,
+    "test_09": false,
+    "test_10": false,
+    "test_11": false,
+    "test_12": true,
+    "test_13": false,
+    "test_14": false,
+    "test_15": false,
+    "test_16": false,
+    "test_17": false,
+    "test_18": false,
+    "test_19": false,
+    "test_20": false,
+    "smoke_short": false
+  },
+  "meta": {
+    "backend": "energy",
+    "emotion": "emotion2vec",
+    "cases": 29,
+    "elapsed_ms": 23708.3,
+    "per_turn_ms": 817.5,
+    "reference_source": "constructed"
+  }
+}

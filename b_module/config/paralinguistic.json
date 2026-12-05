@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "comment": "B 模块第二、三阶段（语流 + 情感）的参数。阈值都在开发样本上调，改这里即可，不改代码。",
+
+  "audio": {
+    "frame_ms": 20.0,
+    "detect_dbfs": -45.0,
+    "min_speech_ms": 60.0,
+    "merge_gap_ms": 200.0
+  },
+
+  "flow": {
+    "min_pause_ms": 200.0,
+    "comment": "两段有声之间超过 min_pause_ms 的间隔才算一个停顿；首段之前与末段之后的静音不计入。"
+  },
+
+  "silero": {
+    "threshold": 0.5,
+    "min_speech_ms": 250,
+    "min_silence_ms": 100,
+    "speech_pad_ms": 30
+  },
+
+  "advisory": {
+    "split_pause_ms": 800.0,
+    "restate_rate_chars_per_s": 2.5,
+    "rate_min_chars": 4,
+    "restate_emotions": ["sad", "angry"],
+    "emotion_min_score": 0.6,
+    "comment": "长停顿优先触发拆问；语速过慢（至少 4 个字才判）或高置信负向情感触发重述；都不满足给 none。"
+  },
+
+  "emotion": {
+    "backend": "sensevoice",
+    "hub": "ms",
+    "sensevoice_model": "iic/SenseVoiceSmall",
+    "emotion2vec_model": "iic/emotion2vec_plus_base"
+  }
+}

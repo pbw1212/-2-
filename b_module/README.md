@@ -29,6 +29,21 @@ B 是整机链路里唯一发出 `TURN_STOP` 的模块；A 已关闭识别器自
 | S14 | A 侧转接层 `a_bridge.py` + 给 A 的接口单 | ✅ |
 | S15 | 阶段一汇报提纲（5 页 PPT + 口述稿 + 课程对应表） | ✅ |
 
+**阶段二、三已经开始（端点判停已移交 A）**，进度见 §11：
+
+| 步骤 | 内容 | 状态 |
+| :--- | :--- | :--- |
+| T1 | 独立环境 `b_module/.venv` + 三个模型冒烟（SenseVoice / emotion2vec+ / Silero） | ✅ |
+| T2 | 旁路接口 `paralinguistic/protocol.py`（`TURN_AUDIO_READY` 入、`PARALINGUISTIC_RESULT` 出） | ✅ |
+| T3 | 无头 PCM 读取 `audio.read_pcm16` + `paralinguistic/audio.py` 长度校验 | ✅ |
+| T4 | 语流后端 `flow/segments.py`（能量 / Silero，同一接口） | ✅ |
+| T5 | 语流指标 `flow/metrics.py`（首尾静音排除、停顿、语速） | ✅ |
+| T6 | 情感后端 `emotion/`（四类 + unknown，标签映射可单测） | ✅ |
+| T7 | 提示策略 `advisory.py`（`split_question` / `restate` / `none` + 原因） | ✅ |
+| T8 | 一轮 CLI `python -m b_module.paralinguistic analyze` | ✅ |
+| T9 | 停顿参考 `flow/annotate.py`（合成样本按构造导出，29 条 / 6 个停顿） | ✅ |
+| T10 | 分段对照 `flow/compare.py`（能量 vs Silero，`results/stage2/flow_compare.md`） | ✅ |
+
 阶段一（11/29 汇报前）的目标全部完成：**可复现回放 + 固定阈值对照 + 轮末标注 + 指标表 +
 A 侧接口**。101 项测试全绿；真实 A→B→A 闭环需要 A 那边先把 venv 与模型准备好（见
 [`interfaces/A模块接入说明.md`](interfaces/A模块接入说明.md)）。
@@ -320,7 +335,9 @@ b_module/
 ├── results/annotation/  每条样本的能量曲线 PNG
 ├── results/metrics.md / metrics.json / scan_details.csv / figure_tradeoff.png / coda_profile.png
 ├── results/traces/      演示用的组协议 trace（E 的 latency_analyzer 可直接读）
-├── tools/               汇报配图生成（make_figures：尾音剖面图）
+├── tools/               汇报配图（make_figures）+ 模型冒烟（smoke_models）
+├── paralinguistic/      第二、三阶段：旁路接口、无头 PCM 读取（后续加 flow / emotion / advisory）
+├── requirements-stage23.txt  阶段二三独立环境的依赖清单（CPU 版 torch）
 ├── results/listen/      人工听审台 index.html + 听审表.md
 ├── demo/                两段现场演示脚本 + 说明
 ├── interfaces/          给 A 的接入说明（跨模块差异与联调清单）
@@ -357,3 +374,183 @@ b_module/
 | :--- | :--- | :--- |
 | v1 | 2026-11-27 | S1–S15 首版；重建与真值都用 −45/−50 dBFS 硬裁 |
 | v2 | 2026-11-27 | 人工听审发现"字末尾音被吞"：重建与真值阈值改为 −60 dBFS（平均找回 122 ms、最多 220 ms 尾音）；真值整体后移，截断率不再被低估；新增 `detect_gap_ms`、`listen` 听审台（片段跨过轮末）、`test_reconstruction_keeps_coda` 回归测试；`open` 档由 900 修正为 1500（依据 `detect_gap_ms` 分布）；主图改为两栏（开放式轮取舍 + 短答延迟） |
+| v3 | 2026-12-02 | 阶段二启动：端点判停移交 A（本模块不再路由 `TURN_STOP`）；新增 `paralinguistic/` 旁路接口与无头 PCM 读取；`audio.py` 增加 `decode_pcm16`/`read_pcm16`；独立环境与三个模型冒烟通过（见 §11 与 `results/stage2/smoke_models.json`） |
+
+---
+
+## 11. 第二、三阶段：语流 + 情感（端点已移交 A）
+
+组内《全组联调总方案与接口规范（第二、三阶段）》把判停交给 A，B 改为提供**旁路线索**：
+每轮测停顿、语速、情感，回一条 `PARALINGUISTIC_RESULT` 给 C，由 C 决定下一问是否拆问或重述。
+
+**输入**（A → B）：`TURN_AUDIO_READY`，`audio_ref` 是无头 PCM（16 kHz / 单声道 / `pcm_s16le`），
+读完回 `{"op":"release_audio", session_id, turn_id, consumer:"B"}`。
+
+**输出**（B → C）：
+
+```json
+{"schema_version":1,"event":"PARALINGUISTIC_RESULT","session_id":"s01","turn_id":3,
+ "emitted_mono_ms":15980,
+ "payload":{"status":"ok","speech_ms":4200.0,"pause_ms_max":980.0,
+            "speech_rate_chars_per_s":3.46,
+            "emotion":{"label":"neutral","score":0.7123},
+            "interaction_hint":"split_question"}}
+```
+
+`status` 为 `ok` / `unavailable`；`interaction_hint` 为 `none` / `split_question` / `restate`；
+缺省指标直接省略（不写 `null`）。
+
+### 独立环境（只服务阶段二三）
+
+```powershell
+python -m venv b_module/.venv
+b_module\.venv\Scripts\python.exe -m pip install -U pip
+b_module\.venv\Scripts\python.exe -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+b_module\.venv\Scripts\python.exe -m pip install -r b_module/requirements-stage23.txt
+
+$env:MODELSCOPE_CACHE = "D:\projects\-2-\b_module\.cache\modelscope"
+b_module\.venv\Scripts\python.exe -m b_module.tools.smoke_models --out b_module/results/stage2/smoke_models.json
+```
+
+实测版本：Python 3.13.9 / torch 2.15.0+cpu / funasr 1.4.29 / modelscope 1.40.3 / silero-vad 6.3。
+模型缓存在 `b_module/.cache/modelscope`（约 2 GB），venv 约 1.3 GB，**两者都被 gitignore**。
+
+### 一轮分析
+
+```powershell
+# 有 A 的 TURN_AUDIO_READY 事件时（推荐）
+b_module\.venv\Scripts\python.exe -m b_module.paralinguistic analyze `
+    --event b_module/results/stage2/demo_events/dev_01.json `
+    --emotion emotion2vec --transcript-source human `
+    --out b_module/results/stage2/demo_results.jsonl
+
+# 只有无头 PCM 时
+b_module\.venv\Scripts\python.exe -m b_module.paralinguistic analyze `
+    --audio turn1.pcm --end-ms 4200 --transcript "我想约康复科"
+```
+
+stdout 一行 `PARALINGUISTIC_RESULT`，摘要与超时告警走 stderr。
+
+### 小样本实测（第一阶段重建音频，3 条）
+
+| 用例 | 设计停顿 | 测到最长停顿 | 语速 | 情感 | 提示 |
+| :--- | ---: | ---: | ---: | :--- | :--- |
+| dev_01（开放轮） | 1000 ms | **1020 ms** | 4.33 字/秒 | neutral | `split_question` |
+| dev_02（定向轮） | 0 | — | 4.00 字/秒 | neutral | `none` |
+| dev_03（定向轮） | 0 | — | 5.00 字/秒 | neutral | `none` |
+
+复跑：`python -m b_module.tools.make_stage2_demo` 生成事件，再按上面的命令逐条跑。
+
+### 分段方法对照（T10）
+
+```powershell
+b_module\.venv\Scripts\python.exe -m b_module.flow refs      # 停顿参考 → data/flow/pause_refs.json
+b_module\.venv\Scripts\python.exe -m b_module.flow compare   # 对照 → results/stage2/flow_compare.{json,md}
+```
+
+29 条用例、6 个参考停顿（合成样本的停顿由构造已知，比人耳更准）：
+
+| 后端 | 参考 | 检出 | 匹配 | 漏检 | 误检 | 最长停顿绝对误差 mean / p90 / max |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| energy（−45 dBFS） | 6 | 6 | 6 | 0 | 0 | 43.3 / 120 / 220 ms |
+| silero | 6 | 6 | 6 | 0 | 0 | 102.7 / 133 / 156 ms |
+
+读到这张表要注意三点：
+
+1. 能量法的误差 **43/120/220 ms** 与"−45 判帧、−60 真值"的 20–220 ms 系统差完全吻合——
+   偏差主要来自阈值口径，不是分段算法本身；
+2. Silero 反而更差，因为它的 `speech_pad_ms=30` 加平滑会把语音边界外扩、停顿压短；
+3. **"0 误检"不能外推**：那 23 条非停顿用例都是单句短语音，没有环境噪声；
+   **"弱尾音被误判成停顿"这一格必须等 A 的真实实录**，现在标"待测"。
+
+### 三问法对照与 C 模拟接收端（T12）
+
+```powershell
+# 批量回放（一次加载模型，29 条约 24 s）
+b_module\.venv\Scripts\python.exe -m b_module.tools.run_batch --emotion emotion2vec
+# 三种问法对照 → results/stage2/c_sim_compare.{json,md}
+b_module\.venv\Scripts\python.exe -m b_module.c_sim compare
+# 单条演示（答辩用：同一句录音，三种问法各出什么）
+b_module\.venv\Scripts\python.exe -m b_module.c_sim demo --case dev_01
+```
+
+29 条用例，"应拆"以**设计停顿 ≥ 800 ms** 为准（不是以检测结果为准，避免自证）：
+
+| 配置 | 拆问次数 | 应拆 | 拆对 | 不该拆却拆 | 该拆没拆 | 总轮次 | 多问轮次 | 每问信息点 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| fixed（固定问法） | 0 | 4 | 0 | 0 | **4** | 29 | 0 | 3.00 |
+| flow_only（仅语流） | 4 | 4 | **4** | 0 | 0 | 33 | 4 | 3.00 |
+| flow_emotion（语流+情感） | 4 | 4 | 4 | 0 | 0 | 33 | 4 | 2.79 |
+
+三点解读：
+
+1. **仅语流就把 4 条该拆的全拆了，且没有多拆**（23 条非停顿用例 0 误拆）；
+2. **语流+情感这批数据上和仅语流完全一样**——29 条合成样本情感全是中性，
+   第三档要等负向情感样本（ESD 或真实录音）才能显出差；
+3. 拆问的代价是**多 4 轮**（33 vs 29），换来的是每句只问一个信息点。
+
+### 情感模型对照（T11）
+
+```powershell
+b_module\.venv\Scripts\python.exe -m b_module.tools.prepare_esd      # ESD 中文 → 清单
+b_module\.venv\Scripts\python.exe -m b_module.emotion.compare        # 两模型对照
+```
+
+ESD 中文子集（0011–0020，44.1 kHz），开发/测试按说话人分开（0011–0015 / 0016–0020），
+每说话人每类抽 20 条 → 测试 500 条；`Surprise` 映射为 `unknown`，**unknown 按漏分计**：
+
+| 模型 | 宏 F1 | 准确率 | unknown 占比 | happy | sad | angry | neutral |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| sensevoice | 0.564 | 0.465 | **0.502** | 0.425 | 0.776 | 0.198 | 0.857 |
+| **emotion2vec** | **0.924** | **0.922** | 0.005 | 0.896 | 0.936 | 0.962 | 0.904 |
+
+结论：**情感置信度只能信 emotion2vec**——SenseVoice 有一半样本给不出情感标签，
+拿它当"高置信负向情感"的依据会大量漏判；这与之前拍板的方案一致。
+SenseVoice 仍保留作标签对照（它的 neutral 与 sad 还算稳，angry 很差）。
+
+### 真实语音的边界口径（T10b）
+
+```powershell
+b_module\.venv\Scripts\python.exe -m b_module.tools.flow_offset
+```
+
+转写句界是"严格语音边界"，检出停顿是"−45 dBFS 判静音"，两者口径不同，直接比绝对值
+会把**定义差**误读成**检测误差**。所以分开报系统偏移与残差（SeniorTalk 16 轮 / 27 个停顿）：
+
+| 后端 | 召回 | 起点偏移 | 终点偏移 | 去偏移后残差 |
+| :--- | ---: | :--- | :--- | ---: |
+| energy −45 | 100% | −320 ± 51 ms | +338 ± 34 ms | ±51 ms |
+| energy −60 | 56% | −72 ± 224 ms | +133 ± 281 ms | ±281 ms |
+| silero | 100% | −169 ± 80 ms | +280 ± 52 ms | ±80 ms |
+
+读法：偏移的 std 很小（±34~51 ms）说明这是**定义差**（转写句界内收约 0.3 秒），
+不是随机误差；扣掉偏移后的 ±51 ms 才是分段器自身的稳定性。`energy-60` 偏移更接近 0，
+但召回掉到 56%、离散变大——阈值太低会把轻声话音算成语音，边界抖动明显。
+
+> 人工打点标注（`tools/label_server.py`，本机网页）试用后判定**精度不足**，本轮不采用；
+> 代码保留给将来现场实录的复核。
+
+### 版本记录与数据矩阵（T16）
+
+```powershell
+b_module\.venv\Scripts\python.exe -m b_module.tools.model_versions   # 权重/数据集哈希 + 库版本
+b_module\.venv\Scripts\python.exe -m b_module.tools.data_matrix      # 数据集 × 方法矩阵（md + csv）
+```
+
+- 模型目录里的 `snapshots/master` 是可变名字，不能用；版本号取权重文件 SHA-256 前 12 位，
+  写进 `results/stage2/model_versions.json`，运行时通过 `detail.emotion_model_version`
+  带进每一条结果（形如 `iic/SenseVoiceSmall@833ca2dcfdf8`）。
+- 数据矩阵从各对照的 JSON 读数字，不手填；未跑的单元格标「待跑」并写明等什么。
+
+### 已定事项与开放问题
+
+1. **情感置信度只由 emotion2vec 提供（已定）**：SenseVoice 无分数，只作标签对照。
+   `advisory.py` 已实现"没有分数就不触发按情感重述"（`test_label_without_score_never_restates`）。
+2. **旁路时限暂定 450 ms（已定方向）**：联调稿写"第三阶段用板端数据定旁路时限，初测 150 ms"，
+   所以不是改协议，而是把板端实测 P50/P90 报上去；CLI 的 `--deadline-ms` 默认已改 450。
+3. **CLI 冷启动 17 s**：每次起进程各付一次模型加载，CLI 只用于离线复跑，不代表链路耗时；
+   联调必须常驻进程 + 预热。
+4. **联机边界（照 B 方案原文）**：
+   - 第二阶段只需 A 的**实录文件**（wav/pcm + 时间轴 + 可用转写），不需要与 A 联机跑；
+   - 拆问验证用 **C 的模拟接收端**即可（原文："用 C 的模拟接收端或实际接口"）；
+   - 只有第三阶段选定配置后，才需要 "和 C、E 复测一条短链路"。

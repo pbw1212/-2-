@@ -1,0 +1,55 @@
+{
+  "wav": "D:\\projects\\-2-\\a_module\\examples\\clinic\\audio\\dev_02-01.wav",
+  "versions": {
+    "python": "3.13.9",
+    "torch": "2.15.0+cpu",
+    "funasr": "1.4.29",
+    "modelscope": "1.40.3"
+  },
+  "sensevoice": {
+    "model": "iic/SenseVoiceSmall",
+    "raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>请给我挂耳鼻喉科。",
+    "tags": [
+      "NEUTRAL"
+    ],
+    "emotion": "neutral"
+  },
+  "emotion2vec": {
+    "model": "iic/emotion2vec_plus_base",
+    "labels": [
+      "生气/angry",
+      "厌恶/disgusted",
+      "恐惧/fearful",
+      "开心/happy",
+      "中立/neutral",
+      "其他/other",
+      "难过/sad",
+      "吃惊/surprised",
+      "<unk>"
+    ],
+    "scores": [
+      0.0001,
+      0.0,
+      0.0,
+      0.0001,
+      0.9998,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "top": "中立/neutral",
+    "top_score": 0.9998
+  },
+  "silero": {
+    "model": "silero-vad",
+    "speech_regions": 1,
+    "regions": [
+      {
+        "start": 0.1,
+        "end": 2.2
+      }
+    ],
+    "total_speech_s": 2.1
+  }
+}

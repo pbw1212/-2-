@@ -1,0 +1,991 @@
+{
+  "reference_source": "constructed",
+  "tolerance_ms": 300.0,
+  "min_pause_ms": 200.0,
+  "backends": {
+    "energy": {
+      "summary": {
+        "cases": 29,
+        "pauses_ref": 6,
+        "pauses_detected": 6,
+        "matched": 6,
+        "missed": 0,
+        "spurious": 0,
+        "recall": 1.0,
+        "max_pause_abs_error": {
+          "mean": 43.3,
+          "p50": 10.0,
+          "p90": 120.0,
+          "max": 220.0
+        },
+        "start_abs_error": {
+          "mean": 33.3,
+          "p50": 0.0,
+          "p90": 100.0,
+          "max": 200.0
+        },
+        "end_abs_error": {
+          "mean": 10.0,
+          "p50": 10.0,
+          "p90": 20.0,
+          "max": 20.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "dev_01",
+          "group": "open_pause",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1400.0,
+              "end_ms": 2420.0
+            }
+          ],
+          "max_ref_ms": 1000.0,
+          "max_det_ms": 1020.0,
+          "max_pause_abs_error": 20.0,
+          "start_errors": [
+            0.0
+          ],
+          "end_errors": [
+            20.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_02",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_03",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_04",
+          "group": "open_full",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_05",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_06",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_07",
+          "group": "open_long",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_08",
+          "group": "open_long",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_01",
+          "group": "open_pause",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1640.0,
+              "end_ms": 2440.0
+            }
+          ],
+          "max_ref_ms": 800.0,
+          "max_det_ms": 800.0,
+          "max_pause_abs_error": 0.0,
+          "start_errors": [
+            0.0
+          ],
+          "end_errors": [
+            0.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_02",
+          "group": "open_pause",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1160.0,
+              "end_ms": 1800.0
+            }
+          ],
+          "max_ref_ms": 650.0,
+          "max_det_ms": 640.0,
+          "max_pause_abs_error": 10.0,
+          "start_errors": [
+            0.0
+          ],
+          "end_errors": [
+            -10.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_03",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_04",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_05",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_06",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_07",
+          "group": "open_pause",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1580.0,
+              "end_ms": 2420.0
+            }
+          ],
+          "max_ref_ms": 850.0,
+          "max_det_ms": 840.0,
+          "max_pause_abs_error": 10.0,
+          "start_errors": [
+            0.0
+          ],
+          "end_errors": [
+            -10.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_08",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_09",
+          "group": "open_pause",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1260.0,
+              "end_ms": 1960.0
+            }
+          ],
+          "max_ref_ms": 700.0,
+          "max_det_ms": 700.0,
+          "max_pause_abs_error": 0.0,
+          "start_errors": [
+            0.0
+          ],
+          "end_errors": [
+            0.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_10",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_11",
+          "group": "targeted",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_12",
+          "group": "open_pause",
+          "backend": "energy",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 2140.0,
+              "end_ms": 3360.0
+            }
+          ],
+          "max_ref_ms": 1000.0,
+          "max_det_ms": 1220.0,
+          "max_pause_abs_error": 220.0,
+          "start_errors": [
+            -200.0
+          ],
+          "end_errors": [
+            20.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_13",
+          "group": "open_long",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_14",
+          "group": "open_long",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_15",
+          "group": "open_long",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_16",
+          "group": "open_long",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_17",
+          "group": "open_long",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_18",
+          "group": "open_long",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_19",
+          "group": "open_long",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_20",
+          "group": "open_long",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "smoke_short",
+          "group": "yes_no_proxy",
+          "backend": "energy",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        }
+      ],
+      "skipped": []
+    },
+    "silero": {
+      "summary": {
+        "cases": 29,
+        "pauses_ref": 6,
+        "pauses_detected": 6,
+        "matched": 6,
+        "missed": 0,
+        "spurious": 0,
+        "recall": 1.0,
+        "max_pause_abs_error": {
+          "mean": 102.7,
+          "p50": 101.0,
+          "p90": 133.0,
+          "max": 156.0
+        },
+        "start_abs_error": {
+          "mean": 79.3,
+          "p50": 84.0,
+          "p90": 94.0,
+          "max": 102.0
+        },
+        "end_abs_error": {
+          "mean": 32.0,
+          "p50": 29.0,
+          "p90": 46.0,
+          "max": 54.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "dev_01",
+          "group": "open_pause",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1470.0,
+              "end_ms": 2370.0
+            }
+          ],
+          "max_ref_ms": 1000.0,
+          "max_det_ms": 900.0,
+          "max_pause_abs_error": 100.0,
+          "start_errors": [
+            70.0
+          ],
+          "end_errors": [
+            -30.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_02",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_03",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_04",
+          "group": "open_full",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_05",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_06",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_07",
+          "group": "open_long",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "dev_08",
+          "group": "open_long",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_01",
+          "group": "open_pause",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1726.0,
+              "end_ms": 2466.0
+            }
+          ],
+          "max_ref_ms": 800.0,
+          "max_det_ms": 740.0,
+          "max_pause_abs_error": 60.0,
+          "start_errors": [
+            86.0
+          ],
+          "end_errors": [
+            26.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_02",
+          "group": "open_pause",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1246.0,
+              "end_ms": 1794.0
+            }
+          ],
+          "max_ref_ms": 650.0,
+          "max_det_ms": 548.0,
+          "max_pause_abs_error": 102.0,
+          "start_errors": [
+            86.0
+          ],
+          "end_errors": [
+            -16.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_03",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_04",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_05",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_06",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_07",
+          "group": "open_pause",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1662.0,
+              "end_ms": 2402.0
+            }
+          ],
+          "max_ref_ms": 850.0,
+          "max_det_ms": 740.0,
+          "max_pause_abs_error": 110.0,
+          "start_errors": [
+            82.0
+          ],
+          "end_errors": [
+            -28.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_08",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_09",
+          "group": "open_pause",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 1310.0,
+              "end_ms": 1922.0
+            }
+          ],
+          "max_ref_ms": 700.0,
+          "max_det_ms": 612.0,
+          "max_pause_abs_error": 88.0,
+          "start_errors": [
+            50.0
+          ],
+          "end_errors": [
+            -38.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_10",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_11",
+          "group": "targeted",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_12",
+          "group": "open_pause",
+          "backend": "silero",
+          "refs": 1,
+          "detected": [
+            {
+              "start_ms": 2238.0,
+              "end_ms": 3394.0
+            }
+          ],
+          "max_ref_ms": 1000.0,
+          "max_det_ms": 1156.0,
+          "max_pause_abs_error": 156.0,
+          "start_errors": [
+            -102.0
+          ],
+          "end_errors": [
+            54.0
+          ],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_13",
+          "group": "open_long",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_14",
+          "group": "open_long",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_15",
+          "group": "open_long",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_16",
+          "group": "open_long",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_17",
+          "group": "open_long",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_18",
+          "group": "open_long",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_19",
+          "group": "open_long",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "test_20",
+          "group": "open_long",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        },
+        {
+          "case_id": "smoke_short",
+          "group": "yes_no_proxy",
+          "backend": "silero",
+          "refs": 0,
+          "detected": [],
+          "max_ref_ms": null,
+          "max_det_ms": null,
+          "max_pause_abs_error": null,
+          "start_errors": [],
+          "end_errors": [],
+          "missed": 0,
+          "spurious": 0
+        }
+      ],
+      "skipped": []
+    }
+  }
+}

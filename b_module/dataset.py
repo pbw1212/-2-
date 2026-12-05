@@ -255,6 +255,22 @@ def build_case_audio(
     )
 
 
+def latest_rebuild(case_id: str) -> tuple[Path, Dict[str, Any]]:
+    """取某条用例最近一次重建的 ``(wav, 元数据)``。
+
+    元数据里有 ``part_offsets_ms``（各段起始时间）与 ``pause_ms``，第二、三阶段的
+    停顿参考就是从这两项直接算出来的，不依赖人耳。
+    """
+    metas = sorted((paths.CACHE_DIR / "wav").glob(f"{case_id}__*.json"))
+    if not metas:
+        raise FileNotFoundError(f"缺少 {case_id} 的重建音频，请先跑 python -m b_module annotate")
+    meta = json.loads(metas[-1].read_text(encoding="utf-8"))
+    wav = metas[-1].with_suffix(".wav")
+    if not wav.is_file():
+        raise FileNotFoundError(f"缺少重建音频文件 {wav}")
+    return wav, meta
+
+
 def build_manifest(
     specs: List[CaseSpec],
     *,
