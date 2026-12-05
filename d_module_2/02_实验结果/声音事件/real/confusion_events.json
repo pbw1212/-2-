@@ -1,0 +1,86 @@
+{
+  "heuristic": {
+    "thresholds": {
+      "cough": 0.45,
+      "throat_clear": 0.45
+    },
+    "matrix": {
+      "cough": {
+        "cough": 26,
+        "throat_clear": 6,
+        "background": 18
+      },
+      "throat_clear": {
+        "cough": 12,
+        "throat_clear": 10,
+        "background": 28
+      },
+      "other": {
+        "cough": 18,
+        "throat_clear": 14,
+        "background": 68
+      },
+      "speech": {
+        "cough": 1,
+        "throat_clear": 0,
+        "background": 31
+      }
+    }
+  },
+  "yamnet_fixed": {
+    "thresholds": {
+      "cough": 0.5,
+      "throat_clear": 0.5
+    },
+    "matrix": {
+      "cough": {
+        "cough": 47,
+        "throat_clear": 0,
+        "background": 3
+      },
+      "throat_clear": {
+        "cough": 33,
+        "throat_clear": 0,
+        "background": 17
+      },
+      "other": {
+        "cough": 13,
+        "throat_clear": 0,
+        "background": 87
+      },
+      "speech": {
+        "cough": 0,
+        "throat_clear": 0,
+        "background": 32
+      }
+    }
+  },
+  "yamnet_calibrated": {
+    "thresholds": {
+      "cough": 0.91,
+      "throat_clear": 0.33
+    },
+    "matrix": {
+      "cough": {
+        "cough": 36,
+        "throat_clear": 13,
+        "background": 1
+      },
+      "throat_clear": {
+        "cough": 12,
+        "throat_clear": 20,
+        "background": 18
+      },
+      "other": {
+        "cough": 1,
+        "throat_clear": 8,
+        "background": 91
+      },
+      "speech": {
+        "cough": 0,
+        "throat_clear": 0,
+        "background": 32
+      }
+    }
+  }
+}

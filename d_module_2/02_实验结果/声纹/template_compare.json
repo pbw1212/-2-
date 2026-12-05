@@ -1,0 +1,20 @@
+{
+  "templates_1": {
+    "templates": 1,
+    "profiles": 9,
+    "same_mean": 0.7497,
+    "diff_mean": 0.1854,
+    "eer": 0.0,
+    "eer_threshold": 0.5907,
+    "trials": 261
+  },
+  "templates_3": {
+    "templates": 3,
+    "profiles": 9,
+    "same_mean": 0.789,
+    "diff_mean": 0.1874,
+    "eer": 0.0,
+    "eer_threshold": 0.6697,
+    "trials": 261
+  }
+}

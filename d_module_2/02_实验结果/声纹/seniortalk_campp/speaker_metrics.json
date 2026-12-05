@@ -1,0 +1,30 @@
+{
+  "model": "campp",
+  "threshold": 0.55,
+  "min_voiced_ms": 1200,
+  "templates": [
+    "spk0036",
+    "spk0051",
+    "spk0061",
+    "spk0064",
+    "spk0071",
+    "spk0077",
+    "spk0101",
+    "spk0110",
+    "spk0112"
+  ],
+  "counts": {
+    "correct": 19,
+    "wrong_person": 0,
+    "false_accept": 0,
+    "rejected": 10,
+    "too_short": 3,
+    "no_templates": 0,
+    "error": 0,
+    "total": 32,
+    "correct_rate": 0.5938
+  },
+  "eer": 0.0,
+  "eer_threshold": 0.6697,
+  "pairs": 189
+}

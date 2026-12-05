@@ -1,0 +1,32 @@
+[
+  {
+    "backend": "heuristic",
+    "tp": 3,
+    "fp": 4,
+    "fn": 9,
+    "miss_rate": 0.75,
+    "false_alarms_per_min": 3.02,
+    "start_error_mean_ms": 64.7,
+    "end_error_mean_ms": -32.0,
+    "duration_s": 79.48,
+    "thresholds": {
+      "cough": 0.45,
+      "throat_clear": 0.45
+    }
+  },
+  {
+    "backend": "yamnet",
+    "tp": 6,
+    "fp": 7,
+    "fn": 6,
+    "miss_rate": 0.5,
+    "false_alarms_per_min": 5.284,
+    "start_error_mean_ms": -475.5,
+    "end_error_mean_ms": 266.2,
+    "duration_s": 79.48,
+    "thresholds": {
+      "cough": 0.5,
+      "throat_clear": 0.5
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "threshold": 0.61,
+  "items": 35,
+  "correct": 19,
+  "wrong_person": 0,
+  "false_accept": 0,
+  "rejected": 2,
+  "too_short": 6,
+  "accuracy": 1.2857,
+  "same_mean": 0.789,
+  "same_min": 0.6697,
+  "diff_mean": 0.1874,
+  "diff_max": 0.5249,
+  "eer": 0.0,
+  "eer_threshold": 0.6697,
+  "trials": 261,
+  "model": "campp",
+  "dev_threshold": 0.61
+}

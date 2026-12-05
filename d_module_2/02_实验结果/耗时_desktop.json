@@ -1,0 +1,24 @@
+{
+  "device": "desktop",
+  "repeat": 2,
+  "clips": 20,
+  "note": "真实 VocalSound 测试片段（每轮 20 条×2）；音频不随仓库提供，数值为实际测量记录",
+  "heuristic": {
+    "mean_ms": 38.88,
+    "p50_ms": 16.01,
+    "p90_ms": 99.76
+  },
+  "yamnet": {
+    "mean_ms": 48.2,
+    "p50_ms": 47.35,
+    "p90_ms": 74.1
+  },
+  "speaker": {
+    "mean_ms": 158.81,
+    "p50_ms": 180.19,
+    "p90_ms": 323.13
+  },
+  "model_size_mb": {
+    "yamnet": 3.94
+  }
+}

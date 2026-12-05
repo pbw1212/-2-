@@ -1,0 +1,19 @@
+{
+  "threshold": 0.95,
+  "items": 35,
+  "correct": 17,
+  "wrong_person": 0,
+  "false_accept": 4,
+  "rejected": 4,
+  "too_short": 6,
+  "accuracy": 0.68,
+  "same_mean": 0.9649,
+  "same_min": 0.8566,
+  "diff_mean": 0.8897,
+  "diff_max": 0.968,
+  "eer": 0.1043,
+  "eer_threshold": 0.9464,
+  "trials": 261,
+  "model": "spectral",
+  "dev_threshold": 0.95
+}
