@@ -1,0 +1,7 @@
+# D 模块运行依赖
+# 对话登记只用标准库；以下用于声纹、声音事件与画图。
+numpy>=1.24,<2.0
+scipy>=1.10,<2.0
+onnxruntime>=1.16,<1.19   # CAM++ 推理（Python 3.8 用 1.17.x）
+tensorflow>=2.13,<2.16    # YAMNet tflite 推理（仅事件实验）
+matplotlib>=3.7,<4.0      # 生成图表
