@@ -44,6 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--gtcrn", type=Path, help="带 sherpa-onnx 元数据的 GTCRN ONNX")
     parser.add_argument("--single-channel", action="store_true", help="用选定声道旁路阵列处理和 GTCRN")
     parser.add_argument("--asr-model", type=Path)
+    parser.add_argument("--asr-variant", choices=("x-asr", "compact"), default="x-asr")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--wake-word", default="你好助手")
     parser.add_argument("--kws", type=Path, help="WenetSpeech INT8 KWS 权重目录")
@@ -382,13 +383,13 @@ def main(argv: list[str] | None = None) -> int:
                 emit(capture(capture_format(args), device, args.output, args.seconds))
                 return 0
 
-            from ..asr import DEFAULT_ASR_MODEL, Zipformer, load_hotwords
+            from ..asr import Zipformer, load_hotwords
 
             front = frontend_config(args)
             denoiser = Gtcrn(args.gtcrn, args.threads) if args.gtcrn and not args.single_channel else None
             recognizer = None
             if args.command != "evaluate" or args.kind != "direction":
-                recognizer = Zipformer(args.asr_model or DEFAULT_ASR_MODEL, threads=args.threads)
+                recognizer = Zipformer(args.asr_model, threads=args.threads, variant=args.asr_variant)
             if args.command == "evaluate":
                 from .evaluate import evaluate
 

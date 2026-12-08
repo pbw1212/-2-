@@ -4,7 +4,7 @@ import json
 import math
 import os
 import shutil
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -15,11 +15,14 @@ from .pcm import BYTES_PER_SAMPLE, SAMPLE_RATE, float_samples
 
 MODULE_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_ASR_MODEL = MODULE_DIR / "models" / "zipformer"
+COMPACT_ASR_MODEL = MODULE_DIR / "models" / "zipformer-compact"
 DEFAULT_HOTWORDS = MODULE_DIR / "configs" / "clinic_hotwords.json"
 SAMPLE_WAV = MODULE_DIR / "examples" / "clinic" / "demo_pause.wav"
 MODEL_ID = "x-asr-160ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05"
+COMPACT_MODEL_ID = "sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16"
 DEFAULT_BIAS_WEIGHT = 1.5
-_TAIL = np.zeros(int(0.64 * SAMPLE_RATE), dtype=np.float32)
+FINAL_PADDING_MS = 640
+_TAIL = np.zeros(FINAL_PADDING_MS * SAMPLE_RATE // 1000, dtype=np.float32)
 
 
 def load_hotwords(path: Path) -> dict[str, tuple[str, ...]]:
@@ -64,24 +67,41 @@ def native_vocab_path(path: Path):
 class Zipformer:
     """One local model with a separate decoding state for each turn."""
 
-    def __init__(self, model_dir: Path = DEFAULT_ASR_MODEL, *, threads: int = 2):
-        model_dir = model_dir.resolve()
-        assets = [
-            model_dir / name for name in
-            ("encoder.int8.onnx", "decoder.onnx", "joiner.int8.onnx", "tokens.txt", "bpe.vocab")
-        ]
+    def __init__(
+        self,
+        model_dir: Path | None = None,
+        *,
+        threads: int = 2,
+        variant: str = "x-asr",
+    ):
+        if variant == "x-asr":
+            self.model_id = MODEL_ID
+            model_dir = model_dir or DEFAULT_ASR_MODEL
+            names = ("encoder.int8.onnx", "decoder.onnx", "joiner.int8.onnx", "tokens.txt")
+            vocab = model_dir.resolve() / "bpe.vocab"
+        elif variant == "compact":
+            self.model_id = COMPACT_MODEL_ID
+            model_dir = model_dir or COMPACT_ASR_MODEL
+            names = ("encoder-epoch-99-avg-1.int8.onnx", "decoder-epoch-99-avg-1.onnx",
+                     "joiner-epoch-99-avg-1.int8.onnx", "tokens.txt")
+            vocab = None
+        else:
+            raise ValueError(f"未知的 ASR 模型版本 {variant}")
+        assets = [model_dir.resolve() / name for name in names]
+        encoder, decoder, joiner, tokens = assets
+        if vocab:
+            assets.append(vocab)
         for asset in assets:
             if not asset.is_file():
                 raise FileNotFoundError(f"缺少识别模型文件 {asset}")
-        encoder, decoder, joiner, tokens, vocab = assets
-        with native_vocab_path(vocab) as native_vocab:
+        with (native_vocab_path(vocab) if vocab else nullcontext("")) as native_vocab:
             self.recognizer = sherpa_onnx.OnlineRecognizer.from_transducer(
                 tokens=str(tokens),
                 encoder=str(encoder),
                 decoder=str(decoder),
                 joiner=str(joiner),
                 bpe_vocab=native_vocab,
-                modeling_unit="bpe",
+                modeling_unit="bpe" if vocab else "cjkchar",
                 num_threads=threads,
                 sample_rate=SAMPLE_RATE,
                 enable_endpoint_detection=False,
@@ -98,6 +118,12 @@ class Zipformer:
         hints = "/".join(f"{word} :{weight:g}" for word in words) if weight else ""
         return ZipformerStream(self.recognizer, hints)
 
+    def warmup(self) -> None:
+        """Run inference before the microphone opens."""
+        stream = self.stream()
+        stream.push(bytes(SAMPLE_RATE * BYTES_PER_SAMPLE // 2))
+        stream.finish()
+
 
 class ZipformerStream:
     def __init__(self, recognizer: sherpa_onnx.OnlineRecognizer, hints: str):
@@ -107,10 +133,13 @@ class ZipformerStream:
         self._has_audio = False
         self._finished = False
 
-    def _decode_ready(self) -> str:
+    def _decode_ready(self, *, finishing: bool = False) -> str:
+        updated = finishing
         while self._recognizer.is_ready(self._stream):
             self._recognizer.decode_stream(self._stream)
-        self._text = self._recognizer.get_result(self._stream)
+            updated = True
+        if updated:
+            self._text = self._recognizer.get_result(self._stream)
         return self._text
 
     def push(self, pcm: bytes) -> str:
@@ -131,5 +160,5 @@ class ZipformerStream:
                 # Let the final chunk use its right-hand context before closing.
                 self._stream.accept_waveform(SAMPLE_RATE, _TAIL)
                 self._stream.input_finished()
-                self._decode_ready()
+                self._decode_ready(finishing=True)
         return self._text

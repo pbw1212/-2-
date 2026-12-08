@@ -4,6 +4,7 @@ __pycache__/
 *.sqlite3-*
 *.onnx
 /models/stage2/
+/models/zipformer-compact/
 /models/.download-*/
 /examples/course_sample.wav
 !/examples/clinic/demo_pause.wav
