@@ -301,14 +301,6 @@ def main(argv=None):
     parser.add_argument("--work-dir", type=Path, default=Path("integration/runtime/stage2"))
     parser.add_argument("--log", type=Path)
     parser.add_argument("--asr-model", type=Path)
-    parser.add_argument(
-        "--asr-variant", choices=("x-asr", "compact"), default="x-asr",
-        help="use compact with weights installed by a_module/fetch_models.py --stage2-compact",
-    )
-    parser.add_argument(
-        "--pi-low-latency", action="store_true",
-        help="warm up ASR before opening the microphone and request low-latency capture",
-    )
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--asr-threads", type=int, help="ASR thread count, independent of TTS")
     parser.add_argument("--endpoint", default="adaptive_question")
@@ -341,7 +333,6 @@ def main(argv=None):
     replay.add_argument("--tail-ms", type=int, default=2000)
     mic = commands.add_parser("mic")
     mic.add_argument("--device")
-    mic.add_argument("--capture-latency", choices=("low", "high"), help="override the PortAudio latency setting")
     mic.add_argument("--rate", type=int, default=16000)
     mic.add_argument("--channels", type=int, default=1)
     mic.add_argument("--seconds", type=float, default=90.0, help="maximum listening time for this run")
@@ -359,7 +350,7 @@ def main(argv=None):
     except (OSError, ValueError, AttributeError) as exc:
         parser.error(f"invalid endpoint configuration: {exc}")
 
-    from a_module.module_a.asr import FINAL_PADDING_MS, Zipformer
+    from a_module.module_a.asr import DEFAULT_ASR_MODEL, FINAL_PADDING_MS, MODEL_ID, Zipformer
     try:
         args.work_dir.mkdir(parents=True, exist_ok=True)
         with ExitStack() as stack:
@@ -399,10 +390,8 @@ def main(argv=None):
                 (lambda _: discard_pending(stream_ref[0]) if stream_ref[0] is not None else None) if args.command != "wav" else None,
             )
             wake_announcer = _prepare_wake_announcer(playback, args.wake_prompt, args.work_dir, status_out)
-            recognizer = Zipformer(
-                args.asr_model, threads=asr_threads, variant=args.asr_variant,
-            )
-            if args.pi_low_latency:
+            recognizer = Zipformer(args.asr_model or DEFAULT_ASR_MODEL, threads=asr_threads)
+            if args.command == "mic":
                 recognizer.warmup()
             front = FrontendConfig(reference_channel=args.reference_channel, array=ArrayConfig.read(args.array) if args.array else None,
                                    locate=args.array is not None, beamform=args.array is not None)
@@ -416,19 +405,15 @@ def main(argv=None):
                 status_out=status_out,
             )
             stream = None
-            capture_latency = None
             if args.command != "wav":
-                capture_latency = args.capture_latency or ("low" if args.pi_low_latency else None)
-                stream = stack.enter_context(open_input(fmt, device, latency=capture_latency))
+                stream = stack.enter_context(open_input(fmt, device))
                 stream_ref[0] = stream
             emit({"type": "run", "input": "wav_replay" if stream is None else "microphone", "asr": "zipformer",
                   "tts": args.tts, "playback": type(playback.player).__name__, "endpoint": args.endpoint,
                   "endpoint_config": str(args.endpoint_config) if args.endpoint_config else None,
                   "pipelined": not args.no_pipelined, "speaking_style": args.speaking_style,
-                  "pi_low_latency": args.pi_low_latency, "asr_threads": asr_threads,
-                  "asr_variant": args.asr_variant, "asr_model_id": recognizer.model_id,
+                  "asr_threads": asr_threads, "asr_model_id": MODEL_ID,
                   "asr_final_padding_ms": FINAL_PADDING_MS,
-                  "capture_latency_requested": capture_latency,
                   "capture_latency_ms": round(stream.latency * 1000, 2) if stream is not None else None,
                   "rate": fmt.sample_rate, "channels": fmt.channels})
 

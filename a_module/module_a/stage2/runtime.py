@@ -15,7 +15,7 @@ from b_module.detector import Detector, Tick, TurnStop
 
 from ..pcm import SAMPLE_RATE, activity
 from .capture import CaptureFormat
-from .frontend import Denoiser, Frontend, FrontendConfig, MonoFrame
+from .frontend import Frontend, FrontendConfig, MonoFrame
 from .turn_audio import TurnAudioStore
 from .wake import WakeDetector
 
@@ -60,7 +60,6 @@ class Stage2A:
         capture_format: CaptureFormat = CaptureFormat(),
         frontend: FrontendConfig = FrontendConfig(),
         *,
-        denoiser: Denoiser | None = None,
         endpoint: str = "adaptive_question",
         endpoint_config: Mapping | None = None,
         vad_dbfs: float = -45.0,
@@ -74,7 +73,6 @@ class Stage2A:
         self.wake = wake
         self.capture_format = capture_format
         self.frontend_config = frontend
-        self.denoiser = denoiser
         self.endpoint_config = endpoint_config if endpoint_config is not None else paths.load_config()
         self.strategy = strategies.build_strategy(endpoint, self.endpoint_config)
         self.vad_dbfs = vad_dbfs
@@ -83,7 +81,7 @@ class Stage2A:
         self.trace_ticks = trace_ticks
 
         # Validate the array setting before opening the device.
-        Frontend(self.capture_format, self.frontend_config, self.denoiser)
+        Frontend(self.capture_format, self.frontend_config)
         self.session_id: str | None = None
         self._turn: _Turn | None = None
         self._pending: context.TurnContext | None = None
@@ -179,7 +177,7 @@ class Stage2A:
 
     def _open_turn(self, turn_context: context.TurnContext) -> None:
         phrases = self.hotwords.get(turn_context.expected_slot, self.hotwords.get("general", ()))
-        front = Frontend(self.capture_format, self.frontend_config, self.denoiser)
+        front = Frontend(self.capture_format, self.frontend_config)
         detector = Detector(
             turn_context.session_id, turn_context.turn_id, self.endpoint_config, self.strategy, turn_context
         )

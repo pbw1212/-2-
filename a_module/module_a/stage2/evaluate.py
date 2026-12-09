@@ -20,7 +20,7 @@ from ..text_metrics import edit_distance, normalize
 from .capture import CaptureFormat, wav_blocks
 from .frontend import Frontend, FrontendConfig
 from .runtime import Stage2A
-from .wake import KeywordSpotterWake, TranscriptionWake
+from .wake import TranscriptionWake
 
 
 def pctl(values: list[float], quantile: int) -> float | None:
@@ -59,8 +59,8 @@ def direction(wav: Path, fmt: CaptureFormat, config: FrontendConfig, expected: f
     }
 
 
-def transcribe(wav: Path, fmt: CaptureFormat, config: FrontendConfig, denoiser, recognizer) -> tuple[str, float]:
-    front = Frontend(fmt, config, denoiser)
+def transcribe(wav: Path, fmt: CaptureFormat, config: FrontendConfig, recognizer) -> tuple[str, float]:
+    front = Frontend(fmt, config)
     decoder = recognizer.stream()
     processing_ms = 0.0
     for samples in wav_blocks(wav, fmt):
@@ -101,12 +101,12 @@ def detect_wake(wav: Path, fmt: CaptureFormat, config: FrontendConfig, wake) -> 
 
 
 def endpoint_run(
-    wav: Path, fmt: CaptureFormat, config: FrontendConfig, denoiser, recognizer,
+    wav: Path, fmt: CaptureFormat, config: FrontendConfig, recognizer,
     args, question_type: str, strategy: str, endpoint_config,
 ) -> tuple[dict | None, dict]:
     app = Stage2A(
         recognizer, TranscriptionWake(recognizer, args.wake_word, args.vad_dbfs),
-        fmt, config, denoiser=denoiser, endpoint=strategy, endpoint_config=endpoint_config,
+        fmt, config, endpoint=strategy, endpoint_config=endpoint_config,
         vad_dbfs=args.vad_dbfs,
     )
     key = app.begin_session(), 1
@@ -191,7 +191,7 @@ def summary(kind: str, rows: list[dict]) -> dict:
     }
 
 
-def evaluate(args, config: FrontendConfig, denoiser, recognizer) -> dict:
+def evaluate(args, config: FrontendConfig, recognizer) -> dict:
     data = json.loads(args.manifest.read_text(encoding="utf-8-sig"))
     cases = data.get("cases") if isinstance(data, dict) else None
     if not isinstance(cases, list) or not cases:
@@ -199,20 +199,12 @@ def evaluate(args, config: FrontendConfig, denoiser, recognizer) -> dict:
     ids: set[str] = set()
     results: dict[str, list[dict]] = {}
     single = FrontendConfig(reference_channel=config.reference_channel)
-    compares = [("single", single, None)]
+    compares = [("single", single)]
     if config.array is not None:
         beam = replace(config, locate=config.fixed_angle is None, beamform=True)
-        compares.append(("delay_sum", beam, None))
-        if denoiser is not None:
-            compares.append(("delay_sum_gtcrn", beam, denoiser))
-    elif denoiser is not None:
-        compares.append(("single_gtcrn", single, denoiser))
+        compares.append(("delay_sum", beam))
 
-    detectors = {}
-    if args.kind == "wake":
-        detectors["transcription"] = TranscriptionWake(recognizer, args.wake_word, args.vad_dbfs)
-        if args.kws:
-            detectors["kws"] = KeywordSpotterWake(args.kws, args.keywords, args.wake_word, args.threads)
+    wake = TranscriptionWake(recognizer, args.wake_word, args.vad_dbfs) if args.kind == "wake" else None
     endpoint_config = paths.load_config(str(args.endpoint_config) if args.endpoint_config else None)
     tolerance = float(endpoint_config["evaluation"]["tolerance_ms"])
 
@@ -240,8 +232,8 @@ def evaluate(args, config: FrontendConfig, denoiser, recognizer) -> dict:
             phrases = case.get("key_phrases", [])
             if not isinstance(phrases, list) or any(not isinstance(p, str) or not normalize(p) for p in phrases):
                 raise ValueError(f"{case['id']} 的 key_phrases 须为非空短语数组")
-            for name, front, nr in compares:
-                text, processing_ms = transcribe(wav, fmt, front, nr, recognizer)
+            for name, front in compares:
+                text, processing_ms = transcribe(wav, fmt, front, recognizer)
                 norm = normalize(text)
                 results.setdefault(name, []).append({
                     **row, "text": text, "reference_text": reference,
@@ -255,12 +247,11 @@ def evaluate(args, config: FrontendConfig, denoiser, recognizer) -> dict:
             if type(present) is not bool:
                 raise ValueError(f"{case['id']} 的 wake_present 须为布尔值")
             end = labeled_time(case, "wake_end_ms", duration) if present and "wake_end_ms" in case else None
-            for name, wake in detectors.items():
-                hits = detect_wake(wav, fmt, config, wake)
-                delay = hits[0]["input_audio_ms"] - end if end is not None and hits and hits[0]["phase"] == "stream" else None
-                results.setdefault(name, []).append({
-                    **row, "wake_present": present, "triggers": hits, "trigger_delay_ms": delay,
-                })
+            hits = detect_wake(wav, fmt, config, wake)
+            delay = hits[0]["input_audio_ms"] - end if end is not None and hits and hits[0]["phase"] == "stream" else None
+            results.setdefault("transcription", []).append({
+                **row, "wake_present": present, "triggers": hits, "trigger_delay_ms": delay,
+            })
         else:
             if "speech_end_ms" not in case:
                 raise ValueError(f"{case['id']} 缺少 speech_end_ms，静音用 null")
@@ -269,7 +260,7 @@ def evaluate(args, config: FrontendConfig, denoiser, recognizer) -> dict:
             if question not in ("open", "targeted", "yes_no", "unknown"):
                 raise ValueError(f"{case['id']} 的 question_type 不合法")
             for name in ("fixed", "adaptive_question", "adaptive_text"):
-                stop, final = endpoint_run(wav, fmt, config, denoiser, recognizer, args, question, name, endpoint_config)
+                stop, final = endpoint_run(wav, fmt, config, recognizer, args, question, name, endpoint_config)
                 stop_ms = stop["payload"]["decision_audio_ms"] if stop else None
                 reason = stop["payload"]["reason"] if stop else None
                 normal = reason in ("fixed_silence", "adaptive_silence")
@@ -289,7 +280,6 @@ def evaluate(args, config: FrontendConfig, denoiser, recognizer) -> dict:
         "execution": "local_wav_replay", "tail_padding_ms": args.tail_ms if args.kind == "endpoint" else 0,
         "frontend_config": asdict(config),
         "asr_model": str(args.asr_model) if args.asr_model else "default_zipformer_int8",
-        "gtcrn_model": args.gtcrn.name if denoiser is not None else None,
         "endpoint_config": str(args.endpoint_config) if args.endpoint_config else "default_b_endpoint",
         "endpoint_tolerance_ms": tolerance,
         "vad_dbfs": args.vad_dbfs,

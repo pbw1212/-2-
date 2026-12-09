@@ -6,47 +6,12 @@ from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
-from typing import Protocol
 
 import numpy as np
 
 from ..pcm import FRAME_BYTES, SAMPLE_RATE
 from .array import DelayAndSum, GccPhat, geometry
 from .capture import CaptureFormat, FRAME_MS, pcm16
-
-
-class Denoiser(Protocol):
-    def push(self, samples: np.ndarray) -> np.ndarray: ...
-    def flush(self) -> np.ndarray: ...
-    def reset(self) -> None: ...
-
-
-class Gtcrn:
-    """Use the streaming GTCRN export with sherpa-onnx metadata."""
-
-    def __init__(self, path: Path, threads: int = 1):
-        import sherpa_onnx as sherpa
-
-        if not path.is_file():
-            raise FileNotFoundError(f"缺少 GTCRN 模型 {path}")
-        model = sherpa.OfflineSpeechDenoiserModelConfig(
-            gtcrn=sherpa.OfflineSpeechDenoiserGtcrnModelConfig(model=str(path.resolve())),
-            num_threads=threads,
-        )
-        self._denoiser = sherpa.OnlineSpeechDenoiser(sherpa.OnlineSpeechDenoiserConfig(model=model))
-        if self._denoiser.sample_rate != SAMPLE_RATE:
-            raise ValueError("GTCRN 模型须输出 16 kHz 音频")
-
-    def push(self, samples: np.ndarray) -> np.ndarray:
-        if not len(samples):
-            return samples
-        return np.asarray(self._denoiser.run(samples, SAMPLE_RATE).samples, dtype=np.float32)
-
-    def flush(self) -> np.ndarray:
-        return np.asarray(self._denoiser.flush().samples, dtype=np.float32)
-
-    def reset(self) -> None:
-        self._denoiser.reset()
 
 
 @dataclass(frozen=True)
@@ -95,7 +60,7 @@ def resampler(sample_rate: int, channels: int):
 class Frontend:
     """Yield paired PCM tracks on the exact same 16 kHz sample timeline."""
 
-    def __init__(self, fmt: CaptureFormat, config: FrontendConfig, denoiser: Denoiser | None = None):
+    def __init__(self, fmt: CaptureFormat, config: FrontendConfig):
         self.format = fmt
         self.config = config
         if type(config.reference_channel) is not int or not 0 <= config.reference_channel < fmt.channels:
@@ -127,9 +92,6 @@ class Frontend:
                     raise ValueError("阵列跨距与 20 ms 波束块不匹配")
 
         self._resampler = resampler(fmt.sample_rate, 2)
-        self._denoiser = denoiser
-        if self._denoiser is not None:
-            self._denoiser.reset()
         self._reference = bytearray()
         self._recognition = bytearray()
         self._native_samples = 0
@@ -189,11 +151,6 @@ class Frontend:
         self._closed = True
         if self._resampler is not None:
             self._append(self._resampler.resample_chunk(np.empty((0, 2), np.float32), last=True))
-        if self._denoiser is not None and self._native_samples:
-            tail = self._denoiser.flush()
-            if not np.isfinite(tail).all():
-                raise RuntimeError("降噪尾块包含非有限采样")
-            self._recognition.extend(pcm16(tail))
         if len(self._reference) != len(self._recognition):
             raise RuntimeError("增强轨与原始轨的采样长度不一致")
         return self._frames(final=True)
@@ -202,12 +159,7 @@ class Frontend:
         if not len(tracks):
             return
         self._reference.extend(pcm16(tracks[:, 0]))
-        enhanced = np.ascontiguousarray(tracks[:, 1])
-        if self._denoiser is not None:
-            enhanced = self._denoiser.push(enhanced)
-        if not np.isfinite(enhanced).all():
-            raise RuntimeError("降噪结果包含非有限采样")
-        self._recognition.extend(pcm16(enhanced))
+        self._recognition.extend(pcm16(tracks[:, 1]))
 
     def _frames(self, *, final: bool) -> list[MonoFrame]:
         available = min(len(self._reference), len(self._recognition))

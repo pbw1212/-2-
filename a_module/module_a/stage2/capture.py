@@ -54,7 +54,7 @@ class CaptureFailure(OSError):
 
 
 @contextmanager
-def open_input(fmt: CaptureFormat, device: int | str | None, *, latency: str | None = None):
+def open_input(fmt: CaptureFormat, device: int | str | None):
     import sounddevice as sd
 
     try:
@@ -64,7 +64,6 @@ def open_input(fmt: CaptureFormat, device: int | str | None, *, latency: str | N
             channels=fmt.channels,
             dtype="int16",
             blocksize=fmt.block_samples,
-            latency=latency,
         ) as stream:
             yield stream
     except sd.PortAudioError as exc:

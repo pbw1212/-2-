@@ -4,9 +4,7 @@
 
 [第二阶段汇报支撑材料](第二阶段汇报材料/README.md)汇总分工、回放证据、老年语音评测和板端验收。
 
-[树莓派低延迟运行](树莓派低延迟.md)记录轻量模型的安装、整机命令和延迟复测方法。
-
-A 接收原生多通道采样，以实际阵列几何做 GCC-PHAT 来向估计与延时求和，可接流式 GTCRN。Zipformer 消费 16 kHz、单声道、16 位小端 PCM，按 20 ms 分包。A 使用旧 B 的判停策略控制本轮收尾。C 接收 ASR_FINAL，B 和 D 接收同一轮少处理音频与可选的增强轨。
+A 接收原生多通道采样，以实际阵列几何做 GCC-PHAT 来向估计与延时求和。树莓派日常运行用单路采集和原 X-ASR。Zipformer 消费 16 kHz、单声道、16 位小端 PCM，按 20 ms 分包。A 使用旧 B 的判停策略控制本轮收尾。C 接收 ASR_FINAL，B 和 D 接收同一轮少处理音频与可选的增强轨。
 
 ### 安装和回放
 
@@ -37,19 +35,11 @@ python -m a_module.module_a.stage2 --device "$CAPTURE_DEVICE" --rate "$CAPTURE_R
 {"channels":[0,1,2],"positions_m":[[0.04,0.0],[0.0,0.04],[-0.04,0.0]]}
 ```
 
-用 --locate 开定位，用 --beamform 开波束形成。固定站位对照可用 --fixed-angle 直接指定波束角度。--single-channel 使用选定基准麦克风，旁路阵列和 GTCRN。单路和开关组合均可使用同一份原始录音回放。
+用 --locate 开定位，用 --beamform 开波束形成。固定站位对照可用 --fixed-angle 直接指定波束角度。--single-channel 使用选定基准麦克风，旁路阵列处理。单路和开关组合均可使用同一份原始录音回放。
 
-### GTCRN、KWS 和判停配置
+### 唤醒与判停
 
-联网用 --stage2 准备 A 的 Zipformer，用 --stage2-frontend 同时准备可选的 GTCRN 和独立中文 KWS。下载器校验各项权重，并将前端模型放到 a_module/models/stage2。
-
-```text
-python a_module/fetch_models.py --stage2-frontend
-python -m a_module.module_a.stage2 --gtcrn a_module/models/stage2/gtcrn_simple.onnx replay a_module/examples/clinic/audio/test_02-01.wav --tail-ms 2000
-python -m a_module.module_a.stage2 --kws a_module/models/stage2/kws --keywords a_module/configs/stage2_wake_keywords.txt mic
-```
-
-默认待机用流式转写匹配「你好助手」。配置 --kws 和 --keywords 后使用独立关键词模型。台架试验可替换同词的音素表、触发阈值和增强组合。GTCRN 使用带 sherpa-onnx 元数据的流式 ONNX。模型来源见 [sherpa-onnx 中文 KWS 发布](https://k2-fsa.github.io/sherpa/onnx/kws/pretrained_models/index.html#sherpa-onnx-kws-zipformer-wenetspeech-3-3m-2024-01-01) 和 [GTCRN 官方实现](https://github.com/Xiaobin-Rong/gtcrn)。
+待机和业务转写共用原 X-ASR 中英流式 Zipformer INT8。默认唤醒词为「你好助手」。开麦前先预热识别器。
 
 判停通过 --endpoint 选择 fixed:900、adaptive_question 或 adaptive_text。默认题型初值为 open 1500 ms、targeted 和 yes_no 600 ms、题型缺失 900 ms。--endpoint-config 可读取与 b_module/config/endpoint.json 同结构的现场配置。要试更长的开放轮，需同时核对开放轮阈值和 limits.max_wait_ms。旧 demo_pause.wav 的可观测静音约 1.9 秒，默认开放轮会提前收尾。
 
@@ -70,18 +60,24 @@ python -m a_module.module_a.stage2 --kws a_module/models/stage2/kws --keywords a
 | evaluate 的类别 | 样本标注 | 输出 |
 | --- | --- | --- |
 | direction | angle_deg | 估计来向、角度误差、角度跳变 |
-| frontend | reference_text、key_phrases | 单路、延时求和及启用 GTCRN 时的可选组合。记录 CER、字段命中和前端耗时 |
-| wake | wake_present，可选 wake_end_ms | 转写匹配及独立 KWS 的命中、漏唤醒、误唤醒、负样本时长和流式触发延迟 |
+| frontend | reference_text、key_phrases | 单路和延时求和对照。记录 CER、字段命中和前端耗时 |
+| wake | wake_present，可选 wake_end_ms | 转写匹配的命中、漏唤醒、误唤醒、负样本时长和流式触发延迟 |
 | endpoint | speech_end_ms，静音填 null，加 question_type | 固定、题型分档与文本微调的提前截断、未触发、P50/P90 延迟和判停到最终转写耗时 |
 
 ```text
 python -m a_module.module_a.stage2 --array measured-array.json evaluate direction cases.json
-python -m a_module.module_a.stage2 --array measured-array.json --gtcrn a_module/models/stage2/gtcrn_simple.onnx evaluate frontend cases.json
-python -m a_module.module_a.stage2 --kws a_module/models/stage2/kws --keywords a_module/configs/stage2_wake_keywords.txt evaluate wake cases.json
+python -m a_module.module_a.stage2 --array measured-array.json evaluate frontend cases.json
+python -m a_module.module_a.stage2 evaluate wake cases.json
 python -m a_module.module_a.stage2 evaluate endpoint cases.json --tail-ms 2000
 ```
 
 以上对照输出逐样本与汇总 JSON。锁定开发集阈值后用按说话人分开的复测集。实机记录板型、系统、声卡、通道、模型和配置。E 联调时保留断网冷启动、真实问答、两轮连续、长停顿、短答、失败重试和静音记录。使用音频采样位置算端点延迟，用同机单调时钟算判停到最终转写。
+
+### 主线模型取舍
+
+树莓派 4B 上的 29 轮同机单线程回放中，轻量 Zipformer 将判停到出字中位数从 609 ms 降到 203 ms，关键字段同为 37/38。随后将同一批 4 段实麦唤醒词录音分别回放，原 X-ASR 唤醒 1 次，轻量模型和独立 KWS 均为 0 次。主线选用原 X-ASR。轻量版的桌面评测、试验代码与对照命令可从历史提交查阅。 [实验归档](https://github.com/pbw1212/-2-/tree/9bf7e0680256c8c84177d2b30bf523cd55d04b12/a_module)
+
+SeniorTalk 同批 285 段录音中，单路原模型 CER 为 24.60%，加入 GTCRN 后为 28.16%。主线采用单路原始音轨完成日常听写。 [降噪对照](第二阶段汇报材料/SeniorTalk评测说明.md)
 
 ## 第一阶段语音输入与声纹匹配
 

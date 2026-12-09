@@ -234,32 +234,33 @@ def test_native_resampling_flushes_exact_paired_tracks():
     assert front.finish() == []
 
 
-class OneBlockDelay:
-    def reset(self):
-        self.previous = np.empty(0, dtype=np.float32)
+class BufferedResampler:
+    def __init__(self):
+        self.pending = np.empty((0, 2), dtype=np.float32)
 
-    def push(self, current):
-        previous, self.previous = self.previous, current.copy()
-        return previous
+    def resample_chunk(self, tracks, last=False):
+        self.pending = np.concatenate((self.pending, tracks))
+        if not last and len(self.pending) < 1600:
+            return np.empty((0, 2), dtype=np.float32)
+        ready, self.pending = self.pending, np.empty((0, 2), dtype=np.float32)
+        return ready
 
-    def flush(self):
-        return self.previous
 
-
-def test_buffered_tail_already_accepted_at_decision_is_decoded_and_referenced(tmp_path):
+def test_buffered_tail_already_accepted_at_decision_is_decoded_and_referenced(tmp_path, monkeypatch):
+    monkeypatch.setattr("a_module.module_a.stage2.frontend.resampler", lambda *_: BufferedResampler())
     store = TurnAudioStore(tmp_path)
     try:
         config = deepcopy(paths.load_config())
         config["limits"]["no_speech_ms"] = 80
         app = Stage2A(
-            RecorderRecognizer(), StubWake(), denoiser=OneBlockDelay(),
+            RecorderRecognizer(), StubWake(),
             endpoint_config=config, audio_store=store,
         )
         session = app.begin_session()
         key = session, 1
         app.handle_event(turn_context(*key, "open"))
         app.handle_event(listen(*key))
-        records = feed(app, key, (SILENCE, 10))
+        records = feed(app, key, (SILENCE, 5))
         stop, = select(records, "TURN_STOP")
         final, = select(records, "ASR_FINAL")
         ready, = select(records, "TURN_AUDIO_READY")

@@ -23,10 +23,10 @@ from b_module import paths, protocol
 from .capture import (
     FRAME_MS, CaptureFailure, CaptureFormat, discard_pending, open_input, pcm16, read_input, wav_blocks,
 )
-from .frontend import ArrayConfig, FrontendConfig, Gtcrn
+from .frontend import ArrayConfig, FrontendConfig
 from .runtime import Stage2A
 from .turn_audio import TurnAudioStore
-from .wake import KeywordSpotterWake, TranscriptionWake
+from .wake import TranscriptionWake
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -41,14 +41,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--fixed-angle", type=float, help="波束固定转向角度")
     parser.add_argument("--direction-dbfs", type=float, default=-45.0)
     parser.add_argument("--direction-interval-ms", type=int, default=100)
-    parser.add_argument("--gtcrn", type=Path, help="带 sherpa-onnx 元数据的 GTCRN ONNX")
-    parser.add_argument("--single-channel", action="store_true", help="用选定声道旁路阵列处理和 GTCRN")
+    parser.add_argument("--single-channel", action="store_true", help="用选定声道旁路阵列处理")
     parser.add_argument("--asr-model", type=Path)
-    parser.add_argument("--asr-variant", choices=("x-asr", "compact"), default="x-asr")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--wake-word", default="你好助手")
-    parser.add_argument("--kws", type=Path, help="WenetSpeech INT8 KWS 权重目录")
-    parser.add_argument("--keywords", type=Path, help="对应 KWS 模型的音素词表文件")
     parser.add_argument("--vad-dbfs", type=float, default=-45.0)
     parser.add_argument("--endpoint", default="adaptive_question")
     parser.add_argument("--endpoint-config", type=Path)
@@ -346,8 +342,6 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.threads < 1 or not -120 <= args.vad_dbfs <= 0 or not args.wake_word.strip():
         parser.error("请核对线程数、VAD 阈值与唤醒词")
-    if bool(args.kws) != bool(args.keywords):
-        parser.error("独立 KWS 同时需要 --kws 和 --keywords")
     if args.command in ("replay", "evaluate") and not 0 <= args.tail_ms <= 60000:
         parser.error("补帧须在 0 到 60000 ms 之间")
     if args.command == "capture" and (not math.isfinite(args.seconds) or not 0.01 <= args.seconds <= 3600):
@@ -383,17 +377,16 @@ def main(argv: list[str] | None = None) -> int:
                 emit(capture(capture_format(args), device, args.output, args.seconds))
                 return 0
 
-            from ..asr import Zipformer, load_hotwords
+            from ..asr import DEFAULT_ASR_MODEL, Zipformer, load_hotwords
 
             front = frontend_config(args)
-            denoiser = Gtcrn(args.gtcrn, args.threads) if args.gtcrn and not args.single_channel else None
             recognizer = None
             if args.command != "evaluate" or args.kind != "direction":
-                recognizer = Zipformer(args.asr_model, threads=args.threads, variant=args.asr_variant)
+                recognizer = Zipformer(args.asr_model or DEFAULT_ASR_MODEL, threads=args.threads)
             if args.command == "evaluate":
                 from .evaluate import evaluate
 
-                emit(evaluate(args, front, denoiser, recognizer))
+                emit(evaluate(args, front, recognizer))
                 return 0
 
             wav = args.wavs[0] if args.command == "replay" else None
@@ -401,11 +394,12 @@ def main(argv: list[str] | None = None) -> int:
             scope = stack.enter_context(TemporaryDirectory(prefix="a-stage2-audio-"))
             store = TurnAudioStore(Path(scope), getattr(args, "audio_ttl_seconds", 60.0))
             stack.callback(store.close)
-            wake = (KeywordSpotterWake(args.kws, args.keywords, args.wake_word, args.threads)
-                    if args.kws else TranscriptionWake(recognizer, args.wake_word, args.vad_dbfs))
+            if args.command == "mic" or (args.command == "serve" and args.capture):
+                recognizer.warmup()
+            wake = TranscriptionWake(recognizer, args.wake_word, args.vad_dbfs)
             endpoint_cfg = paths.load_config(str(args.endpoint_config)) if args.endpoint_config else None
             app = Stage2A(
-                recognizer, wake, fmt, front, denoiser=denoiser, endpoint=args.endpoint,
+                recognizer, wake, fmt, front, endpoint=args.endpoint,
                 endpoint_config=endpoint_cfg, vad_dbfs=args.vad_dbfs,
                 hotwords=load_hotwords(args.hotwords) if args.hotwords else None, audio_store=store,
                 trace_ticks=args.trace_ticks,
