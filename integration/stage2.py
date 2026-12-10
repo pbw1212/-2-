@@ -22,10 +22,12 @@ from b_module.paths import load_config
 from c_module.dialog import DialogService
 from c_module.faq import add_faq_options
 from c_module.field_model import LocalFieldModel, add_intent_options, intent_model_options
+from c_module.phase3 import SIDE_EVENTS
+from c_module.service_model import add_service_options, service_options
 from e_module.audio_player import MockAudioPlayer, create_default_player
 from e_module.config import DEFAULT_FAST_GL_ITERS
 from e_module.e_service import EModuleService
-from e_module.handoff_store import HANDOFF_FIELD_KEYS, HandoffStore
+from e_module.handoff_store import HANDOFF_FIELD_KEYS, VALID_HANDOFF_SOURCES, HandoffStore
 from e_module.tts_backends import create_tts_engine
 
 
@@ -75,7 +77,7 @@ def _sync_c_summary_to_handoff(
         if not display:
             continue
         src = entry.get("source")
-        if src not in ("self_report", "confirmed_history"):
+        if src not in VALID_HANDOFF_SOURCES:
             src = "self_report"
         handoff_fields[key] = {"value": display, "source": src}
 
@@ -85,13 +87,11 @@ def _sync_c_summary_to_handoff(
         revision=int(c_summary["revision"]),
         fields=handoff_fields,
         unconfirmed_fields=unconfirmed,
-        shared=False,
+        shared=authorize,
         confirmed_reply_id=confirmed_reply_id,
         confirmed_turn_id=confirmed_turn_id,
         spoken_confirm_text=spoken_confirm_text,
     )
-    if authorize:
-        handoff_store.authorize_handoff(saved["summary_id"], saved["revision"])
     return handoff_store.read_handoff(saved["summary_id"])
 
 
@@ -107,6 +107,7 @@ class Stage2Coordinator:
         *,
         handoff_store: HandoffStore | None = None,
         auto_share_handoff: bool = False,
+        side_channels=None,
         on_wake_announce=None,
         status_out=None,
     ):
@@ -116,30 +117,37 @@ class Stage2Coordinator:
         self.emit = emit
         self.handoff_store = handoff_store
         self.auto_share_handoff = auto_share_handoff
+        self.side_channels = side_channels
         self.on_wake_announce = on_wake_announce
         self.status_out = status_out
         self.session_id = None
-        self._saved_reply_meta: tuple[str, int, str] | None = None
         self.handoff_result: dict | None = None
+        if dialogue.phase3 and handoff_store:
+            if auto_share_handoff:
+                raise ValueError("第三阶段需要患者在会话中单独授权")
+            dialogue.phase3.publish_handoff = self._publish_handoff
 
     def _status(self, message: str) -> None:
         if self.status_out is not None:
             print(message, file=self.status_out, flush=True)
 
-    def _sync_handoff_if_saved(self) -> None:
-        if self.handoff_store is None or self.session_id is None or self.handoff_result is not None:
+    def _publish_handoff(self, session_id, authorize):
+        if self.handoff_store is None or session_id != self.session_id:
             return
-        c_summary = self.dialogue.store.get(self.session_id)
+        c_summary = self.dialogue.store.get(session_id)
         if not c_summary:
             return
-        reply_id, turn_id, spoken = self._saved_reply_meta or (None, None, None)
+        confirmation = self.dialogue.store.confirmation(session_id) or {}
+        if (self.dialogue.phase3 and authorize
+                and (confirmation.get("consent") != 1 or confirmation.get("revision") != c_summary["revision"])):
+            raise ValueError("医生端授权必须绑定 C 已保存且获同意的版本")
         self.handoff_result = _sync_c_summary_to_handoff(
             self.handoff_store,
             c_summary,
-            authorize=self.auto_share_handoff,
-            confirmed_reply_id=reply_id,
-            confirmed_turn_id=turn_id,
-            spoken_confirm_text=spoken,
+            authorize=authorize,
+            confirmed_reply_id=confirmation.get("reply_id"),
+            confirmed_turn_id=confirmation.get("reply_turn"),
+            spoken_confirm_text=confirmation.get("spoken_text"),
         )
         self.emit({"type": "handoff", **self.handoff_result})
         self._status(
@@ -150,7 +158,6 @@ class Stage2Coordinator:
     def start(self):
         """Start a supervised file replay without requiring a separate wake recording."""
         self.session_id = self.audio.begin_session()
-        self._saved_reply_meta = None
         self.handoff_result = None
         self.route(self.dialogue.start_session(self.session_id))
 
@@ -159,13 +166,17 @@ class Stage2Coordinator:
         return self.session_id is not None and self.dialogue.is_closed(self.session_id)
 
     def route(self, events):
+        if self.side_channels:
+            self.side_channels.poll()
         pending = deque(events)
         while pending:
             event = pending.popleft()
+            if event.get("event") == "TURN_AUDIO_READY" and self.side_channels:
+                self._emit_audio_ready(event)
+                continue
             self.emit(event)
             if event.get("type") == "wake":
                 self.session_id = event["session_id"]
-                self._saved_reply_meta = None
                 self.handoff_result = None
                 wake_word = event.get("keyword") or event.get("word", "")
                 self._status(f"[唤醒] 已识别唤醒词「{wake_word}」，准备开始预问诊…")
@@ -190,16 +201,22 @@ class Stage2Coordinator:
                     self._status(f"[您说] {text}")
                 elif payload.get("status") == "no_input":
                     self._status("[提示] 刚刚未检测到有效语音，请再说一次…")
+                if self.side_channels:
+                    ready = next((item for item in pending if item.get("event") == "TURN_AUDIO_READY"
+                                  and (item["session_id"], item["turn_id"]) ==
+                                  (event["session_id"], event["turn_id"])), None)
+                    if ready:
+                        pending.remove(ready)
+                        self._emit_audio_ready(ready)
+                    for result in self.side_channels.collect(event, ready):
+                        self.emit(result)
+                        self.dialogue.handle(result)
                 pending.extend(self.dialogue.handle(event))
+            elif name in SIDE_EVENTS:
+                self.dialogue.handle(event)
             elif name == "REPLY_REQUEST":
                 payload = event.get("payload") or {}
                 reply_text = (payload.get("reply_text") or "").strip()
-                if payload.get("action") == "saved":
-                    self._saved_reply_meta = (
-                        str(payload.get("reply_id", "")),
-                        int(event.get("turn_id", 0)),
-                        reply_text,
-                    )
                 self._status(f"[助手] {reply_text}")
                 result, premature_gate = self.playback.handle_reply_request(event)
                 if result is None or premature_gate is not None:
@@ -208,8 +225,15 @@ class Stage2Coordinator:
             elif name == "PLAYBACK_RESULT":
                 pending.extend(self.dialogue.handle(event))
                 if self.is_closed:
-                    self._sync_handoff_if_saved()
+                    if not self.dialogue.phase3 and self.handoff_result is None:
+                        self._publish_handoff(self.session_id, self.auto_share_handoff)
                     self.audio.end_session(self.session_id)
+
+    def _emit_audio_ready(self, event):
+        public = {key: value for key, value in event["payload"].items()
+                  if key not in ("audio_ref", "enhanced_audio_ref")}
+        self.emit({"type": "turn_audio_ready", "session_id": event["session_id"],
+                   "turn_id": event["turn_id"], "payload": public})
 
     def replay_turn(self, wav, tail_ms):
         key = self.audio.active_turn
@@ -312,6 +336,7 @@ def main(argv=None):
     parser.add_argument("--model-port", type=int)
     add_faq_options(parser)
     add_intent_options(parser)
+    add_service_options(parser)
     parser.add_argument(
         "--tts",
         choices=("real", "tacotron2", "matcha_vocos", "vits_aishell3", "mock"),
@@ -324,6 +349,17 @@ def main(argv=None):
     parser.add_argument("--speaking-style", default="field_protected")
     parser.add_argument("--handoff-db", type=Path, help="optional SQLite path for doctor-view HandoffStore sync")
     parser.add_argument("--share-handoff", action="store_true", help="authorize saved summary for doctor view")
+    parser.add_argument("--phase3", action="store_true", help="enable profiles, B/D side channels and patient consent")
+    parser.add_argument("--without-profiles", action="store_true", help="disable archives and preferences for comparison")
+    parser.add_argument("--profiles", type=Path, help="optional local simulated profile catalogue")
+    parser.add_argument("--visit-options", type=Path, help="optional local simulated visit options")
+    parser.add_argument("--side-wait-ms", type=int, default=150, help="maximum time after ASR_FINAL for B and D")
+    parser.add_argument("--b-flow-config", type=Path)
+    parser.add_argument("--b-flow-backend", choices=("energy", "silero"), default="energy")
+    parser.add_argument("--b-emotion", choices=("none", "sensevoice", "emotion2vec"), default="none")
+    parser.add_argument("--speaker-config", type=Path, help="D speaker configuration")
+    parser.add_argument("--speaker-templates", type=Path, help="local templates enrolled using the D CLI")
+    parser.add_argument("--acoustic-config", type=Path, help="D acoustic-event configuration")
     parser.add_argument("--wake-prompt", default="我在，请说。", help="spoken ack after wake (empty disables)")
     parser.add_argument("--no-status-hints", action="store_true", help="suppress Chinese progress hints on stderr")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -344,6 +380,10 @@ def main(argv=None):
         parser.error("--seconds must be between 0 and 3600")
     if args.require_audio and (args.tts == "mock" or args.player != "auto"):
         parser.error("--require-audio requires a real TTS backend and --player auto")
+    if args.phase3 and args.share_handoff:
+        parser.error("--phase3 asks the patient for consent and cannot use --share-handoff")
+    if args.without_profiles and not args.phase3:
+        parser.error("--without-profiles requires --phase3")
 
     try:
         endpoint_config = load_config(str(args.endpoint_config)) if args.endpoint_config else None
@@ -369,7 +409,10 @@ def main(argv=None):
                 fallback_extractor=model.fallback if model else None,
                 retriever=args.retriever, segmenter=args.segmenter,
                 pkuseg_model=args.pkuseg_model, pinyin_assist=args.pinyin_assist,
+                phase3=args.phase3, profile_features=not args.without_profiles,
+                profiles_path=args.profiles, visit_options_path=args.visit_options,
                 **intent_model_options(args, emit),
+                **service_options(args, emit),
             ))
             stream_ref = [None]
             if args.command == "wav":
@@ -382,25 +425,36 @@ def main(argv=None):
             status_out = None if args.no_status_hints else sys.stderr
             if stream_ref is not None and args.command == "mic" and status_out is not None:
                 print("[加载] 正在初始化本地语音识别与离线语音合成模型…", file=status_out, flush=True)
-            handoff_store = HandoffStore(args.handoff_db) if args.handoff_db else None
+            handoff_path = args.handoff_db or (args.work_dir / "handoff.sqlite3" if args.phase3 else None)
+            handoff_store = HandoffStore(handoff_path) if handoff_path else None
             if handoff_store is not None:
                 stack.callback(handoff_store.close)
+            side_channels = None
+            if args.phase3:
+                from .side_channels import TurnSideChannels
+
+                side_channels = TurnSideChannels.from_args(args, emit)
+                stack.callback(side_channels.close)
             playback = make_playback(
                 args,
                 (lambda _: discard_pending(stream_ref[0]) if stream_ref[0] is not None else None) if args.command != "wav" else None,
             )
-            wake_announcer = _prepare_wake_announcer(playback, args.wake_prompt, args.work_dir, status_out)
+            wake_announcer = None
+            if not (dialogue.phase3 and dialogue.phase3.services):
+                wake_announcer = _prepare_wake_announcer(playback, args.wake_prompt, args.work_dir, status_out)
             recognizer = Zipformer(args.asr_model or DEFAULT_ASR_MODEL, threads=asr_threads)
             if args.command == "mic":
                 recognizer.warmup()
             front = FrontendConfig(reference_channel=args.reference_channel, array=ArrayConfig.read(args.array) if args.array else None,
                                    locate=args.array is not None, beamform=args.array is not None)
             audio = Stage2A(recognizer, _AliasTranscriptionWake(recognizer, args.wake_word, args.vad_dbfs), fmt, front,
-                            endpoint=args.endpoint, endpoint_config=endpoint_config, vad_dbfs=args.vad_dbfs)
+                            endpoint=args.endpoint, endpoint_config=endpoint_config, vad_dbfs=args.vad_dbfs,
+                            audio_store=side_channels.audio_store if side_channels else None)
             coordinator = Stage2Coordinator(
                 audio, dialogue, playback, emit,
                 handoff_store=handoff_store,
                 auto_share_handoff=args.share_handoff,
+                side_channels=side_channels,
                 on_wake_announce=wake_announcer,
                 status_out=status_out,
             )
@@ -415,6 +469,12 @@ def main(argv=None):
                   "asr_threads": asr_threads, "asr_model_id": MODEL_ID,
                   "asr_final_padding_ms": FINAL_PADDING_MS,
                   "capture_latency_ms": round(stream.latency * 1000, 2) if stream is not None else None,
+                  "phase3": args.phase3,
+                  "profile_features": args.phase3 and not args.without_profiles,
+                  "unified_services": bool(dialogue.phase3 and dialogue.phase3.services),
+                  "side_wait_ms": args.side_wait_ms if side_channels else None,
+                  "b_flow_backend": args.b_flow_backend if side_channels else None,
+                  "b_emotion": args.b_emotion if side_channels else None,
                   "rate": fmt.sample_rate, "channels": fmt.channels})
 
             if stream is None:

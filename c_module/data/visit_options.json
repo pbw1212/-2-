@@ -1,0 +1,9 @@
+[
+  {"department": "rehab", "doctor": "d_rehab_zhang", "weekday": "二", "period": "上午", "elevator": false},
+  {"department": "rehab", "doctor": "d_rehab_li", "weekday": "五", "period": "下午", "elevator": true},
+  {"department": "rehab", "doctor": "d_rehab_zhang", "weekday": "四", "period": "上午", "elevator": true},
+  {"department": "ortho", "doctor": "d_ortho_wang", "weekday": "二", "period": "上午", "elevator": true},
+  {"department": "ortho", "doctor": "d_ortho_wang", "weekday": "五", "period": "上午", "elevator": true},
+  {"department": "cardio", "doctor": "d_cardio_chen", "weekday": "二", "period": "下午", "elevator": true},
+  {"department": "cardio", "doctor": "d_cardio_chen", "weekday": "四", "period": "下午", "elevator": true}
+]

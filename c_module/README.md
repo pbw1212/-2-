@@ -1,5 +1,58 @@
 # C 模块 · 离线问答与多轮预问诊
 
+## 第三阶段
+
+### 统一服务入口
+
+使用 `--phase3` 时，唤醒后先播完四项服务菜单，再开始识别第一轮。可以直接问「去哪儿签到」，也可以说「用药咨询」「继续上次复诊」「开始预问诊」或「我想挂骨科」。当前服务内的短答沿用该服务的上下文。「我是来看病的」会追问是继续上次复诊还是这次挂号。
+
+- **流程咨询**。按本地 FAQ 检索。高分且领先明显时读库内答案，有短版时优先用短版。分差较小时模型只可选择候选条目和已有话术。模型超时、放弃或库外问题走澄清或人工咨询。
+- **查用药记录**。姓名或声纹候选需经本人确认后才查询，播报上次已确认的自述记录。涉及本次如何用药，由医生或药师答复。
+- **继续上次复诊**。确认本人后读取上次医生与摘要，询问这次的变化。明确说「症状和上次一样」可沿用曾确认的症状，本次持续时间与用药重新核对。
+- **预问诊或挂号**。已选科室直接走登记。科室未知时先记录主要不适等信息，再按 `data/triage_rules.json` 给出模拟科室候选。用户选择后继续填写并确认预约。无法覆盖的情况引导人工导诊。可用 `--triage-rules` 更换模拟规则。实际导诊需使用医院审核的规则。 [门诊人工分诊示例](https://qsy.jinan.gov.cn/colqsy11500/art/2025/art_qsy11500_qsy70698.html)
+
+启动本地 `llama-server` 后，将端口传给 `--service-model-port`。只在无法用规则确定服务或 FAQ 候选接近时调用。可用 `--service-model-timeout` 调整等待时间。离线模型服务未配置、未启动或超时时，菜单和各项服务仍可用。旧版无需菜单的启动方式为 `--phase3 --legacy-entry`。
+
+```bash
+python -B -m integration.stage2 --phase3 --service-model-port 8080 \
+  --work-dir integration/runtime/services --log services.jsonl wav turn1.wav turn2.wav
+```
+
+### 档案、旁路和患者授权
+
+第三阶段通过 `--phase3` 启用，沿用第二阶段的 FAQ、改口和确认流程。可以口头说「我是王秀英」或「使用档案」。D 的匹配结果只用于提出候选。患者确认后才能读取该档案的上次医生、用药或摘要。「退出档案」可转回匿名。持续换人时从新档案重新开始草稿。
+
+用「记住以后周二不方便，最好是李医生」保存偏好，用「查看我的偏好」「修改偏好，以后最好周四」「清除医生偏好」查询和更新。用「推荐康复科复诊选项」查看过滤和排序后的模拟选项。临时说「这次只有周二有空」覆盖本次选择里的星期限制。可用 `--without-profiles` 对照匿名流程。配置用 `--profiles` 和 `--visit-options` 指定，默认复用已有模拟档案和本模块的 `data/visit_options.json`。
+
+确认复述后先保存摘要，再单独询问是否允许医生查看。只有患者同意才共享对应版本。授权前修改会重新复述和询问，使用本次成功播放的回复 ID。若只同意保存，医生端不会显示摘要字段。
+
+```powershell
+python -B -m c_module.phase2 --phase3 --reference-date 2026-12-09 demo --inject-playback-failure
+python -B -m c_module.evaluate_phase3 --out ./phase3-comparison.json
+python -B -m unittest discover -s c_module/tests -v
+```
+
+整机运行时，A 给 B、D 提供本轮临时音频。B 的语流提示可拆开用药问句或缩短重述。D 报告的咳嗽、清嗓需要患者确认归属才会进入摘要。默认等待旁路至多 150 毫秒，模型异常、超时或迟到时继续本轮。运行日志用 `side_channel` 记录结果与等待时间，音频引用由总装回收。
+
+```bash
+python -B -m integration.stage2 --phase3 --work-dir integration/runtime/phase3 \
+  --tts matcha_vocos --require-audio --log phase3-board.jsonl mic --rate 16000 --channels 1
+python -B -m e_module.doctor_summary_app --db integration/runtime/phase3/handoff.sqlite3
+```
+
+可用 `wav` 子命令复放同规格的录音，默认用模拟播放器。按设备配置播放与采集参数。用 D 的 `speaker-init` 在本机注册模拟声纹，再把模板路径交给 `--speaker-templates`。没有模板时仍可口头验证身份。B 的情感后端用 `--b-emotion` 选择，权重和配置由 `--b-flow-config` 预先指向本地。D 的 CAM++ 与 YAMNet 可用 `--speaker-config` 与 `--acoustic-config` 切换。第三阶段入口根据患者本轮回答授权交接，启动参数无需预先授予共享。
+
+### 第三阶段验收
+
+双档案用相同的模拟话术对照。启用档案时两案合计补问 2 次，关闭时为 4 次。两案都验证了本轮明确要求覆盖旧偏好，且各自的用药来源正确。逐轮结果见 [双用户档案对照](results/phase3_profile_comparison.json)。
+
+```text
+python -B -m pytest c_module/tests integration/tests -q
+python -B -m c_module.evaluate_phase3 --out phase3-profile-comparison.json
+```
+
+板端使用 `--phase3` 并为每次实录指定独立日志。检查唤醒菜单的成功回执早于首轮开麦，确认身份前没有播报历史记录，用户同意之前医生端没有可见摘要，授权后页面显示与 C 相同的摘要编号和版本。树莓派断网下的 A–E 最终整机记录及两款 Q4_0 小模型的同口径板端对照待实机补齐。
+
 ## 第二阶段
 
 整机入口接收 A 的 `ASR_FINAL` 和 E 的 `PLAYBACK_RESULT`，返回协议 v1 的 `REPLY_REQUEST` 和 `TURN_CONTEXT`。流程问答沿用本地 FAQ，预问诊支持补问、插问接回、局部更正、复述确认、取消和 SQLite 保存。模拟预约复用 `d_module/02_D源代码` 的多轮状态机和登记库。阶段二演示使用模拟信息和匿名会话。

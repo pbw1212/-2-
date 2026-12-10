@@ -137,7 +137,8 @@ def _build_html_page() -> str:
     const FIELD_LABELS = {labels_json};
     const SOURCE_LABELS = {{
       "self_report": "本次自述",
-      "confirmed_history": "已确认既往史"
+      "confirmed_history": "已确认既往史",
+      "confirmed_acoustic": "本人核实的声音"
     }};
 
     let selectedId = "";

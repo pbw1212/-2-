@@ -1,9 +1,7 @@
 """Stage-two dialogue service for FAQ, anonymous pre-visit and mock booking."""
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from datetime import date
-import json
-from pathlib import Path
 import re
 import sqlite3
 from uuid import uuid4
@@ -11,7 +9,10 @@ from uuid import uuid4
 from .field_model import INTENT_MODES, INTENT_ROUTES
 from .nlu import AFFIRMATION, DIRECT_BOOK_REQUEST, NEGATION, CModule, make_event, normalize
 from .previsit import LABELS, MEMORY_GAP, PROMPTS, FieldValue, extract_fields
+from .phase3 import Phase3Dialogue, ProfileSession, SIDE_EVENTS
 from .registration import Registration
+from .services import MENU
+from .summary_store import Confirmation, SummaryStore
 
 
 PREVISIT_FOLLOWUPS = ("duration", "current_medication")
@@ -21,47 +22,6 @@ EXPLICIT_QUESTION = re.compile(
     r"(?:还要|还得|需要|得)(?:再|继续)?(?:吃|用|服)?(?:多久|多长时间|几天)"
 )
 MEMORY_CUE = re.compile(MEMORY_GAP)
-
-
-class SummaryStore:
-    def __init__(self, path):
-        if str(path) != ":memory:":
-            Path(path).resolve().parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(path)
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute(
-            "CREATE TABLE IF NOT EXISTS previsit_summaries ("
-            "session_id TEXT PRIMARY KEY, summary_id TEXT UNIQUE NOT NULL, "
-            "revision INTEGER NOT NULL, fields_json TEXT NOT NULL)"
-        )
-
-    def save(self, session_id, revision, fields):
-        encoded = json.dumps({key: asdict(value) for key, value in fields.items()}, ensure_ascii=False, sort_keys=True)
-        with self.conn:
-            self.conn.execute(
-                "INSERT INTO previsit_summaries VALUES (?, ?, ?, ?) "
-                "ON CONFLICT(session_id) DO NOTHING",
-                (session_id, "previsit-" + uuid4().hex[:12], revision, encoded),
-            )
-            row = self.conn.execute(
-                "SELECT summary_id, revision, fields_json FROM previsit_summaries WHERE session_id = ?", (session_id,),
-            ).fetchone()
-            if row["revision"] != revision or row["fields_json"] != encoded:
-                raise sqlite3.IntegrityError("a different summary was already saved for this session")
-            return row["summary_id"]
-
-    def get(self, session_id):
-        row = self.conn.execute("SELECT * FROM previsit_summaries WHERE session_id = ?", (session_id,)).fetchone()
-        if row is None:
-            return None
-        stored = dict(row)
-        stored["fields"] = json.loads(stored.pop("fields_json"))
-        stored["unconfirmed_fields"] = [
-            name for name in LABELS if (
-                name not in stored["fields"] or stored["fields"][name]["status"] in ("unknown", "skipped")
-            )
-        ]
-        return stored
 
 
 @dataclass
@@ -79,10 +39,11 @@ class Session:
     mode: str = "idle"
     fields: dict[str, FieldValue] = field(default_factory=dict)
     revision: int = 0
-    confirmation_revision: int | None = None
+    confirmation: Confirmation | None = None
     pending: Pending | None = None
     reprompts: int = 0
     closed: bool = False
+    phase3: ProfileSession | None = None
 
 
 class DialogService:
@@ -93,11 +54,15 @@ class DialogService:
         retriever="tfidf", segmenter="builtin", fallback_extractor=None,
         pkuseg_model=None, pinyin_assist=False,
         intent_classifier=None, intent_mode="shadow", intent_observer=None,
+        phase3=False, profile_features=True, profiles_path=None, visit_options_path=None,
+        unified_services=False, service_model=None, triage_rules_path=None, service_observer=None,
     ):
         if type(max_retries) is not int or max_retries < 0:
             raise ValueError("max_retries must be a nonnegative integer")
         if intent_mode not in INTENT_MODES or (intent_mode == "assist" and intent_classifier is None):
             raise ValueError("invalid intent mode or missing intent classifier")
+        if unified_services and not phase3:
+            raise ValueError("unified services require the third-stage dialogue")
         self.db_path = db_path
         self.reference_date = date.fromisoformat(reference_date).isoformat() if reference_date else date.today().isoformat()
         self.max_retries = max_retries
@@ -110,6 +75,15 @@ class DialogService:
         self.intent_mode = intent_mode
         self.intent_observer = intent_observer
         self.store = SummaryStore(db_path)
+        try:
+            self.phase3 = Phase3Dialogue(
+                self, profiles=profiles_path, options=visit_options_path, profile_features=profile_features,
+                unified_services=unified_services, service_model=service_model, triage_rules_path=triage_rules_path,
+                service_observer=service_observer,
+            ) if phase3 else None
+        except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
+            self.store.conn.close()
+            raise
         self.sessions: dict[str, Session] = {}
         self.registration: Registration | None = None
 
@@ -126,8 +100,12 @@ class DialogService:
             raise ValueError("session_id must be a nonempty string")
         if session_id in self.sessions or self.store.get(session_id) is not None:
             return []
-        context = self._context(session_id, 1, "idle", "open")
-        self.sessions[session_id] = Session(context)
+        opening = self.phase3 and self.phase3.services
+        context = self._context(session_id, 0 if opening else 1, "idle", "open")
+        state = Session(context, phase3=self.phase3.new_session() if self.phase3 else None)
+        self.sessions[session_id] = state
+        if opening:
+            return self._reply(state, MENU, "service_menu")
         return [context]
 
     def is_closed(self, session_id):
@@ -135,12 +113,16 @@ class DialogService:
         return state is not None and state.closed
 
     def handle(self, event):
-        if not isinstance(event, dict) or event.get("event") not in ("ASR_FINAL", "PLAYBACK_RESULT"):
+        if not isinstance(event, dict):
+            return []
+        name = event.get("event")
+        if name not in ("ASR_FINAL", "PLAYBACK_RESULT") and not (self.phase3 and name in SIDE_EVENTS):
             return []
         session_id, turn, payload = event.get("session_id"), event.get("turn_id"), event.get("payload")
         if (
             type(event.get("schema_version")) is not int or event["schema_version"] != 1
-            or not isinstance(session_id, str) or type(turn) is not int or turn < 1
+            or not isinstance(session_id, str) or type(turn) is not int or turn < 0
+            or (turn == 0 and name != "PLAYBACK_RESULT")
             or not isinstance(payload, dict) or type(event.get("emitted_mono_ms")) is not int
             or event["emitted_mono_ms"] < 0
         ):
@@ -148,13 +130,19 @@ class DialogService:
         state = self.sessions.get(session_id)
         if state is None or state.closed or turn != state.context["turn_id"]:
             return []
-        if event["event"] == "PLAYBACK_RESULT":
+        if name == "PLAYBACK_RESULT":
             return self._on_playback(state, event)
+        if name in SIDE_EVENTS:
+            if state.pending is None:
+                self.phase3.accept_side_result(state, name, payload)
+            return []
         if state.pending is not None or payload.get("status") not in ("ok", "no_input", "error"):
             return []
         if payload["status"] == "ok" and not isinstance(payload.get("final_text"), str):
             return []
         result = self.nlu.process(event, state.context)["payload"]
+        if self.phase3:
+            return self.phase3.handle_turn(state, payload, result)
         return self._on_text(state, payload, result)
 
     def _on_playback(self, state, event):
@@ -166,7 +154,12 @@ class DialogService:
             if pending.legacy_reply_id is not None:
                 self.registration.acknowledge(event, pending.legacy_reply_id)
             state.pending = None
-            state.confirmation_revision = pending.confirmation_revision
+            state.confirmation = None
+            if pending.confirmation_revision is not None:
+                state.confirmation = Confirmation(
+                    pending.confirmation_revision, payload["reply_id"], event["turn_id"],
+                    pending.next_context["turn_id"], pending.reply["payload"]["reply_text"],
+                )
             if pending.next_context is None:
                 self._close(state)
                 return []
@@ -199,22 +192,28 @@ class DialogService:
             updates = extract_fields(text, expected)
             intent = self._previsit_faq_route(state, text, clean, expected, updates.get(expected))
         if intent == "faq":
+            if self.phase3 and self.phase3.services:
+                return self.phase3.services.faq(state, text, nlu)
             answer = nlu.get("answer_text") or "这个问题不在本地流程问答库，请向现场工作人员咨询。"
             if state.mode == "previsit":
                 return self._advance(state, prefix=answer + "我们继续刚才的记录。", faq=True)
             return self._reply(state, answer, "faq_answer")
 
         if state.context["payload"]["dialog_phase"] == "confirming":
-            if AFFIRMATION.fullmatch(clean) and state.confirmation_revision == state.revision:
+            if (AFFIRMATION.fullmatch(clean) and state.confirmation
+                    and state.confirmation.revision == state.revision
+                    and state.confirmation.answer_turn == state.context["turn_id"]):
                 return self._save(state)
             if NEGATION.fullmatch(clean):
-                state.confirmation_revision = None
+                state.confirmation = None
                 return self._reply(state, "好的，您想更正哪一项？", "ask_correction", phase="collecting")
 
         if intent == "clarify":
             return self._reprompt(state, intent_conflict=True)
         if updates is None:
             updates = extract_fields(text, expected)
+        if self.phase3:
+            updates = self.phase3.medication_updates(state, text, expected, updates)
         if state.mode == "idle" and intent == "book" and (not updates or DIRECT_BOOK_REQUEST.match(clean)):
             return self._registration_turn(state, nlu, text, expected)
         if not updates and text and state.mode == "previsit" and self.fallback_extractor:
@@ -222,10 +221,7 @@ class DialogService:
         if updates:
             state.mode = "previsit"
             state.reprompts = 0
-            if any(state.fields.get(name) != value for name, value in updates.items()):
-                state.fields.update(updates)
-                state.revision += 1
-                state.confirmation_revision = None
+            self._update_fields(state, updates)
             return self._advance(state)
         if state.mode == "idle" and clean in ("开始预问诊", "我要预问诊", "我想预问诊", "我要记录不舒服"):
             state.mode = "previsit"
@@ -271,15 +267,22 @@ class DialogService:
             return self._advance(state, prefix="我没听清。")
         return self._reply(state, "请说明这次哪里不舒服，或直接问复诊流程。", "reprompt")
 
-    def _registration_turn(self, state, payload, text, expected):
+    def _registration(self):
         if self.registration is None:
-            self.registration = Registration(self.db_path, self.reference_date)
-        state.mode = "registration"
+            profiles = self.phase3.catalog.profiles.values() if self.phase3 else ()
+            self.registration = Registration(self.db_path, self.reference_date, profiles=profiles)
+        return self.registration
+
+    def _registration_turn(self, state, payload, text, expected):
         context = state.context
+        registration = self._registration()
+        if state.mode != "registration" and state.phase3 and state.phase3.profile_id:
+            registration.bind_confirmed_profile(context["session_id"], context["turn_id"], state.phase3.profile_id)
+        state.mode = "registration"
         event = make_event(
             "NLU_RESULT", context["session_id"], context["turn_id"], payload,
         )
-        events = self.registration.handle_nlu(event, text, expected)
+        events = registration.handle_nlu(event, text, expected)
         reply = next(item for item in events if item["event"] == "REPLY_REQUEST")
         reply["payload"]["cacheable"] = False
         next_context = next((item for item in events if item["event"] == "TURN_CONTEXT"), None)
@@ -287,11 +290,16 @@ class DialogService:
         return [reply]
 
     def _advance(self, state, *, prefix="", faq=False):
-        for name, prompt in PROMPTS.items():
+        prompts = self.phase3.prompts(state) if self.phase3 else PROMPTS
+        for name, prompt in prompts.items():
             if name not in state.fields:
                 action = "faq_resume_ask" if faq else "ask_slot"
                 return self._reply(state, prefix + prompt, action, phase="collecting", expected=name)
-        if not any(value.status == "reported" for value in state.fields.values()):
+        if self.phase3 and self.phase3.services:
+            proposal = self.phase3.services.draft_ready(state, prefix)
+            if proposal is not None:
+                return proposal
+        if not any(value.status == "reported" for name, value in state.fields.items() if name != "acoustic_events"):
             return self._reply(state, "目前没有核对好的记录，这次先结束。", "end_without_summary", end=True)
         parts = []
         for name, value in state.fields.items():
@@ -301,6 +309,8 @@ class DialogService:
                 spoken = value.raw
             else:
                 spoken = "未确认"
+            if value.source == "confirmed_history":
+                spoken = "沿用上次确认的" + spoken
             parts.append(f"{LABELS[name]}：{spoken}")
         action = "faq_resume_confirm" if faq else "restate_confirm"
         return self._reply(
@@ -309,11 +319,24 @@ class DialogService:
         )
 
     def _save(self, state):
+        session_id = state.context["session_id"]
         try:
-            self.store.save(state.context["session_id"], state.revision, state.fields)
+            self.store.save(
+                session_id, state.revision, state.fields, confirmation=state.confirmation,
+                profile_id=state.phase3.profile_id if self.phase3 else None, allow_update=bool(self.phase3),
+            )
         except sqlite3.Error:
             return self._advance(state, prefix="刚才没有保存成功。请再核对一次。")
+        if self.phase3:
+            return self.phase3.offer_handoff(state)
         return self._reply(state, "这次预问诊记录已在本机保存。", "saved", end=True)
+
+    @staticmethod
+    def _update_fields(state, updates):
+        if any(state.fields.get(name) != value for name, value in updates.items()):
+            state.fields.update(updates)
+            state.revision += 1
+            state.confirmation = None
 
     def _context(self, session_id, turn, phase, question_type, expected=None, revision=0):
         return make_event("TURN_CONTEXT", session_id, turn, {
@@ -327,6 +350,10 @@ class DialogService:
         reply = make_event("REPLY_REQUEST", session_id, turn, {
             "reply_id": uuid4().hex, "reply_text": text, "action": action, "cacheable": False,
         })
+        if self.phase3:
+            hints = self.phase3.speech_hints(state, text, confirmation_revision)
+            if hints:
+                reply["payload"]["speech_hints"] = hints
         question_type = "yes_no" if phase == "confirming" else "targeted" if expected else "open"
         next_context = None if end else self._context(session_id, turn + 1, phase, question_type, expected, state.revision)
         state.pending = Pending(reply, next_context, confirmation_revision)
@@ -337,4 +364,5 @@ class DialogService:
         state.closed = True
         state.pending = None
         state.fields.clear()
-        state.confirmation_revision = None
+        state.confirmation = None
+        state.phase3 = None

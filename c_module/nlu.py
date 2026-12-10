@@ -170,6 +170,13 @@ class CModule:
                 slots[field] = slot_value(raw_phrase(matches), values)
         return slots
 
+    def appointment_slots(self, text, reference_date):
+        """Extract explicit booking fields when the dialogue already selected booking."""
+        cleaned, positions = normalize(text)
+        correction = CORRECTION.search(cleaned) or RESTATEMENT.match(cleaned)
+        offset = correction.end() if correction else 0
+        return self._extract_slots(cleaned[offset:], offset, text, positions, date.fromisoformat(reference_date))
+
     def process(self, asr_final, turn_context=None, *, diagnostics=None):
         """处理单轮事件。可传入字典收集 FAQ 排名，用于本地回放日志。"""
         session_id = asr_final["session_id"]

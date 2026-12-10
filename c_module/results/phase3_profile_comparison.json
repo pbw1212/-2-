@@ -1,0 +1,202 @@
+{
+  "summary": {
+    "on": {
+      "cases": 2,
+      "follow_ups": 2,
+      "repeated_questions": 0,
+      "correct_medication": 2,
+      "correct_source": 2,
+      "preference_changes_option": 2,
+      "current_override_correct": 2
+    },
+    "off": {
+      "cases": 2,
+      "follow_ups": 4,
+      "repeated_questions": 2,
+      "correct_medication": 2,
+      "correct_source": 2,
+      "preference_changes_option": 0,
+      "current_override_correct": 2
+    }
+  },
+  "rows": [
+    {
+      "profile": 1,
+      "enabled": true,
+      "follow_ups": 1,
+      "repeated_questions": 0,
+      "correct_medication": true,
+      "correct_source": true,
+      "preference_changes_option": true,
+      "current_override_correct": true,
+      "replies": [
+        {
+          "text": "我是王秀英",
+          "action": "ask_identity",
+          "reply": "您确认使用王秀英的模拟档案吗？"
+        },
+        {
+          "text": "是我",
+          "action": "profile_or_preference",
+          "reply": "档案已确认。"
+        },
+        {
+          "text": "推荐康复科复诊选项",
+          "action": "visit_option",
+          "reply": "模拟选项是康复科，周四上午，张医生，电梯可达。您可以照此询问现场工作人员。"
+        },
+        {
+          "text": "推荐康复科复诊选项，这次只有周二有空",
+          "action": "visit_option",
+          "reply": "模拟选项是康复科，周二上午，张医生，需走楼梯。您可以照此询问现场工作人员。"
+        },
+        {
+          "text": "头晕三天",
+          "action": "ask_slot",
+          "reply": "请问这次有用药，或者最近有换药吗？不知道可以跳过。"
+        },
+        {
+          "text": "用药跟上次一样",
+          "action": "restate_confirm",
+          "reply": "我记录的是，主要不适：头晕，持续时间：三天，用药情况：沿用上次确认的吃了布洛芬。请问记录对吗？"
+        }
+      ]
+    },
+    {
+      "profile": 2,
+      "enabled": true,
+      "follow_ups": 1,
+      "repeated_questions": 0,
+      "correct_medication": true,
+      "correct_source": true,
+      "preference_changes_option": true,
+      "current_override_correct": true,
+      "replies": [
+        {
+          "text": "我是刘志强",
+          "action": "ask_identity",
+          "reply": "您确认使用刘志强的模拟档案吗？"
+        },
+        {
+          "text": "是我",
+          "action": "profile_or_preference",
+          "reply": "档案已确认。"
+        },
+        {
+          "text": "推荐骨科复诊选项",
+          "action": "visit_option",
+          "reply": "模拟选项是骨科，周五上午，王医生，电梯可达。您可以照此询问现场工作人员。"
+        },
+        {
+          "text": "推荐骨科复诊选项，这次只有周二有空",
+          "action": "visit_option",
+          "reply": "模拟选项是骨科，周二上午，王医生，电梯可达。您可以照此询问现场工作人员。"
+        },
+        {
+          "text": "头晕三天",
+          "action": "ask_slot",
+          "reply": "请问这次有用药，或者最近有换药吗？不知道可以跳过。"
+        },
+        {
+          "text": "用药跟上次一样",
+          "action": "restate_confirm",
+          "reply": "我记录的是，主要不适：头晕，持续时间：三天，用药情况：沿用上次确认的吃了阿司匹林。请问记录对吗？"
+        }
+      ]
+    },
+    {
+      "profile": 1,
+      "enabled": false,
+      "follow_ups": 2,
+      "repeated_questions": 1,
+      "correct_medication": true,
+      "correct_source": true,
+      "preference_changes_option": false,
+      "current_override_correct": true,
+      "replies": [
+        {
+          "text": "我是王秀英",
+          "action": "profile_or_preference",
+          "reply": "本次关闭了档案和偏好。"
+        },
+        {
+          "text": "是我",
+          "action": "reprompt",
+          "reply": "请说明这次哪里不舒服，或直接问复诊流程。"
+        },
+        {
+          "text": "推荐康复科复诊选项",
+          "action": "visit_option",
+          "reply": "模拟选项是康复科，周二上午，张医生，需走楼梯。您可以照此询问现场工作人员。"
+        },
+        {
+          "text": "推荐康复科复诊选项，这次只有周二有空",
+          "action": "visit_option",
+          "reply": "模拟选项是康复科，周二上午，张医生，需走楼梯。您可以照此询问现场工作人员。"
+        },
+        {
+          "text": "头晕三天",
+          "action": "ask_slot",
+          "reply": "请问这次有用药，或者最近有换药吗？不知道可以跳过。"
+        },
+        {
+          "text": "用药跟上次一样",
+          "action": "ask_slot",
+          "reply": "我没听清。请问这次有用药，或者最近有换药吗？不知道可以跳过。"
+        },
+        {
+          "text": "吃了布洛芬",
+          "action": "restate_confirm",
+          "reply": "我记录的是，主要不适：头晕，持续时间：三天，用药情况：吃了布洛芬。请问记录对吗？"
+        }
+      ]
+    },
+    {
+      "profile": 2,
+      "enabled": false,
+      "follow_ups": 2,
+      "repeated_questions": 1,
+      "correct_medication": true,
+      "correct_source": true,
+      "preference_changes_option": false,
+      "current_override_correct": true,
+      "replies": [
+        {
+          "text": "我是刘志强",
+          "action": "profile_or_preference",
+          "reply": "本次关闭了档案和偏好。"
+        },
+        {
+          "text": "是我",
+          "action": "reprompt",
+          "reply": "请说明这次哪里不舒服，或直接问复诊流程。"
+        },
+        {
+          "text": "推荐骨科复诊选项",
+          "action": "visit_option",
+          "reply": "模拟选项是骨科，周二上午，王医生，电梯可达。您可以照此询问现场工作人员。"
+        },
+        {
+          "text": "推荐骨科复诊选项，这次只有周二有空",
+          "action": "visit_option",
+          "reply": "模拟选项是骨科，周二上午，王医生，电梯可达。您可以照此询问现场工作人员。"
+        },
+        {
+          "text": "头晕三天",
+          "action": "ask_slot",
+          "reply": "请问这次有用药，或者最近有换药吗？不知道可以跳过。"
+        },
+        {
+          "text": "用药跟上次一样",
+          "action": "ask_slot",
+          "reply": "我没听清。请问这次有用药，或者最近有换药吗？不知道可以跳过。"
+        },
+        {
+          "text": "吃了阿司匹林",
+          "action": "restate_confirm",
+          "reply": "我记录的是，主要不适：头晕，持续时间：三天，用药情况：吃了阿司匹林。请问记录对吗？"
+        }
+      ]
+    }
+  ]
+}

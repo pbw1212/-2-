@@ -3,17 +3,18 @@
 from http.client import HTTPConnection, HTTPException
 import json
 
-from .previsit import LABELS, FieldValue
+from .previsit import LABELS, OPTIONAL_FIELDS, FieldValue
 
 
 STATUSES = ("reported", "denied", "unknown", "skipped")
+MODEL_FIELDS = tuple(name for name in LABELS if name not in OPTIONAL_FIELDS)
 SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["updates"],
     "properties": {"updates": {"type": "array", "items": {
         "type": "object", "additionalProperties": False,
         "required": ["field", "value", "raw", "status"],
         "properties": {
-            "field": {"enum": list(LABELS)}, "status": {"enum": list(STATUSES)},
+            "field": {"enum": list(MODEL_FIELDS)}, "status": {"enum": list(STATUSES)},
             "raw": {"type": "string"}, "value": {"type": ["string", "null"]},
         },
     }}},
@@ -40,7 +41,7 @@ def validate_updates(content, spoken_text, expected=None):
         if not isinstance(update, dict) or set(update) != {"field", "value", "raw", "status"}:
             raise ValueError("invalid field update")
         name, raw, status, field_value = (update[key] for key in ("field", "raw", "status", "value"))
-        if not isinstance(name, str) or name not in LABELS or status not in STATUSES or name in seen:
+        if not isinstance(name, str) or name not in MODEL_FIELDS or status not in STATUSES or name in seen:
             raise ValueError("invalid or duplicate field")
         seen.add(name)
         if not isinstance(raw, str) or (field_value is not None and not isinstance(field_value, str)):

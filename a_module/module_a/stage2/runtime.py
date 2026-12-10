@@ -302,12 +302,11 @@ class Stage2A:
                     "event": "TURN_AUDIO_READY",
                     "emitted_mono_ms": protocol.monotonic_ms(),
                     "payload": {
+                        **final["payload"],
                         **refs,
                         "sample_rate_hz": SAMPLE_RATE,
                         "channels": 1,
                         "encoding": "pcm_s16le",
-                        "start_audio_ms": 0.0,
-                        "end_audio_ms": final["payload"]["end_audio_ms"],
                     },
                 })
         return output

@@ -1,16 +1,23 @@
 import json
+import sqlite3
 import threading
 import urllib.request
+from contextlib import closing
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 import numpy as np
 
 from a_module.module_a.stage2.runtime import Stage2A
+from a_module.module_a.stage2.turn_audio import TurnAudioStore
 from c_module.dialog import DialogService
+from c_module.nlu import make_event
 from e_module.audio_player import MockAudioPlayer
 from e_module.doctor_summary_app import create_doctor_summary_server
 from e_module.e_service import EModuleService
 from e_module.handoff_store import HandoffStore
 from integration.coordinator import _LightweightMockSynthesizer
+from integration.side_channels import DAnalyser, TurnSideChannels
 from integration.stage2 import Stage2Coordinator, _AliasTranscriptionWake
 
 
@@ -157,3 +164,158 @@ def test_stage2_handoff_sync_and_doctor_viewer(tmp_path):
             server.server_close()
     finally:
         store.close()
+
+
+def test_phase3_audio_advisory_and_patient_consent_publishes_the_played_version(tmp_path):
+    def analyze(ready):
+        if ready.turn_id != 1:
+            return []
+        assert ready.audio_ref.is_file()
+        return [make_event("PARALINGUISTIC_RESULT", ready.session_id, ready.turn_id, {
+            "status": "ok", "interaction_hint": "restate",
+        })]
+
+    recognizer = ReplayRecognizer(("头晕", "三天", "没有吃药", "对", "我同意把摘要给医生看"))
+    audio_store = TurnAudioStore(tmp_path / "pcm")
+    audio = Stage2A(recognizer, ReplayWake(), audio_store=audio_store)
+    player = MockAudioPlayer()
+    playback = EModuleService(_LightweightMockSynthesizer(), player, work_dir=tmp_path)
+    events = []
+    sides = TurnSideChannels(audio_store, events.append, deadline_ms=300, analysers={"B": analyze})
+    store = HandoffStore(tmp_path / "handoff.sqlite3")
+    voice = np.full((320, 1), .2, dtype=np.float32)
+    silence = np.zeros_like(voice)
+    try:
+        with DialogService(phase3=True) as dialogue:
+            coordinator = Stage2Coordinator(audio, dialogue, playback, events.append,
+                                            handoff_store=store, side_channels=sides)
+            coordinator.start()
+            session = coordinator.session_id
+            for turn in range(1, 6):
+                key = (session, turn)
+                assert audio.active_turn == key
+                if turn == 3:
+                    player.fail_next_count = 1
+                if turn == 5:
+                    summary = dialogue.store.get(session)
+                    assert store.read_handoff(summary["summary_id"]) == {
+                        "status": "not_shared", "summary_id": summary["summary_id"],
+                    }
+                for block in [voice] * 15 + [silence] * 100:
+                    coordinator.route(audio.push_audio(block, key=key))
+                    if audio.active_turn != key:
+                        break
+            assert coordinator.is_closed
+            proof = dialogue.store.confirmation(session)
+            visible = store.read_handoff_meta(summary["summary_id"])
+            assert visible["revision"] == summary["revision"] == proof["revision"]
+            with closing(sqlite3.connect(store.db_path)) as connection:
+                evidence = connection.execute(
+                    "SELECT confirmed_reply_id, confirmed_turn_id FROM handoff_summaries WHERE summary_id = ?",
+                    (summary["summary_id"],),
+                ).fetchone()
+            assert evidence == (proof["reply_id"], proof["reply_turn"])
+            assert "头晕" in proof["spoken_text"] and "三天" in proof["spoken_text"]
+            assert visible["fields"]["duration"]["value"] == "三天"
+        replies = [event for event in events if event.get("event") == "REPLY_REQUEST"]
+        assert replies[0]["payload"]["reply_text"] == "多久了？", [
+            event for event in events if event.get("type") in ("side_channel", "turn_audio_ready")
+        ]
+        assert replies[0]["payload"]["speech_hints"]["rate"] == "slow"
+        played_retry = next(event for event in replies if event["payload"]["action"] == "retry_playback")
+        assert played_retry["payload"]["reply_id"] == proof["reply_id"]
+        assert [event["status"] for event in events if event.get("type") == "handoff"] == ["not_shared", "shared"]
+        assert not list((tmp_path / "pcm").glob("*.pcm"))
+    finally:
+        sides.close()
+        store.close()
+
+
+def test_side_channel_keeps_late_results_out_and_releases_audio(tmp_path):
+    entered = threading.Event()
+    finish = threading.Event()
+
+    def slow(ready):
+        entered.set()
+        assert finish.wait(3)
+        return [make_event("PARALINGUISTIC_RESULT", ready.session_id, ready.turn_id, {
+            "status": "ok", "interaction_hint": "split_question",
+        })]
+
+    audio_store = TurnAudioStore(tmp_path / "pcm")
+    key = ("late", 1)
+    pcm = bytes(640)
+    refs = audio_store.publish(key, pcm, pcm)
+    payload = {"status": "ok", "final_text": "头晕", "start_audio_ms": 0, "end_audio_ms": 20}
+    final = make_event("ASR_FINAL", *key, payload)
+    ready = make_event("TURN_AUDIO_READY", *key, {
+        **refs, **payload, "sample_rate_hz": 16000, "channels": 1, "encoding": "pcm_s16le",
+    })
+    diagnostics = []
+    sides = TurnSideChannels(audio_store, diagnostics.append, deadline_ms=20, analysers={"B": slow})
+    try:
+        assert sides.collect(final, ready) == []
+        assert entered.wait(1)
+        assert any(item["status"] == "timeout" for item in diagnostics)
+        _, worker = sides.running["B"]
+        finish.set()
+        worker.result(timeout=2)
+        sides.poll()
+        assert any(item["status"] == "late" for item in diagnostics)
+        assert not list((tmp_path / "pcm").glob("*.pcm"))
+    finally:
+        finish.set()
+        sides.close()
+
+
+def test_unavailable_side_models_do_not_disable_the_other_results(tmp_path):
+    log = []
+    sides = TurnSideChannels.from_args(SimpleNamespace(
+        speaker_config=None, speaker_templates=None, acoustic_config=None,
+        b_flow_config=None, b_emotion="emotion2vec", b_flow_backend="energy", work_dir=tmp_path, side_wait_ms=150,
+    ), log.append)
+    try:
+        assert sides.analysers["B"].keywords["emotion"] == "none"
+        assert log[0]["reason"] == "emotion_weights_not_local"
+        analyser = sides.analysers["D"]
+        assert isinstance(analyser, DAnalyser)
+        analyser.matcher = Mock()
+        analyser.matcher.match.side_effect = RuntimeError("test speaker failure")
+        ready = SimpleNamespace(session_id="s", turn_id=1, sample_rate_hz=16000)
+        with patch("integration.side_channels.load_audio", return_value=np.zeros(16000, dtype=np.float32)):
+            profile, acoustic = analyser(ready)
+        assert profile["payload"]["match_status"] == "none"
+        assert acoustic["payload"]["status"] == "ok"
+    finally:
+        sides.close()
+
+
+def test_unified_menu_playback_precedes_first_audio_then_triage_reuses_booking(tmp_path):
+    recognizer = ReplayRecognizer((
+        "我不知道挂哪个科室", "我牙疼两天", "没有吃药", "对", "下周四下午", "对",
+    ))
+    audio = Stage2A(recognizer, ReplayWake())
+    playback = EModuleService(_LightweightMockSynthesizer(), MockAudioPlayer(), work_dir=tmp_path)
+    events = []
+    voice = np.full((320, 1), .2, dtype=np.float32)
+    silence = np.zeros_like(voice)
+    with DialogService(phase3=True, unified_services=True, reference_date="2026-12-09") as dialogue:
+        coordinator = Stage2Coordinator(audio, dialogue, playback, events.append)
+        coordinator.route(audio.push_audio(voice))
+        session = coordinator.session_id
+        for turn in range(1, 7):
+            key = (session, turn)
+            assert audio.active_turn == key
+            for block in [voice] * 15 + [silence] * 100:
+                coordinator.route(audio.push_audio(block, key=key))
+                if audio.active_turn != key:
+                    break
+        assert coordinator.is_closed
+        row, = dialogue.registration.store.list_registrations()
+        assert row["department"] == "dental"
+    protocol = [(item.get("event"), item.get("turn_id")) for item in events]
+    assert protocol.index(("REPLY_REQUEST", 0)) < protocol.index(("PLAYBACK_RESULT", 0))
+    assert protocol.index(("PLAYBACK_RESULT", 0)) < protocol.index(("LISTEN_START", 1))
+    assert [
+        item["payload"]["action"] for item in events if item.get("event") == "REPLY_REQUEST"
+    ] == ["service_menu", "ask_slot", "ask_slot", "triage_choices", "ask_date", "restate_confirm", "saved"]

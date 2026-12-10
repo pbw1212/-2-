@@ -16,6 +16,8 @@ HANDOFF_FIELD_KEYS = (
     "triggers",
     "associated_symptoms",
     "current_medication",
+    "medication_change",
+    "acoustic_events",
 )
 
 HANDOFF_FIELD_LABELS = {
@@ -26,9 +28,11 @@ HANDOFF_FIELD_LABELS = {
     "triggers": "诱因",
     "associated_symptoms": "伴随症状",
     "current_medication": "当前用药",
+    "medication_change": "近期用药变化",
+    "acoustic_events": "本人确认的声音",
 }
 
-VALID_HANDOFF_SOURCES = ("self_report", "confirmed_history")
+VALID_HANDOFF_SOURCES = ("self_report", "confirmed_history", "confirmed_acoustic")
 
 
 def _utc_now_iso() -> str:
@@ -125,7 +129,7 @@ class HandoffStore:
         now = _utc_now_iso()
 
         with self._conn:
-            self._conn.execute(
+            cursor = self._conn.execute(
                 """
                 INSERT INTO handoff_summaries (
                     summary_id, session_id, revision, fields_json, unconfirmed_fields_json,
@@ -141,6 +145,8 @@ class HandoffStore:
                     confirmed_turn_id = excluded.confirmed_turn_id,
                     spoken_confirm_text = excluded.spoken_confirm_text,
                     updated_at = excluded.updated_at
+                WHERE handoff_summaries.session_id = excluded.session_id
+                  AND handoff_summaries.revision <= excluded.revision
                 """,
                 (
                     summary_id,
@@ -155,6 +161,8 @@ class HandoffStore:
                     now,
                 ),
             )
+            if cursor.rowcount != 1:
+                raise ValueError("handoff publication refers to an older revision or a different session")
 
         return {
             "summary_id": summary_id,
