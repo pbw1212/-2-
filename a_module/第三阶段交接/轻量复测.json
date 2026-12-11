@@ -1,0 +1,1296 @@
+{
+  "audit_date": "2026-12-11",
+  "source_commit": "8305d5ddc10f0542498d249c70e909d1cca3d737",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.5",
+  "sherpa_onnx": "2.0.3",
+  "model": "x-asr-160ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05",
+  "threads": 2,
+  "final_padding_ms": 640,
+  "weight": 1.5,
+  "weights_sha256": {
+    "encoder.int8.onnx": "aad87c04ae3a6332f14560f602b830bafa669e6d8f0db9879debc7c5071765c8",
+    "decoder.onnx": "fd2ac10c5936a1411f7a68e669e8cfec882b17791dd2ca44ab9baf69bb8ab855",
+    "joiner.int8.onnx": "82e88dad29301e29144565cd3b7347fa163f07ddb30ea60346b7c4c536adf4ba"
+  },
+  "dataset": "a_module/examples/clinic/cases.json",
+  "dataset_sha256": "fe235396c14605cca50d6e11d4f70c2083da79d2f893e3c0e76eae8881b87a5d",
+  "lexicon_sha256": "0df1cd3b89622549672e626faf19d17a863b6f24ef56c9fa976eef0b0142c40c",
+  "input": "Windows TTS, replay of the existing test split",
+  "control_case_ids": [
+    "test_13",
+    "test_14",
+    "test_15",
+    "test_16",
+    "test_17",
+    "test_18",
+    "test_19",
+    "test_20"
+  ],
+  "near_homophone_case_id": "test_17",
+  "noise_snr_db": -5,
+  "conditions": {
+    "clean": {
+      "summary": {
+        "off": {
+          "cases": 20,
+          "cer": 0.023697,
+          "edit_count": 5,
+          "reference_chars": 211,
+          "target_slots_hit": 25,
+          "target_slots_total": 25,
+          "all_targets_hit_cases": 12,
+          "positive_cases": 12,
+          "spurious_control_cases": 1,
+          "control_cases": 8,
+          "spurious_cases": 1
+        },
+        "common": {
+          "cases": 20,
+          "cer": 0.023697,
+          "edit_count": 5,
+          "reference_chars": 211,
+          "target_slots_hit": 25,
+          "target_slots_total": 25,
+          "all_targets_hit_cases": 12,
+          "positive_cases": 12,
+          "spurious_control_cases": 1,
+          "control_cases": 8,
+          "spurious_cases": 1
+        },
+        "by_context": {
+          "cases": 20,
+          "cer": 0.023697,
+          "edit_count": 5,
+          "reference_chars": 211,
+          "target_slots_hit": 25,
+          "target_slots_total": 25,
+          "all_targets_hit_cases": 12,
+          "positive_cases": 12,
+          "spurious_control_cases": 1,
+          "control_cases": 8,
+          "spurious_cases": 1
+        }
+      },
+      "results": [
+        {
+          "id": "test_01",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "我想预约神经内科下周二上午",
+          "targets": [
+            "神经内科",
+            "下周二",
+            "上午"
+          ],
+          "audio_ms": 5156.0,
+          "off": {
+            "text": "我想预约神经内科下周二上午",
+            "edits": 0,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "我想预约神经内科下周二上午",
+            "edits": 0,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "我想预约神经内科下周二上午",
+            "edits": 0,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_02",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "想挂皮肤科本周六下午有号吗",
+          "targets": [
+            "皮肤科",
+            "本周六",
+            "下午"
+          ],
+          "audio_ms": 5051.75,
+          "off": {
+            "text": "想挂皮肤科本周六下午有号码",
+            "edits": 1,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "想挂皮肤科本周六下午有号码",
+            "edits": 1,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "想挂皮肤科本周六下午有号码",
+            "edits": 1,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_03",
+          "voice": "Microsoft Yaoyao",
+          "context": "department",
+          "reference": "我要复查请预约呼吸内科",
+          "targets": [
+            "呼吸内科"
+          ],
+          "audio_ms": 3398.25,
+          "off": {
+            "text": "我要复查请预约呼吸内科",
+            "edits": 0,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "我要复查请预约呼吸内科",
+            "edits": 0,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "我要复查请预约呼吸内科",
+            "edits": 0,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_04",
+          "voice": "Microsoft Kangkang",
+          "context": "department",
+          "reference": "请帮我看看消化内科的号",
+          "targets": [
+            "消化内科"
+          ],
+          "audio_ms": 2725.19,
+          "off": {
+            "text": "请帮我看看消化内科的好",
+            "edits": 1,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "请帮我看看消化内科的好",
+            "edits": 1,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "请帮我看看消化内科的好",
+            "edits": 1,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_05",
+          "voice": "Microsoft Kangkang",
+          "context": "date",
+          "reference": "如果有号就下周五下午",
+          "targets": [
+            "下周五",
+            "下午"
+          ],
+          "audio_ms": 3038.19,
+          "off": {
+            "text": "如果有号就下周五下午",
+            "edits": 0,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "如果有号就下周五下午",
+            "edits": 0,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "如果有号就下周五下午",
+            "edits": 0,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_06",
+          "voice": "Microsoft Yaoyao",
+          "context": "date",
+          "reference": "那就下周日上午吧",
+          "targets": [
+            "下周日",
+            "上午"
+          ],
+          "audio_ms": 2156.88,
+          "off": {
+            "text": "那就下周日上午吧",
+            "edits": 0,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "那就下周日上午吧",
+            "edits": 0,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "那就下周日上午吧",
+            "edits": 0,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_07",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "安排一个骨科的号本周三下午",
+          "targets": [
+            "骨科",
+            "本周三",
+            "下午"
+          ],
+          "audio_ms": 5175.94,
+          "off": {
+            "text": "安排一个骨科的号本周三下午",
+            "edits": 0,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "安排一个骨科的号本周三下午",
+            "edits": 0,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "安排一个骨科的号本周三下午",
+            "edits": 0,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_08",
+          "voice": "Microsoft Kangkang",
+          "context": "department",
+          "reference": "我是想约个眼科的复诊",
+          "targets": [
+            "眼科"
+          ],
+          "audio_ms": 3053.5,
+          "off": {
+            "text": "我是想约个眼科的复诊",
+            "edits": 0,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "我是想约个眼科的复诊",
+            "edits": 0,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "我是想约个眼科的复诊",
+            "edits": 0,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_09",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "耳鼻喉科复诊我下周四上午有空",
+          "targets": [
+            "耳鼻喉科",
+            "下周四",
+            "上午"
+          ],
+          "audio_ms": 5244.88,
+          "off": {
+            "text": "耳鼻喉科复诊我下周四上午有空",
+            "edits": 0,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "耳鼻喉科复诊我下周四上午有空",
+            "edits": 0,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "耳鼻喉科复诊我下周四上午有空",
+            "edits": 0,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_10",
+          "voice": "Microsoft Kangkang",
+          "context": "date",
+          "reference": "能不能改成本周二上午",
+          "targets": [
+            "本周二",
+            "上午"
+          ],
+          "audio_ms": 2904.38,
+          "off": {
+            "text": "能不能改成本周二上午",
+            "edits": 0,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "能不能改成本周二上午",
+            "edits": 0,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "能不能改成本周二上午",
+            "edits": 0,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_11",
+          "voice": "Microsoft Yaoyao",
+          "context": "department",
+          "reference": "口腔科现在能登记吗",
+          "targets": [
+            "口腔科"
+          ],
+          "audio_ms": 2486.5,
+          "off": {
+            "text": "口腔科现在能登记吗",
+            "edits": 0,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "口腔科现在能登记吗",
+            "edits": 0,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "口腔科现在能登记吗",
+            "edits": 0,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_12",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "康复科再帮我约一次下周六下午",
+          "targets": [
+            "康复科",
+            "下周六",
+            "下午"
+          ],
+          "audio_ms": 6187.38,
+          "off": {
+            "text": "康复科在帮我约一次下周六下午",
+            "edits": 1,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "康复科在帮我约一次下周六下午",
+            "edits": 1,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "康复科在帮我约一次下周六下午",
+            "edits": 1,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_13",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "先告诉我门诊大厅怎么走",
+          "targets": [],
+          "audio_ms": 3168.62,
+          "off": {
+            "text": "先告诉我门诊大厅怎么走",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "先告诉我门诊大厅怎么走",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "先告诉我门诊大厅怎么走",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_14",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "候诊区可以买水吗",
+          "targets": [],
+          "audio_ms": 2464.19,
+          "off": {
+            "text": "候诊区可以买水吗",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "候诊区可以买水吗",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "候诊区可以买水吗",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_15",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "可以帮我打印报告吗",
+          "targets": [],
+          "audio_ms": 2315.25,
+          "off": {
+            "text": "可以帮我打印报告吗",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "可以帮我打印报告吗",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "可以帮我打印报告吗",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_16",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "护士站就在电梯旁边",
+          "targets": [],
+          "audio_ms": 3143.44,
+          "off": {
+            "text": "护士站就在电梯旁边",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "护士站就在电梯旁边",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "护士站就在电梯旁边",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_17",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "夏州路口要在哪儿下车",
+          "targets": [],
+          "audio_ms": 2971.31,
+          "off": {
+            "text": "下周路口要在哪儿下车",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": [
+              "下周"
+            ]
+          },
+          "common": {
+            "text": "下周路口要在哪儿下车",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": [
+              "下周"
+            ]
+          },
+          "by_context": {
+            "text": "下周路口要在哪儿下车",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": [
+              "下周"
+            ]
+          }
+        },
+        {
+          "id": "test_18",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "我把眼镜落在窗口那边了",
+          "targets": [],
+          "audio_ms": 3110.25,
+          "off": {
+            "text": "我把眼镜落在窗口那边了",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "我把眼镜落在窗口那边了",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "我把眼镜落在窗口那边了",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_19",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "先取消这次登记吧",
+          "targets": [],
+          "audio_ms": 2763.81,
+          "off": {
+            "text": "先取消这次登记吧",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "先取消这次登记吧",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "先取消这次登记吧",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_20",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "医保卡放在我的包里",
+          "targets": [],
+          "audio_ms": 2310.12,
+          "off": {
+            "text": "医保卡放在我的包里",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "医保卡放在我的包里",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "医保卡放在我的包里",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        }
+      ]
+    },
+    "noise": {
+      "summary": {
+        "off": {
+          "cases": 20,
+          "cer": 0.270142,
+          "edit_count": 57,
+          "reference_chars": 211,
+          "target_slots_hit": 13,
+          "target_slots_total": 25,
+          "all_targets_hit_cases": 2,
+          "positive_cases": 12,
+          "spurious_control_cases": 0,
+          "control_cases": 8,
+          "spurious_cases": 0
+        },
+        "common": {
+          "cases": 20,
+          "cer": 0.279621,
+          "edit_count": 59,
+          "reference_chars": 211,
+          "target_slots_hit": 13,
+          "target_slots_total": 25,
+          "all_targets_hit_cases": 2,
+          "positive_cases": 12,
+          "spurious_control_cases": 0,
+          "control_cases": 8,
+          "spurious_cases": 0
+        },
+        "by_context": {
+          "cases": 20,
+          "cer": 0.270142,
+          "edit_count": 57,
+          "reference_chars": 211,
+          "target_slots_hit": 13,
+          "target_slots_total": 25,
+          "all_targets_hit_cases": 2,
+          "positive_cases": 12,
+          "spurious_control_cases": 0,
+          "control_cases": 8,
+          "spurious_cases": 0
+        }
+      },
+      "results": [
+        {
+          "id": "test_01",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "我想预约神经内科下周二上午",
+          "targets": [
+            "神经内科",
+            "下周二",
+            "上午"
+          ],
+          "audio_ms": 5156.0,
+          "off": {
+            "text": "我想预约神经列车下周二上午",
+            "edits": 2,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "我想预约神经列车下周二上午",
+            "edits": 2,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "我想预约神经列车下周二上午",
+            "edits": 2,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_02",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "想挂皮肤科本周六下午有号吗",
+          "targets": [
+            "皮肤科",
+            "本周六",
+            "下午"
+          ],
+          "audio_ms": 5051.75,
+          "off": {
+            "text": "讲话皮肤科本周六下午有号码",
+            "edits": 3,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "讲话皮肤科本周六下午有号码",
+            "edits": 3,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "讲话皮肤科本周六下午有号码",
+            "edits": 3,
+            "target_hits": 3,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_03",
+          "voice": "Microsoft Yaoyao",
+          "context": "department",
+          "reference": "我要复查请预约呼吸内科",
+          "targets": [
+            "呼吸内科"
+          ],
+          "audio_ms": 3398.25,
+          "off": {
+            "text": "我要复查请预约 CT 六科",
+            "edits": 3,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "我要复查请预约 CT 六科",
+            "edits": 3,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "我要复查请预约 CT 六科",
+            "edits": 3,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_04",
+          "voice": "Microsoft Kangkang",
+          "context": "department",
+          "reference": "请帮我看看消化内科的号",
+          "targets": [
+            "消化内科"
+          ],
+          "audio_ms": 2725.19,
+          "off": {
+            "text": "警方我看到消化内科的号",
+            "edits": 3,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "警方我看到消化内科的号",
+            "edits": 3,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "警方我看到消化内科的号",
+            "edits": 3,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_05",
+          "voice": "Microsoft Kangkang",
+          "context": "date",
+          "reference": "如果有号就下周五下午",
+          "targets": [
+            "下周五",
+            "下午"
+          ],
+          "audio_ms": 3038.19,
+          "off": {
+            "text": "如果有炮就下中午下午",
+            "edits": 3,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "如果有炮就下中午下午",
+            "edits": 3,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "如果有炮就下中午下午",
+            "edits": 3,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_06",
+          "voice": "Microsoft Yaoyao",
+          "context": "date",
+          "reference": "那就下周日上午吧",
+          "targets": [
+            "下周日",
+            "上午"
+          ],
+          "audio_ms": 2156.88,
+          "off": {
+            "text": "那就在公路上你吧",
+            "edits": 4,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "那就在公路上你吧",
+            "edits": 4,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "那就在公路上你吧",
+            "edits": 4,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_07",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "安排一个骨科的号本周三下午",
+          "targets": [
+            "骨科",
+            "本周三",
+            "下午"
+          ],
+          "audio_ms": 5175.94,
+          "off": {
+            "text": "安排一个堵车的号很多三下午",
+            "edits": 4,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "安排一个堵车的号很多三下午",
+            "edits": 4,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "安排一个堵车的号很多三下午",
+            "edits": 4,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_08",
+          "voice": "Microsoft Kangkang",
+          "context": "department",
+          "reference": "我是想约个眼科的复诊",
+          "targets": [
+            "眼科"
+          ],
+          "audio_ms": 3053.5,
+          "off": {
+            "text": "我是想约在演说的富人",
+            "edits": 5,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "我是想约在演播的副本",
+            "edits": 5,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "我是想约在演说的富人",
+            "edits": 5,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_09",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "耳鼻喉科复诊我下周四上午有空",
+          "targets": [
+            "耳鼻喉科",
+            "下周四",
+            "上午"
+          ],
+          "audio_ms": 5244.88,
+          "off": {
+            "text": "耳鼻头部副本我下周四上午有空",
+            "edits": 4,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "耳鼻头部副本我下周四上午有空",
+            "edits": 4,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "耳鼻头部副本我下周四上午有空",
+            "edits": 4,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_10",
+          "voice": "Microsoft Kangkang",
+          "context": "date",
+          "reference": "能不能改成本周二上午",
+          "targets": [
+            "本周二",
+            "上午"
+          ],
+          "audio_ms": 2904.38,
+          "off": {
+            "text": "能不能改成等周二上午",
+            "edits": 1,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "能不能改成等周二上午",
+            "edits": 1,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "能不能改成等周二上午",
+            "edits": 1,
+            "target_hits": 1,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_11",
+          "voice": "Microsoft Yaoyao",
+          "context": "department",
+          "reference": "口腔科现在能登记吗",
+          "targets": [
+            "口腔科"
+          ],
+          "audio_ms": 2486.5,
+          "off": {
+            "text": "好像说现在能登记吗",
+            "edits": 3,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "好像说现在能登上",
+            "edits": 5,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "好像说现在能登记吗",
+            "edits": 3,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_12",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "康复科再帮我约一次下周六下午",
+          "targets": [
+            "康复科",
+            "下周六",
+            "下午"
+          ],
+          "audio_ms": 6187.38,
+          "off": {
+            "text": "仓库在帮我约一次下周六下午",
+            "edits": 4,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "仓库在帮我约一次下周六下午",
+            "edits": 4,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "仓库在帮我约一次下周六下午",
+            "edits": 4,
+            "target_hits": 2,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_13",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "先告诉我门诊大厅怎么走",
+          "targets": [],
+          "audio_ms": 3168.62,
+          "off": {
+            "text": "先告诉我们总大厅怎么走",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "先告诉我们总大厅怎么走",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "先告诉我们总大厅怎么走",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_14",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "候诊区可以买水吗",
+          "targets": [],
+          "audio_ms": 2464.19,
+          "off": {
+            "text": "买水吗",
+            "edits": 5,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "不准期给你买水吗",
+            "edits": 5,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "不准期给你买水吗",
+            "edits": 5,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_15",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "可以帮我打印报告吗",
+          "targets": [],
+          "audio_ms": 2315.25,
+          "off": {
+            "text": "所以帮我打印报告码",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "所以帮我打印报告码",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "所以帮我打印报告码",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_16",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "护士站就在电梯旁边",
+          "targets": [],
+          "audio_ms": 3143.44,
+          "off": {
+            "text": "电梯旁边",
+            "edits": 5,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "电梯旁边",
+            "edits": 5,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "电梯旁边",
+            "edits": 5,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_17",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "夏州路口要在哪儿下车",
+          "targets": [],
+          "audio_ms": 2971.31,
+          "off": {
+            "text": "下边路口要在哪儿下车",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "下边路口要在哪儿下车",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "下边路口要在哪儿下车",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_18",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "我把眼镜落在窗口那边了",
+          "targets": [],
+          "audio_ms": 3110.25,
+          "off": {
+            "text": "我把眼镜落在窗口那边了",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "我把眼镜落在窗口那边了",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "我把眼镜落在窗口那边了",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_19",
+          "voice": "Microsoft Kangkang",
+          "context": "registration",
+          "reference": "先取消这次登记吧",
+          "targets": [],
+          "audio_ms": 2763.81,
+          "off": {
+            "text": "先取消这次登记吧",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "先取消这次登记吧",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "先取消这次登记吧",
+            "edits": 0,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        },
+        {
+          "id": "test_20",
+          "voice": "Microsoft Yaoyao",
+          "context": "registration",
+          "reference": "医保卡放在我的包里",
+          "targets": [],
+          "audio_ms": 2310.12,
+          "off": {
+            "text": "樱桃卡放在我的包里",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "common": {
+            "text": "樱桃卡放在我的包里",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          },
+          "by_context": {
+            "text": "樱桃卡放在我的包里",
+            "edits": 2,
+            "target_hits": 0,
+            "spurious_hotwords": []
+          }
+        }
+      ]
+    }
+  },
+  "seniortalk_duration_posthoc": {
+    "historical_commit": "9bf7e0680256c8c84177d2b30bf523cd55d04b12",
+    "source": "a_module/验证/pi_low_latency_replay.json",
+    "dataset_revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+    "historical_platform": "Windows-11-10.0.26300-SP0",
+    "baseline": {
+      "all": {
+        "n": 285,
+        "chars": 2752,
+        "edits": 677,
+        "cer": 0.246003,
+        "empty_predictions": 42
+      },
+      "at_most_1_s": {
+        "n": 78,
+        "chars": 160,
+        "edits": 97,
+        "cer": 0.60625,
+        "empty_predictions": 39
+      },
+      "over_1_s": {
+        "n": 207,
+        "chars": 2592,
+        "edits": 580,
+        "cer": 0.223765,
+        "empty_predictions": 3
+      }
+    },
+    "compact": {
+      "all": {
+        "n": 285,
+        "chars": 2752,
+        "edits": 687,
+        "cer": 0.249637,
+        "empty_predictions": 12
+      },
+      "at_most_1_s": {
+        "n": 78,
+        "chars": 160,
+        "edits": 68,
+        "cer": 0.425,
+        "empty_predictions": 12
+      },
+      "over_1_s": {
+        "n": 207,
+        "chars": 2592,
+        "edits": 619,
+        "cer": 0.238812,
+        "empty_predictions": 0
+      }
+    }
+  }
+}

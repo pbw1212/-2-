@@ -1,0 +1,277 @@
+{
+  "revision": "9bf7e0680256c8c84177d2b30bf523cd55d04b12",
+  "board": "Raspberry Pi 4 Model B Rev 1.2, aarch64",
+  "asr_replay": {
+    "baseline": {
+      "n": 29,
+      "cer": 0.020689655172413793,
+      "chars": 290,
+      "edits": 6,
+      "rtf": 1.0959203232801105,
+      "compute_ms_p50": 3738.52,
+      "compute_ms_p90": 5461.058,
+      "stop_to_final_ms_p50": 609.0,
+      "stop_to_final_ms_p90": 755.2,
+      "status_counts": {
+        "ok": 29
+      },
+      "early_endpoints": 0,
+      "targets_hit": 37,
+      "targets": 38
+    },
+    "compact": {
+      "n": 29,
+      "cer": 0.03793103448275862,
+      "chars": 290,
+      "edits": 11,
+      "rtf": 0.37350739207569483,
+      "compute_ms_p50": 1291.883,
+      "compute_ms_p90": 1859.766,
+      "stop_to_final_ms_p50": 203.0,
+      "stop_to_final_ms_p90": 203.0,
+      "status_counts": {
+        "ok": 29
+      },
+      "early_endpoints": 0,
+      "targets_hit": 37,
+      "targets": 38
+    }
+  },
+  "wav_to_alsa_driver": {
+    "x-asr": {
+      "config": {
+        "type": "run",
+        "input": "wav_replay",
+        "asr": "zipformer",
+        "tts": "matcha_vocos",
+        "playback": "AlsaAudioPlayer",
+        "endpoint": "adaptive_question",
+        "endpoint_config": null,
+        "pipelined": true,
+        "speaking_style": "field_protected",
+        "pi_low_latency": false,
+        "asr_threads": 1,
+        "asr_variant": "x-asr",
+        "asr_model_id": "x-asr-160ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05",
+        "asr_final_padding_ms": 640,
+        "capture_latency_requested": null,
+        "capture_latency_ms": null,
+        "rate": 16000,
+        "channels": 1
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "final_text": "头疼三天了",
+          "reply_action": "ask_slot",
+          "stop_to_final_ms": 601,
+          "stop_to_playback_start_ms": 1698,
+          "tts_first_chunk_ms": 1086
+        },
+        {
+          "turn": 2,
+          "final_text": "没有吃药",
+          "reply_action": "restate_confirm",
+          "stop_to_final_ms": 615,
+          "stop_to_playback_start_ms": 1336,
+          "tts_first_chunk_ms": 721
+        },
+        {
+          "turn": 3,
+          "final_text": "对的没问题",
+          "reply_action": "saved",
+          "stop_to_final_ms": 767,
+          "stop_to_playback_start_ms": 2658,
+          "tts_first_chunk_ms": 1870
+        }
+      ],
+      "playback_completed": 3,
+      "closed": true,
+      "stop_to_playback_start_median_ms": 1698
+    },
+    "compact": {
+      "config": {
+        "type": "run",
+        "input": "wav_replay",
+        "asr": "zipformer",
+        "tts": "matcha_vocos",
+        "playback": "AlsaAudioPlayer",
+        "endpoint": "adaptive_question",
+        "endpoint_config": null,
+        "pipelined": true,
+        "speaking_style": "field_protected",
+        "pi_low_latency": true,
+        "asr_threads": 1,
+        "asr_variant": "compact",
+        "asr_model_id": "sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16",
+        "asr_final_padding_ms": 640,
+        "capture_latency_requested": null,
+        "capture_latency_ms": null,
+        "rate": 16000,
+        "channels": 1
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "final_text": "头疼三天了",
+          "reply_action": "ask_slot",
+          "stop_to_final_ms": 199,
+          "stop_to_playback_start_ms": 1277,
+          "tts_first_chunk_ms": 1074
+        },
+        {
+          "turn": 2,
+          "final_text": "没有吃药",
+          "reply_action": "restate_confirm",
+          "stop_to_final_ms": 203,
+          "stop_to_playback_start_ms": 932,
+          "tts_first_chunk_ms": 729
+        },
+        {
+          "turn": 3,
+          "final_text": "对的没问题",
+          "reply_action": "saved",
+          "stop_to_final_ms": 204,
+          "stop_to_playback_start_ms": 2070,
+          "tts_first_chunk_ms": 1851
+        }
+      ],
+      "playback_completed": 3,
+      "closed": true,
+      "stop_to_playback_start_median_ms": 1277
+    }
+  },
+  "portaudio_driver_estimate": {
+    "device": "pulse",
+    "rate": 16000,
+    "channels": 1,
+    "reported_latency_ms": {
+      "default": 40.0,
+      "low": 40.0
+    }
+  },
+  "wake_same_mic": {
+    "method": "identical hardware microphone captured PCM replay; 16k mono pulse; synthetic wake stimulus",
+    "n_hardware_trials": 4,
+    "audio_levels": [
+      {
+        "quiet_p90_dbfs": -45.51,
+        "clip_peak_dbfs": -26.16
+      },
+      {
+        "quiet_p90_dbfs": -16.82,
+        "clip_peak_dbfs": -20.67
+      },
+      {
+        "quiet_p90_dbfs": -46.02,
+        "clip_peak_dbfs": -37.05
+      },
+      {
+        "quiet_p90_dbfs": -44.72,
+        "clip_peak_dbfs": -37.15
+      }
+    ],
+    "models": {
+      "x-asr": {
+        "hardware": [
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          },
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          },
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          },
+          {
+            "hit": true,
+            "source": "stream",
+            "audio_ms": 2560.0
+          }
+        ],
+        "hits": 1,
+        "clean_control": {
+          "hit": true,
+          "source": "stream",
+          "audio_ms": 1880.0
+        }
+      },
+      "compact": {
+        "hardware": [
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          },
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          },
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          },
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          }
+        ],
+        "hits": 0,
+        "clean_control": {
+          "hit": true,
+          "source": "stream",
+          "audio_ms": 1060.0
+        }
+      },
+      "kws": {
+        "hardware": [
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          },
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          },
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          },
+          {
+            "hit": false,
+            "source": "flush",
+            "audio_ms": 4000.0
+          }
+        ],
+        "hits": 0,
+        "clean_control": {
+          "hit": true,
+          "source": "stream",
+          "audio_ms": 1440.0
+        }
+      }
+    }
+  },
+  "acoustic_marker_pilot": {
+    "x_asr_turn_status": [
+      "ok",
+      "ok",
+      "no_input"
+    ],
+    "compact_wake_seen": false,
+    "paired_speech_end_to_speaker_onset_valid": false,
+    "condition": "acoustic setup did not produce the same successful dialogue under both profiles; marker output replaced speech"
+  }
+}
