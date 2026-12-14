@@ -777,8 +777,15 @@ def mix_noise_from_pool(
     snr_db: Optional[float],
     seed: int = 2026,
     noise_manifest: Optional[Dict[str, Any]] = None,
+    clip_split: str = "all",
 ) -> np.ndarray:
-    """Mix clean speech with real DEMAND/MUSAN noise or synthetic noise/elderly channel at target SNR."""
+    """Mix clean speech with real DEMAND/MUSAN noise or synthetic noise/elderly channel at target SNR.
+
+    clip_split: "all" (full noise clips), "dev" (first temporal half), or "test" (second temporal half)
+    to ensure strictly disjoint noise realizations between tuning (dev) and held-out evaluation (test).
+    """
+    if clip_split not in ("all", "dev", "test"):
+        raise ValueError(f"Unsupported clip_split '{clip_split}', expected 'all', 'dev', or 'test'")
     if snr_db is None and env_type != "elderly_channel":
         return clean_wav.astype(np.float32)
 
@@ -786,13 +793,15 @@ def mix_noise_from_pool(
     if x.size == 0:
         return clean_wav.astype(np.float32)
 
+    split_seed = int(seed) + (10007 if clip_split == "test" else (5003 if clip_split == "dev" else 0))
+
     if env_type == "elderly_channel":
         from e_module.clear_speech import simulate_elderly_clinic_channel
 
         eff_snr = 14.0 if snr_db is None else float(snr_db)
-        return simulate_elderly_clinic_channel(clean_wav, sr=sr, snr_db=eff_snr, lpf_hz=3400.0, seed=seed)
+        return simulate_elderly_clinic_channel(clean_wav, sr=sr, snr_db=eff_snr, lpf_hz=3400.0, seed=split_seed)
 
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(split_seed)
     n_len = len(x)
 
     if env_type == "white_noise":
@@ -822,6 +831,10 @@ def mix_noise_from_pool(
 
             g = gcd(int(n_sr), int(sr))
             n_arr = signal.resample_poly(n_arr, int(sr) // g, int(n_sr) // g)
+        if clip_split == "dev" and len(n_arr) >= 2 * sr:
+            n_arr = n_arr[: len(n_arr) // 2]
+        elif clip_split == "test" and len(n_arr) >= 2 * sr:
+            n_arr = n_arr[len(n_arr) // 2 :]
         if len(n_arr) < n_len:
             reps = (n_len // max(1, len(n_arr))) + 1
             n_arr = np.tile(n_arr, reps)

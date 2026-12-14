@@ -377,3 +377,79 @@ def test_stage2_t01_faq_t04_no_input_cancel_and_bypass_resilience(tmp_path):
         # Absent or malformed B/D hints degrade safely without breaking reply synthesis
         bad_hint_req = make_reply_request(session + "-x", 1, "r-hint-bad", "请确认三天。", speech_hints={"rate": "unknown"})
         assert bad_hint_req["payload"]["speech_hints"]["rate"] == "unknown"
+
+
+def test_phase3_fail_closed_quality_guard_prevents_unverified_confirm_and_handoff(tmp_path):
+    """Fail-closed guard blocks unverified critical confirmation audio and prevents premature C confirmation/handoff."""
+    from e_module.quality_guard import SpeechQualityGuard
+
+    class _ConfirmCorruptEvaluator:
+        sensevoice = True
+        zipformer = True
+
+        def transcribe_sensevoice(self, wav, sr):
+            return "我记录的是头疼三天目前在吃药请问对吗", 5.0
+
+        def transcribe_zipformer(self, wav, sr):
+            return "我记录的是头疼三天目前在吃药请问对吗", 5.0
+
+    class _CleanSpeechLikeMockSynth:
+        def synthesize(self, text: str, output_wav, **kwargs):
+            from scipy.io import wavfile
+            from e_module.tts_common import SynthResult, _save_normalized_int16_wav
+
+            sr = 22050
+            dur = max(0.8, min(6.0, len(text) * 0.22))
+            t = np.arange(int(dur * sr)) / float(sr)
+            w = (0.25 * np.sin(2.0 * np.pi * 320.0 * t)).astype(np.float32)
+            fade = min(len(w) // 4, int(0.10 * sr))
+            if fade > 0:
+                w[-fade:] *= np.linspace(1.0, 0.05, fade, dtype=np.float32)
+            _save_normalized_int16_wav(w, output_wav, sr)
+            return SynthResult(
+                wav_path=str(output_wav), sample_rate=sr, num_samples=len(w), audio_duration_s=round(dur, 3),
+                frontend_ms=0.5, tacotron2_ms=4.0, vocoder_ms=4.0, postprocess_ms=0.5, total_ms=9.0,
+                rtf=round(0.009 / dur, 4), cache_hit=False, hit_max_steps=False, quantized=False,
+                quantize_mode="mock", vocoder_mode="mock", mode="mock", trace={},
+            )
+
+    recognizer = ReplayRecognizer(("头疼", "三天", "没有吃药"))
+    audio = Stage2A(recognizer, ReplayWake())
+    player = MockAudioPlayer(speed_factor=0.0)
+    guard = SpeechQualityGuard(evaluator=_ConfirmCorruptEvaluator(), sample_rate_tier1=0.0, max_retries=1)
+    playback = EModuleService(
+        _CleanSpeechLikeMockSynth(),
+        player,
+        work_dir=tmp_path / "fc_e",
+        quality_guard=guard,
+        quality_policy="selective",
+    )
+    store = HandoffStore(tmp_path / "fc_handoff.sqlite3")
+    events = []
+    voice = np.full((320, 1), 0.2, dtype=np.float32)
+    silence = np.zeros_like(voice)
+    try:
+        with DialogService(db_path=tmp_path / "fc_c.sqlite3", phase3=True, max_retries=1) as dialogue:
+            coordinator = Stage2Coordinator(audio, dialogue, playback, events.append, handoff_store=store)
+            coordinator.start()
+            session = coordinator.session_id
+            for turn in (1, 2, 3):
+                key = (session, turn)
+                for block in [voice] * 15 + [silence] * 100:
+                    coordinator.route(audio.push_audio(block, key=key))
+                    if audio.active_turn != key or coordinator.is_closed:
+                        break
+            assert coordinator.is_closed
+            conf = dialogue.store.confirmation(session)
+            assert conf is None or conf.get("consent") != 1
+            summary = dialogue.store.get(session)
+            assert summary is None or store.read_handoff(summary["summary_id"]).get("status") != "shared"
+        # Only Turn 1 (ask_slot duration) and Turn 2 (ask_slot current_medication) played; Turn 3 restate_confirm blocked!
+        assert len(player.played_paths) == 2
+        blocked_results = [
+            ev for ev in events
+            if ev.get("event") == "PLAYBACK_RESULT" and ev["payload"].get("error_code") == "quality_guard_rejected"
+        ]
+        assert len(blocked_results) >= 1
+    finally:
+        store.close()

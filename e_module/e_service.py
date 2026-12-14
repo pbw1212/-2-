@@ -370,8 +370,17 @@ class EModuleService:
             self._record_log("EVENT_OUT", {"envelope": err_res})
             return err_res, None
 
-        # Optional chunk-pipelined synthesis + playback path to minimize TTFA on multi-segment replies
-        if self.enable_pipelined and hasattr(self.synthesizer, "synthesize_and_play_pipelined"):
+        # Check verification tier before deciding whether pipelined shortcut is allowed:
+        # high-risk medical confirmation turns (Tier 2 or full policy) must pass guard BEFORE playback.
+        guard_required_pre_play = False
+        if self.quality_guard is not None and self.quality_policy != "none":
+            from e_module.quality_guard import VerificationTier
+
+            g_tier = self.quality_guard.classify_tier(reply_text, action=action, speech_hints=speech_hints)
+            guard_required_pre_play = (self.quality_policy == "full" or g_tier == VerificationTier.TIER_2_FULL_ASR)
+
+        # Optional chunk-pipelined synthesis + playback path to minimize TTFA on unguarded / low-risk replies
+        if self.enable_pipelined and not guard_required_pre_play and hasattr(self.synthesizer, "synthesize_and_play_pipelined"):
             try:
                 self._record_log("PLAYBACK_QUEUED", {"session_id": sid, "turn_id": tid, "reply_id": reply_id, "pipelined": True})
                 pipe_kwargs = self._filter_supported_kwargs(
@@ -473,6 +482,7 @@ class EModuleService:
             if self.quality_guard is not None and self.quality_policy != "none" and wav_path.is_file():
                 from scipy.io import wavfile
 
+                max_retries = max(0, int(getattr(self.quality_guard, "max_retries", 2)))
                 sr_q, pcm_q = wavfile.read(str(wav_path))
                 wav_q = pcm_q.astype("float32") / 32768.0
                 g_rep = self.quality_guard.check_wav(
@@ -482,26 +492,36 @@ class EModuleService:
                     policy=self.quality_policy,
                     action=action,
                     speech_hints=speech_hints,
+                    use_dual_asr=True,
                 )
-                if not g_rep.passed:
+                attempt = 0
+                while not g_rep.passed and attempt < max_retries:
+                    attempt += 1
                     retry_kwargs = dict(synth_kwargs)
                     retry_kwargs["use_cache"] = False
-                    if "override_speed" in self._filter_supported_kwargs(self.synthesizer.synthesize, {"override_speed": 0.84}):
-                        retry_kwargs["override_speed"] = 0.84
+                    retry_kwargs["clear_speech"] = True
+                    retry_kwargs["speaking_style"] = "field_protected"
+                    retry_spd = 0.84 if attempt == 1 else 0.76
+                    if "override_speed" in self._filter_supported_kwargs(
+                        self.synthesizer.synthesize, {"override_speed": retry_spd}
+                    ):
+                        retry_kwargs["override_speed"] = retry_spd
                     synth_res = self.synthesizer.synthesize(**retry_kwargs)
-                    sr_q2, pcm_q2 = wavfile.read(str(wav_path))
-                    g_rep2 = self.quality_guard.check_wav(
-                        pcm_q2.astype("float32") / 32768.0,
-                        sr_q2,
+                    sr_q, pcm_q = wavfile.read(str(wav_path))
+                    g_rep = self.quality_guard.check_wav(
+                        pcm_q.astype("float32") / 32768.0,
+                        sr_q,
                         reply_text,
                         policy=self.quality_policy,
                         action=action,
                         speech_hints=speech_hints,
+                        use_dual_asr=True,
                     )
-                    g_rep2.retry_count = 1
-                    g_rep2.recovered = g_rep2.passed
-                    g_rep2.needs_clarification = not g_rep2.passed
-                    g_rep = g_rep2
+                    g_rep.retry_count = attempt
+                if attempt > 0:
+                    g_rep.recovered = g_rep.passed
+                g_rep.needs_clarification = not g_rep.passed
+                g_rep.record_mutated = False
                 guard_meta = g_rep.to_dict()
                 self._record_log(
                     "QUALITY_GUARD",
@@ -514,6 +534,7 @@ class EModuleService:
                         "ran_asr": g_rep.ran_asr,
                         "retry_count": g_rep.retry_count,
                         "recovered": g_rep.recovered,
+                        "needs_clarification": g_rep.needs_clarification,
                         "check_ms": g_rep.check_ms,
                         "issues": g_rep.issues,
                     },
@@ -540,6 +561,33 @@ class EModuleService:
             return _mark_failed(
                 "file_error:empty_or_missing",
                 {"reply_request_mono_ms": t_req_mono_ms, "tts_ready_mono_ms": tts_ready_ms},
+            )
+
+        # Fail-closed safety gate: block unverified audio from reaching speaker & prevent C confirmation
+        if guard_meta is not None and not guard_meta.get("passed", True):
+            self._record_log(
+                "QUALITY_GUARD_BLOCKED",
+                {
+                    "session_id": sid,
+                    "turn_id": tid,
+                    "reply_id": reply_id,
+                    "tier": guard_meta.get("tier"),
+                    "retry_count": guard_meta.get("retry_count"),
+                    "issues": guard_meta.get("issues"),
+                    "needs_clarification": True,
+                    "record_mutated": False,
+                },
+            )
+            return _mark_failed(
+                "quality_guard_rejected",
+                {
+                    "reply_request_mono_ms": t_req_mono_ms,
+                    "tts_ready_mono_ms": tts_ready_ms,
+                    "quality_guard": guard_meta,
+                    "needs_clarification": True,
+                    "record_mutated": False,
+                    "display_text_fallback": reply_text,
+                },
             )
 
         # 5. Play audio synchronously while mic stays closed

@@ -36,15 +36,23 @@ from e_module.adaptive_speech import (
     apply_acoustic_enhancement,
     plan_dynamic_segments,
 )
+from e_module.audio_player import MockAudioPlayer
 from e_module.config import OUTPUTS_DIR, SAMPLE_RATE
 from e_module.dual_asr_eval import DualASREvaluator, compute_cer, compute_field_recall_and_ker
+from e_module.e_service import EModuleService
+from e_module.events import make_event
 from e_module.fetch_models import SHERPA_MODELS_DIR
-from e_module.handoff_store import HANDOFF_FIELD_KEYS, HANDOFF_FIELD_LABELS, HandoffStore
+from e_module.handoff_store import (
+    HANDOFF_FIELD_KEYS,
+    HANDOFF_FIELD_LABELS,
+    VALID_HANDOFF_SOURCES,
+    HandoffStore,
+)
 from e_module.latency_analyzer import analyze_trace_file
 from e_module.phase3_datasets import load_noise_manifest, mix_noise_from_pool
 from e_module.quality_guard import SpeechQualityGuard
 from e_module.tts_backends import create_tts_engine
-from e_module.tts_common import _normalize_segment, _save_normalized_int16_wav
+from e_module.tts_common import SynthResult, _normalize_segment, _save_normalized_int16_wav
 
 PHASE3_OUT_DIR = OUTPUTS_DIR / "phase3"
 QUANT_MODELS_DIR = SHERPA_MODELS_DIR / "quantized_phase3"
@@ -90,14 +98,50 @@ def _compute_viz_arrays(wav_raw: np.ndarray, wav_proc: np.ndarray, sr: int) -> D
     }
 
 
+class _LazyUiSynth:
+    """Fast lightweight tone synthesizer used only when lazy_models=True in unit tests."""
+
+    sample_rate = SAMPLE_RATE
+
+    def synthesize(self, text: str, output_wav: Path, **kwargs: Any) -> SynthResult:
+        sr = SAMPLE_RATE
+        dur = max(0.75, min(4.0, len(text) * 0.08))
+        t = np.arange(int(dur * sr)) / float(sr)
+        wav = (0.22 * np.sin(2.0 * np.pi * 320.0 * t)).astype(np.float32)
+        fade = min(len(wav) // 4, int(0.06 * sr))
+        if fade > 0:
+            wav[-fade:] *= np.linspace(1.0, 0.05, fade, dtype=np.float32)
+        _save_normalized_int16_wav(wav, output_wav, sr)
+        return SynthResult(
+            wav_path=str(output_wav),
+            sample_rate=sr,
+            num_samples=len(wav),
+            audio_duration_s=round(dur, 3),
+            frontend_ms=0.5,
+            tacotron2_ms=4.0,
+            vocoder_ms=4.0,
+            postprocess_ms=0.5,
+            total_ms=9.0,
+            rtf=round(0.009 / max(dur, 0.1), 4),
+            cache_hit=False,
+            hit_max_steps=False,
+            quantized=False,
+            quantize_mode="lazy_mock",
+            vocoder_mode="lazy_mock",
+            mode="lazy_mock",
+            trace={},
+        )
+
+
 class MultimodalRuntime:
-    """Thread-safe offline runtime backing /patient, /doctor, /monitor, and /workbench."""
+    """Thread-safe offline runtime backing /patient, /doctor, /monitor, and /workbench via live C+E pipeline."""
 
     def __init__(
         self,
         db_path: Path = DEFAULT_MULTIMODAL_DB,
         monitor_trace_path: Path = DEFAULT_MONITOR_TRACE,
         lazy_models: bool = False,
+        enable_quality_guard: bool = False,
     ) -> None:
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -106,48 +150,324 @@ class MultimodalRuntime:
         self.monitor_trace_path = Path(monitor_trace_path)
         self.lock = threading.RLock()
         self.lazy_models = lazy_models
+        self.enable_quality_guard = enable_quality_guard
 
         self._engines: Dict[str, Any] = {}
         self._evaluator: Optional[DualASREvaluator] = None
         self._guard: Optional[SpeechQualityGuard] = None
         self.ctrl = AdaptiveSpeechController()
-        self.dialog = DialogService()
 
-        # Active patient state for live UI synchronization
-        self.active_session_id = "sess-p001"
+        dialog_db = self.db_path.parent / f"{self.db_path.stem}_dialog.sqlite3"
+        self.dialog = DialogService(db_path=dialog_db, phase3=True, reference_date="2026-12-14")
+        self.dialog.phase3.publish_handoff = self._on_c_publish_handoff
+
+        self._ui_work_dir = self.db_path.parent / "ui_e_work"
+        self._e_service: Optional[EModuleService] = None
+        self._session_counter = 0
+        self.active_session_id = "sess-live-001"
         self.active_profile_id = "p001"
+        self._current_context: Optional[Dict[str, Any]] = None
+        self._prev_slot_values: Dict[str, str] = {}
+        self._corrected_fields: List[str] = []
+        self._awaiting_handoff_consent: bool = False
+        self._last_playback_result: Optional[Dict[str, Any]] = None
+
         self.patient_state: Dict[str, Any] = {
             "session_id": self.active_session_id,
             "profile_id": self.active_profile_id,
-            "turn_id": 3,
-            "gate_state": "WAIT_CONFIRM",
-            "reply_text": "您说的是头疼，已经持续三天，目前没有吃药，对吗？",
+            "turn_id": 1,
+            "dialog_phase": "idle",
+            "expected_slot": None,
+            "gate_state": "IDLE",
+            "awaiting_handoff": False,
+            "session_closed": False,
+            "needs_clarification": False,
+            "quality_issues": [],
+            "reply_text": "请说明您本次复诊主要哪里不舒服？",
             "segments": [
-                {"text": "您说的是", "is_key_field": False, "speed": 1.0, "pause_after_ms": 140, "duration_ms": 900, "field_labels": []},
-                {"text": "头疼，", "is_key_field": True, "speed": 0.78, "pause_after_ms": 220, "duration_ms": 950, "field_labels": ["chief_complaint"]},
-                {"text": "已经持续三天，", "is_key_field": True, "speed": 0.74, "pause_after_ms": 260, "duration_ms": 1450, "field_labels": ["duration", "corrected"]},
-                {"text": "目前没有吃药，", "is_key_field": True, "speed": 0.78, "pause_after_ms": 220, "duration_ms": 1350, "field_labels": ["current_medication"]},
-                {"text": "对吗？", "is_key_field": False, "speed": 1.0, "pause_after_ms": 0, "duration_ms": 750, "field_labels": []},
+                {"text": "请说明您本次复诊主要哪里不舒服？", "is_key_field": False, "speed": 1.0, "pause_after_ms": 0, "duration_ms": 1400, "field_labels": []},
             ],
-            "cards": [
-                {"field": "chief_complaint", "label": "主要不适", "value": "头疼", "status": "self_report", "corrected": False},
-                {"field": "duration", "label": "持续时间", "value": "三天", "status": "patient_corrected", "corrected": True},
-                {"field": "current_medication", "label": "当前用药", "value": "没有吃药", "status": "self_report", "corrected": False},
-            ],
+            "cards": [],
             "audio_b64": "",
             "sample_rate": SAMPLE_RATE,
             "rate_scale": 1.0,
             "repeat_count": 0,
-            "authorized_summary_id": "sum-p001-demo",
-            "last_plan_reasons": ["corrected_fields=['duration']->highlight_restate"],
+            "authorized_summary_id": "",
+            "last_plan_reasons": ["ready_for_patient_utterance"],
             "playback_control": "idle",
+            "c_connected": True,
         }
-        self._live_events: List[Dict[str, Any]] = []
         self._playback_buffer_depth = 0
         self._underrun_count = 0
 
         if not self.lazy_models:
             self._ensure_primary_engine()
+
+    def _get_e_service(self) -> EModuleService:
+        with self.lock:
+            if self._e_service is None:
+                synth = _LazyUiSynth() if self.lazy_models else self._ensure_primary_engine()
+                guard_obj = self._get_guard() if (self.enable_quality_guard and not self.lazy_models) else None
+                self._e_service = EModuleService(
+                    synthesizer=synth,
+                    player=MockAudioPlayer(speed_factor=0.0),
+                    work_dir=self._ui_work_dir,
+                    log_path=self.monitor_trace_path,
+                    mode="tn_psp_ec",
+                    clear_speech=True,
+                    trim_silence=True,
+                    enable_pipelined=False,
+                    auto_open_on_complete=False,
+                    quality_guard=guard_obj,
+                    quality_policy="selective" if guard_obj is not None else "none",
+                )
+            return self._e_service
+
+    def _on_c_publish_handoff(self, session_id: str, authorize: bool) -> None:
+        """Bridge verified C-module summary + confirmation proof directly into HandoffStore."""
+        c_summary = self.dialog.store.get(session_id)
+        if not c_summary:
+            return
+        confirmation = self.dialog.store.confirmation(session_id) or {}
+        if authorize and (
+            confirmation.get("consent") != 1 or confirmation.get("revision") != c_summary["revision"]
+        ):
+            raise ValueError("医生端授权必须绑定 C 已保存且获患者明确同意的版本")
+
+        fields_in = c_summary.get("fields") or {}
+        handoff_fields: Dict[str, Dict[str, str]] = {}
+        unconfirmed: List[str] = []
+        for key in HANDOFF_FIELD_KEYS:
+            item = fields_in.get(key)
+            if not isinstance(item, dict):
+                continue
+            status = item.get("status")
+            raw = (item.get("raw") or item.get("value") or "").strip()
+            val = (item.get("value") or raw).strip()
+            display = raw if (key == "current_medication" and raw) else val
+            if status in ("unknown", "skipped") or not display:
+                unconfirmed.append(key)
+                continue
+            src = item.get("source") or "self_report"
+            if src not in VALID_HANDOFF_SOURCES:
+                src = "self_report"
+            handoff_fields[key] = {"value": display, "source": src}
+
+        saved = self.handoff_store.save_summary(
+            summary_id=str(c_summary["summary_id"]),
+            session_id=str(c_summary["session_id"]),
+            revision=int(c_summary["revision"]),
+            fields=handoff_fields,
+            unconfirmed_fields=unconfirmed,
+            shared=bool(authorize),
+            confirmed_reply_id=confirmation.get("reply_id"),
+            confirmed_turn_id=confirmation.get("reply_turn"),
+            spoken_confirm_text=confirmation.get("spoken_text"),
+        )
+        self.patient_state["authorized_summary_id"] = str(saved["summary_id"])
+
+    def _refresh_cards_from_c(self, session_id: str) -> None:
+        """Read real slot state from active C session or saved SummaryStore."""
+        c_state = self.dialog.sessions.get(session_id)
+        raw_fields: Dict[str, Any] = {}
+        if c_state is not None and c_state.fields:
+            for k, v in c_state.fields.items():
+                raw_fields[k] = {"value": getattr(v, "raw", "") if k == "current_medication" else getattr(v, "value", ""), "status": getattr(v, "status", "reported"), "source": getattr(v, "source", "self_report")}
+        else:
+            stored = self.dialog.store.get(session_id)
+            if stored:
+                raw_fields = stored.get("fields") or {}
+
+        cards: List[Dict[str, Any]] = []
+        for k in HANDOFF_FIELD_KEYS:
+            item = raw_fields.get(k)
+            if not isinstance(item, dict):
+                continue
+            val = str(item.get("value") or "").strip()
+            if not val:
+                continue
+            prev_v = self._prev_slot_values.get(k)
+            if prev_v is not None and prev_v != val and k not in self._corrected_fields:
+                self._corrected_fields.append(k)
+            self._prev_slot_values[k] = val
+            is_corr = k in self._corrected_fields
+            cards.append(
+                {
+                    "field": k,
+                    "label": HANDOFF_FIELD_LABELS.get(k, k),
+                    "value": val,
+                    "status": "patient_corrected" if is_corr else str(item.get("source") or "self_report"),
+                    "corrected": is_corr,
+                }
+            )
+        self.patient_state["cards"] = cards
+
+    def start_live_session(self, session_id: Optional[str] = None, seed_turns: Optional[List[str]] = None) -> Dict[str, Any]:
+        """Start a fresh genuine C+E session and optionally replay real utterances."""
+        with self.lock:
+            self._session_counter += 1
+            sid = session_id or f"sess-ui-{int(time.time())}-{self._session_counter}"
+            self.active_session_id = sid
+            self._prev_slot_values = {}
+            self._corrected_fields = []
+            self._awaiting_handoff_consent = False
+            self._last_playback_result = None
+
+            svc = self._get_e_service()
+            svc.start_session(sid)
+            events = self.dialog.start_session(sid)
+            ctx = next((ev for ev in events if ev.get("event") == "TURN_CONTEXT"), None)
+            if ctx is not None:
+                self._current_context = ctx
+                svc.handle_turn_context(ctx)
+
+            self.patient_state.update({
+                "session_id": sid,
+                "turn_id": int(ctx["turn_id"]) if ctx else 1,
+                "dialog_phase": (ctx or {}).get("payload", {}).get("dialog_phase", "idle"),
+                "expected_slot": (ctx or {}).get("payload", {}).get("expected_slot"),
+                "gate_state": "COLLECTING",
+                "awaiting_handoff": False,
+                "session_closed": False,
+                "needs_clarification": False,
+                "quality_issues": [],
+                "reply_text": "您好，请说说您这次主要哪里不舒服？",
+                "cards": [],
+                "c_connected": True,
+            })
+            self.synthesize_patient_turn(self.patient_state["reply_text"], key_fields=[], corrected_fields=[], action="greeting")
+
+            if seed_turns:
+                for utt in seed_turns:
+                    self.handle_patient_action("user_utterance", utt)
+            return dict(self.patient_state)
+
+    def _drive_c_turn(self, user_text: str) -> Dict[str, Any]:
+        """Feed one real patient utterance into DialogService -> EModuleService -> DialogService playback loop."""
+        with self.lock:
+            sid = self.active_session_id
+            if sid not in self.dialog.sessions or self.dialog.is_closed(sid):
+                self.start_live_session()
+                sid = self.active_session_id
+            c_state = self.dialog.sessions[sid]
+            ctx = c_state.context
+            turn_id = int(ctx["turn_id"])
+            svc = self._get_e_service()
+
+            asr_ev = make_event(
+                "ASR_FINAL",
+                sid,
+                turn_id,
+                {"status": "ok", "final_text": user_text, "start_audio_ms": 0, "end_audio_ms": 1200},
+            )
+            out_events = self.dialog.handle(asr_ev)
+            self._refresh_cards_from_c(sid)
+
+            reply_ev = next((ev for ev in out_events if ev.get("event") == "REPLY_REQUEST"), None)
+            if reply_ev is None:
+                return dict(self.patient_state)
+
+            payload = reply_ev["payload"]
+            reply_text = str(payload.get("reply_text") or "")
+            action = str(payload.get("action") or "ask_slot")
+            hints = payload.get("speech_hints") or {}
+            kf = list(hints.get("key_fields") or [])
+
+            # Execute real EModuleService synthesis + quality guard + playback gating loop
+            pb_res, _ = svc.handle_reply_request(reply_ev)
+            if pb_res is None:
+                return dict(self.patient_state)
+            self._last_playback_result = pb_res
+
+            # Feed real PLAYBACK_RESULT back to C DialogService (handles confirmation proof & retries!)
+            after_pb = self.dialog.handle(pb_res)
+            next_ctx = next((ev for ev in after_pb if ev.get("event") == "TURN_CONTEXT"), None)
+            retry_reply = next((ev for ev in after_pb if ev.get("event") == "REPLY_REQUEST"), None)
+
+            if pb_res["payload"].get("status") != "completed":
+                # Handle fail-closed quality_guard_rejected cleanly (bounded retry or safe text fallback)
+                while retry_reply is not None:
+                    pb_retry, _ = svc.handle_reply_request(retry_reply)
+                    if pb_retry is None:
+                        break
+                    after_pb = self.dialog.handle(pb_retry)
+                    pb_res = pb_retry
+                    if pb_res["payload"].get("status") == "completed":
+                        next_ctx = next((ev for ev in after_pb if ev.get("event") == "TURN_CONTEXT"), None)
+                        break
+                    retry_reply = next((ev for ev in after_pb if ev.get("event") == "REPLY_REQUEST"), None)
+
+            if pb_res["payload"].get("status") != "completed":
+                t_info = pb_res["payload"].get("timing") or {}
+                qg = t_info.get("quality_guard") or {}
+                self.patient_state.update({
+                    "gate_state": "QUALITY_BLOCKED",
+                    "needs_clarification": True,
+                    "quality_issues": list(qg.get("issues") or [pb_res["payload"].get("error_code", "quality_guard_rejected")]),
+                    "reply_text": str(t_info.get("display_text_fallback") or reply_text),
+                    "audio_b64": "",
+                    "session_closed": self.dialog.is_closed(sid),
+                    "playback_control": "blocked",
+                })
+                return dict(self.patient_state)
+
+            if next_ctx is not None:
+                self._current_context = next_ctx
+                svc.handle_turn_context(next_ctx)
+
+            closed = self.dialog.is_closed(sid)
+            c_state_after = self.dialog.sessions.get(sid)
+            q_obj = c_state_after.phase3.question if (c_state_after and c_state_after.phase3) else None
+            awaiting_handoff = bool(q_obj is not None and getattr(q_obj, "kind", None) == "handoff")
+            self._awaiting_handoff_consent = awaiting_handoff
+
+            if next_ctx is not None:
+                d_phase = str((next_ctx.get("payload") or {}).get("dialog_phase") or "collecting")
+                exp_slot = (next_ctx.get("payload") or {}).get("expected_slot")
+                new_turn = int(next_ctx["turn_id"])
+            else:
+                d_phase = "closed"
+                exp_slot = None
+                new_turn = turn_id
+
+            self.patient_state["turn_id"] = new_turn
+            self.patient_state["dialog_phase"] = d_phase
+            self.patient_state["expected_slot"] = exp_slot
+            self.patient_state["awaiting_handoff"] = awaiting_handoff
+            self.patient_state["session_closed"] = closed
+            self.patient_state["needs_clarification"] = False
+            self.patient_state["quality_issues"] = []
+
+            if closed and action == "handoff_authorized":
+                self.patient_state["gate_state"] = "CONFIRMED_SHARED"
+            elif awaiting_handoff:
+                self.patient_state["gate_state"] = "AWAITING_HANDOFF_CONSENT"
+            elif d_phase == "confirming":
+                self.patient_state["gate_state"] = "WAIT_CONFIRM"
+            elif closed:
+                self.patient_state["gate_state"] = "SESSION_CLOSED"
+            else:
+                self.patient_state["gate_state"] = "COLLECTING"
+
+            self.synthesize_patient_turn(
+                reply_text,
+                key_fields=kf,
+                corrected_fields=list(self._corrected_fields),
+                action=action,
+            )
+            return dict(self.patient_state)
+
+    def close(self) -> None:
+        """Cleanly release SQLite connections."""
+        for obj in (self.handoff_store, self.voice_store):
+            try:
+                obj.close()
+            except Exception:
+                pass
+        try:
+            self.dialog.store.conn.close()
+        except Exception:
+            pass
 
     def _ensure_primary_engine(self) -> Any:
         return self._get_engine("matcha_vocos")
@@ -223,7 +543,7 @@ class MultimodalRuntime:
         plan = self.ctrl.decide(env_p, user_p, sem)
         _, segs = plan_dynamic_segments(text, sem, plan)
 
-        eng = self._ensure_primary_engine()
+        eng = _LazyUiSynth() if self.lazy_models else self._ensure_primary_engine()
         sr = int(getattr(eng, "sample_rate", SAMPLE_RATE))
         chunks: List[np.ndarray] = []
         seg_meta: List[Dict[str, Any]] = []
@@ -286,7 +606,10 @@ class MultimodalRuntime:
         return self.patient_state
 
     def handle_patient_action(self, action: str, user_text: str = "") -> Dict[str, Any]:
-        """Execute patient UI actions: relisten, slow_down, confirm, interrupt, user_utterance."""
+        """Execute patient UI actions via live C+E pipeline: reset_session, relisten, slow_down, confirm, interrupt, user_utterance."""
+        if action == "reset_session":
+            return self.start_live_session()
+
         if action == "slow_down":
             self.voice_store.record_slow_down_request(self.active_profile_id, step=0.08)
             self.patient_state["gate_state"] = "SPEAKING"
@@ -300,34 +623,20 @@ class MultimodalRuntime:
             return self.synthesize_patient_turn(self.patient_state["reply_text"])
 
         if action == "confirm":
-            sid = self.patient_state.get("authorized_summary_id") or "sum-p001-demo"
-            cur = self.handoff_store.read_handoff(sid)
-            if cur.get("status") == "not_found":
-                self.handoff_store.save_summary(
-                    summary_id=sid,
-                    session_id=self.active_session_id,
-                    revision=1,
-                    fields={
-                        "chief_complaint": {"value": "头疼", "source": "self_report"},
-                        "duration": {"value": "三天", "source": "self_report"},
-                        "current_medication": {"value": "没有吃药", "source": "self_report"},
-                    },
-                    unconfirmed_fields=["associated_symptoms"],
-                    shared=True,
-                    confirmed_reply_id="r-ui-confirm",
-                    confirmed_turn_id=self.patient_state["turn_id"],
-                    spoken_confirm_text=self.patient_state["reply_text"],
-                )
-            else:
-                meta = self.handoff_store.list_handoffs()
-                rev = 1
-                for item in meta:
-                    if item["summary_id"] == sid:
-                        rev = int(item["revision"])
-                        break
-                self.handoff_store.authorize_handoff(sid, rev)
-            self.patient_state["gate_state"] = "CONFIRMED_SHARED"
-            self.patient_state["playback_control"] = "completed"
+            # Drive real C state machine confirmation & privacy handoff consent instead of local JS mock state
+            if self.patient_state.get("gate_state") == "QUALITY_BLOCKED":
+                return dict(self.patient_state)
+            sid = self.active_session_id
+            if sid in self.dialog.sessions and not self.dialog.is_closed(sid):
+                c_state = self.dialog.sessions[sid]
+                q_obj = c_state.phase3.question if c_state.phase3 else None
+                if q_obj is not None and getattr(q_obj, "kind", None) == "handoff":
+                    return self._drive_c_turn("我同意把摘要给医生看")
+                if (c_state.context.get("payload") or {}).get("dialog_phase") == "confirming":
+                    st_after = self._drive_c_turn("对")
+                    if user_text == "auto_share" and st_after.get("awaiting_handoff"):
+                        return self._drive_c_turn("我同意把摘要给医生看")
+                    return st_after
             return dict(self.patient_state)
 
         if action == "interrupt":
@@ -336,23 +645,7 @@ class MultimodalRuntime:
             return dict(self.patient_state)
 
         if action == "user_utterance" and user_text.strip():
-            # Route through real C-module dialog if session exists or echo clinical slot extraction
-            self.patient_state["turn_id"] = int(self.patient_state["turn_id"]) + 1
-            if "两天" in user_text or "三天" in user_text or "五天" in user_text:
-                new_dur = "五天" if "五天" in user_text else ("三天" if "三天" in user_text else "两天")
-                for c in self.patient_state["cards"]:
-                    if c["field"] == "duration":
-                        c["value"] = new_dur
-                        c["status"] = "patient_corrected"
-                        c["corrected"] = True
-                reply = f"已帮您把持续时间更正为{new_dur}，主要不适是头疼，目前没有吃药，确认无误吗？"
-                kf = [
-                    {"field": "chief_complaint", "spoken_text": "头疼"},
-                    {"field": "duration", "spoken_text": new_dur},
-                    {"field": "current_medication", "spoken_text": "没有吃药"},
-                ]
-                return self.synthesize_patient_turn(reply, key_fields=kf, corrected_fields=["duration"])
-            return self.synthesize_patient_turn(f"明白，您刚才说的是：{user_text.strip()}，请问还有需要修改的吗？", corrected_fields=[])
+            return self._drive_c_turn(user_text.strip())
 
         return dict(self.patient_state)
 
@@ -513,7 +806,7 @@ class MultimodalRuntime:
 
 
 def seed_multimodal_demo_data(runtime: MultimodalRuntime) -> None:
-    """Seed realistic synthetic pre-visit records with multi-revision authorization history."""
+    """Seed doctor comparison records and drive a genuine multi-turn live C+E previsit session."""
     st = runtime.handoff_store
     st.save_summary(
         summary_id="sum-p001-demo",
@@ -564,6 +857,11 @@ def seed_multimodal_demo_data(runtime: MultimodalRuntime) -> None:
         },
         unconfirmed_fields=["current_medication"],
         shared=False,
+    )
+    # Initialize genuine live C+E previsit session at the confirmation step (with real revision correction!)
+    runtime.start_live_session(
+        session_id="sess-live-demo",
+        seed_turns=["头疼", "两天", "没有吃药", "不对，不是两天，是三天"],
     )
 
 
@@ -680,13 +978,14 @@ def _build_patient_html() -> str:
     <div class="btn-row">
       <button class="big-btn btn-repeat" onclick="doAction('relisten')">↻ 再听一遍</button>
       <button class="big-btn btn-slow" onclick="doAction('slow_down')">◔ 说慢一点</button>
-      <button class="big-btn btn-confirm" onclick="doAction('confirm')">✓ 确认无误</button>
+      <button class="big-btn btn-confirm" id="confirmBtn" onclick="doAction('confirm')">✓ 确认无误</button>
     </div>
 
     <div class="card ctrl-bar">
-      <input id="uttInput" type="text" placeholder="模拟患者语音输入，例如：不对，我是持续五天了" />
+      <input id="uttInput" type="text" placeholder="真实 C+E 对话输入，例如：我头疼 / 不是两天是三天 / 我同意把摘要给医生看" />
       <button class="small-btn primary" onclick="sendUtterance()">发送语音回合</button>
-      <button class="small-btn danger" onclick="doAction('interrupt')">■ 停止/打断播报</button>
+      <button class="small-btn" onclick="doAction('reset_session')">↺ 新建真实会话</button>
+      <button class="small-btn danger" onclick="doAction('interrupt')">■ 停止播报</button>
       <button class="small-btn" onclick="playSynced()">▶ 分段同步试听</button>
     </div>
   </div>
@@ -702,15 +1001,30 @@ def _build_patient_html() -> str:
 
   function renderState(st) {{
     curState = st;
-    document.getElementById("turnLine").textContent = `离线预问诊 · 第 ${{st.turn_id}} 轮`;
+    document.getElementById("turnLine").textContent = `C+E 真实闭环 · 会话 ${{st.session_id || ''}} · 第 ${{st.turn_id}} 轮`;
     document.getElementById("rateBadge").textContent = `语速 ${{Number(st.rate_scale || 1.0).toFixed(2)}}× | 重听 ${{st.repeat_count || 0}} 次`;
     const mapTitle = {{
-      "WAIT_CONFIRM": "待您核对确认",
+      "IDLE": "等待患者语音输入",
+      "COLLECTING": "C 对话槽位采集中",
+      "WAIT_CONFIRM": "待您核对记录无误",
+      "AWAITING_HANDOFF_CONSENT": "请确认是否授权医生查看",
       "SPEAKING": "正在为您播报",
-      "CONFIRMED_SHARED": "已确认并授权同步至医生端",
+      "CONFIRMED_SHARED": "已确认并经 C+E 授权同步至医生端",
+      "SESSION_CLOSED": "本轮预问诊已安全结束",
+      "QUALITY_BLOCKED": "质量门控拦截：语音核验未通过，请以文字核对",
       "PAUSED_BY_PATIENT": "已暂停当前播报"
     }};
-    document.getElementById("statusTitle").textContent = mapTitle[st.gate_state] || st.gate_state;
+    const titleEl = document.getElementById("statusTitle");
+    titleEl.textContent = mapTitle[st.gate_state] || st.gate_state;
+    titleEl.style.color = st.gate_state === "QUALITY_BLOCKED" ? "var(--red)" : "var(--blue)";
+    const cBtn = document.getElementById("confirmBtn");
+    if (st.awaiting_handoff) {{
+      cBtn.textContent = "✓ 同意授权医生查看";
+    }} else if (st.gate_state === "CONFIRMED_SHARED") {{
+      cBtn.textContent = "✓ 已授权交接";
+    }} else {{
+      cBtn.textContent = "✓ 确认信息无误";
+    }}
 
     const sub = document.getElementById("subtitleBox");
     sub.innerHTML = "";
@@ -1289,8 +1603,11 @@ def create_multimodal_server(
             payload = json.loads(raw.decode("utf-8")) if raw else {}
 
             if path == "/api/patient/action":
-                st = runtime.handle_patient_action(str(payload.get("action") or ""), str(payload.get("text") or ""))
-                self._send_json(st)
+                try:
+                    st = runtime.handle_patient_action(str(payload.get("action") or ""), str(payload.get("text") or ""))
+                    self._send_json(st)
+                except Exception as exc:
+                    self._send_json({"error": f"{type(exc).__name__}: {exc}"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
                 return
             if path.startswith("/api/handoff_revoke/"):
                 sid = unquote(path[len("/api/handoff_revoke/") :]).strip()
@@ -1322,8 +1639,6 @@ def main(argv: Optional[List[str]] = None) -> int:
     rt = MultimodalRuntime(db_path=args.db, monitor_trace_path=args.trace, lazy_models=args.lazy_models)
     if args.demo_seed:
         seed_multimodal_demo_data(rt)
-        if not args.lazy_models:
-            rt.synthesize_patient_turn(rt.patient_state["reply_text"])
 
     server = create_multimodal_server(rt, host=args.host, port=args.port)
     print(f"多模态离线平台已启动：http://{args.host}:{args.port}/patient | /doctor | /monitor | /workbench", flush=True)
@@ -1333,8 +1648,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         pass
     finally:
         server.server_close()
-        rt.handoff_store.close()
-        rt.voice_store.close()
+        rt.close()
     return 0
 
 

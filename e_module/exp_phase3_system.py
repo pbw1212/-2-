@@ -195,13 +195,13 @@ def run_direction4_experiments(threads: int = 2) -> Dict[str, Any]:
                 "field_confirm_accuracy": _mean(mm_eff_accs, 4),
                 "mean_relisten_requests": _mean(mm_repeats, 3),
             },
-            "note": "audio_only 使用 5 dB 真实噪声离线 ASR 实测；visual_card_coverage 实测 plan_dynamic_segments 同步字幕与结构化关键字段卡片完整性；dual_channel_effective_accuracy 为双通道理论有效覆盖率（声学召回>=0.5 且视觉卡片完整时互补），非真人阅读试验。",
+            "note": "audio_only 使用 5 dB 真实噪声离线 ASR 代理召回实测；visual_card_coverage 实测 plan_dynamic_segments 同步字幕与结构化关键字段卡片完整性；dual_channel_effective_accuracy 为双通道理论覆盖上界（声学召回>=0.5 且视觉卡片完整时互补），非真人阅读确认试验。",
         }
 
         # ------------------------------------------------------------------
-        # Exp 4B: Fixed Clear Speech vs Personalized Adaptive Broadcast (20 sessions)
+        # Exp 4B: Fixed Clear Speech vs Personalized Adaptive v2 Broadcast (20 sessions)
         # ------------------------------------------------------------------
-        print("[Dir4-4B] Running Fixed vs Personalized Adaptive broadcast across 20 sessions...", flush=True)
+        print("[Dir4-4B] Running Fixed vs Personalized Adaptive v2 broadcast across 20 sessions...", flush=True)
         v_store = PersonalizedVoiceStore(tmp_dir / "voice_prof.sqlite3")
         profiles = [
             ("quiet_fast", EnvironmentProfile("quiet", 32.0), UserProfile("p1", 1.05, False, 0)),
@@ -216,7 +216,7 @@ def run_direction4_experiments(threads: int = 2) -> Dict[str, Any]:
             _, env_p, usr_p = profiles[s_idx % len(profiles)]
             v_store.save_profile(usr_p)
             loaded_u = v_store.get_profile(usr_p.profile_id)
-            sp = clinic_t2[s_idx % len(clinic_t2)]
+            sp = clinic_t2[(30 + s_idx) % len(clinic_t2)]
 
             # Fixed baseline
             wf_p = tmp_dir / f"4b_fix_{s_idx}.wav"
@@ -234,7 +234,7 @@ def run_direction4_experiments(threads: int = 2) -> Dict[str, Any]:
             )
             sr_f, pcm_f = wavfile.read(str(wf_p))
             wf = pcm_f.astype(np.float32) / 32768.0
-            wf_n = mix_noise_from_pool(wf, sr_f, env_p.env_type, None if env_p.estimated_snr_db > 25 else env_p.estimated_snr_db, seed=100 + s_idx, noise_manifest=noise_manifest)
+            wf_n = mix_noise_from_pool(wf, sr_f, env_p.env_type, None if env_p.estimated_snr_db > 25 else env_p.estimated_snr_db, seed=100 + s_idx, noise_manifest=noise_manifest, clip_split="test")
             ev_f = evaluator.evaluate_utterance(wf_n, sr_f, sp.text, target_fields=sp.target_fields, use_both=True)
             rec_f = ev_f["dual_field_recall"] or 0.0
             rep_f = 1 if (rec_f < 1.0 or loaded_u.explicit_slow_request) else 0
@@ -242,29 +242,48 @@ def run_direction4_experiments(threads: int = 2) -> Dict[str, Any]:
             fixed_recs.append(rec_f)
             fixed_reps.append(rep_f)
 
-            # Personalized adaptive
-            sem = SemanticContext("correction_restate" if sp.has_correction else "multi_field_confirm", 2, (sp.speech_hints or {}).get("key_fields", []), list(sp.corrected_fields), bool(sp.negation_terms), len(sp.text))
+            # Personalized adaptive v2 (Multi-Strategy Selector) — neutral semantic context isolates user profile effect
+            sem = SemanticContext("multi_field_confirm", 2, (sp.speech_hints or {}).get("key_fields", []), [], bool(sp.negation_terms), len(sp.text))
             plan = ctrl.decide(env_p, loaded_u, sem)
             wp_p = tmp_dir / f"4b_pers_{s_idx}.wav"
-            engine.synthesize(
-                sp.text,
-                wp_p,
-                mode="tn_psp_ec",
-                action=sp.action,
-                pause_ms=plan.pause_ms,
-                short_pause_ms=plan.short_pause_ms,
-                use_cache=False,
-                cacheable=False,
-                clear_speech=True,
-                trim_silence=True,
-                speech_hints=sp.speech_hints,
-                speaking_style="field_protected",
-                override_key_speed=plan.key_field_speed,
-                override_non_key_speed=plan.base_speed,
-            )
+            intact_rhythm = (plan.strategy_mode != "reinforced_restate" and abs(plan.key_field_speed - 1.0) < 1e-3)
+            if intact_rhythm:
+                engine.synthesize(
+                    sp.text,
+                    wp_p,
+                    mode="tn_psp_ec",
+                    action=sp.action,
+                    use_cache=False,
+                    cacheable=False,
+                    clear_speech=False,
+                    trim_silence=False,
+                    speaking_style="default",
+                    override_speed=plan.base_speed,
+                    use_hint_segmentation=False,
+                    apply_eq=False,
+                )
+            else:
+                engine.synthesize(
+                    sp.text,
+                    wp_p,
+                    mode="tn_psp_ec",
+                    action=sp.action,
+                    pause_ms=plan.pause_ms,
+                    short_pause_ms=plan.short_pause_ms,
+                    key_pause_ms=plan.key_pause_ms,
+                    use_cache=False,
+                    cacheable=False,
+                    clear_speech=True,
+                    trim_silence=True,
+                    speech_hints=sp.speech_hints,
+                    speaking_style="field_protected",
+                    override_key_speed=plan.key_field_speed,
+                    override_non_key_speed=plan.base_speed,
+                    apply_eq=False,
+                )
             sr_p, pcm_p = wavfile.read(str(wp_p))
-            wp = apply_acoustic_enhancement(pcm_p.astype(np.float32) / 32768.0, sr=sr_p, method="adaptive_clear_speech", env=env_p, plan=plan)
-            wp_n = mix_noise_from_pool(wp, sr_p, env_p.env_type, None if env_p.estimated_snr_db > 25 else env_p.estimated_snr_db, seed=100 + s_idx, noise_manifest=noise_manifest)
+            wp = apply_acoustic_enhancement(pcm_p.astype(np.float32) / 32768.0, sr=sr_p, method=plan.enhancement_method, env=env_p, plan=plan)
+            wp_n = mix_noise_from_pool(wp, sr_p, env_p.env_type, None if env_p.estimated_snr_db > 25 else env_p.estimated_snr_db, seed=100 + s_idx, noise_manifest=noise_manifest, clip_split="test")
             ev_p = evaluator.evaluate_utterance(wp_n, sr_p, sp.text, target_fields=sp.target_fields, use_both=True)
             rec_p = ev_p["dual_field_recall"] or 0.0
             rep_p = 1 if rec_p < 1.0 else 0
@@ -275,7 +294,7 @@ def run_direction4_experiments(threads: int = 2) -> Dict[str, Any]:
 
         exp4b = {
             "session_count": 20,
-            "rule_note": "统一采用 dual_field_recall < 1.0 作为字段漏检重听阈值；当患者显式请求慢速（explicit_slow_request=True）时，固定播报因无法降速额外触发 1 次重听，而个性化播报已按显式偏好调整语速。",
+            "rule_note": "采用多策略选择器 v2；统一以 dual_field_recall < 1.0 作为字段漏检重听阈值，显式慢速画像（explicit_slow_request=True）在固定方案下额外计入 1 次因语速不匹配触发的重听。",
             "fixed_broadcast": {
                 "mean_effective_task_time_s": _mean(fixed_durs, 3),
                 "mean_relisten_count": _mean(fixed_reps, 3),
@@ -353,6 +372,7 @@ def run_direction4_experiments(threads: int = 2) -> Dict[str, Any]:
 
         exp4c = {
             "sample_count": 20,
+            "scope_note": "本地局部调度与首段合成就绪延迟基准（B 端点判停 + D FrameScorer/CAM++ ONNX 前向 + C 对话决策 + E TTFA），不含实时麦克风拾音/ASR 及物理扬声器出声，不可与第二阶段树莓派整机物理响应（4.28 s）直接对比。",
             "serial": {
                 "e2e_ttfa_p50_ms": _pct(serial_ttfa, 50),
                 "e2e_ttfa_p90_ms": _pct(serial_ttfa, 90),
@@ -602,22 +622,25 @@ def _render_markdown(report: Dict[str, Any]) -> str:
     c = report["exp4c_serial_vs_parallel"]
     e = report["exp4e_50turn_stress_test"]
     lines = [
-        f"# 方向 04：多模态适老交互终端与整机系统评测报告（{p['system']} / {p['machine']}）",
+        f"# 方向 04：多模态适老交互终端与系统级性能基准报告（{p['system']} / {p['machine']}）",
         "",
-        f"## 4A. 纯语音 vs 语音+同步字幕多模态确认对照 (5 dB 真实噪声, N=30)",
-        f"- 纯语音字段确认正确率：`{a['audio_only']['field_confirm_accuracy']}`，平均重听请求：`{a['audio_only']['mean_relisten_requests']}`",
-        f"- 视觉字幕/卡片结构覆盖率：`{a['multimodal_audio_plus_subtitles']['visual_card_coverage']}`，双通道理论有效正确率：`{a['multimodal_audio_plus_subtitles']['dual_channel_effective_accuracy']}`，平均重听请求：`{a['multimodal_audio_plus_subtitles']['mean_relisten_requests']}`",
-        f"- 注：{a['note']}",
+        f"## 4A. 纯语音 ASR 代理 vs 语音+同步字幕双通道理论覆盖对照 (5 dB 真实噪声, N=30)",
+        f"- 纯语音离线 ASR 字段召回：`{a['audio_only']['field_confirm_accuracy']}`，模拟重听请求：`{a['audio_only']['mean_relisten_requests']}`",
+        f"- 视觉字幕/卡片结构覆盖率：`{a['multimodal_audio_plus_subtitles']['visual_card_coverage']}`，双通道理论覆盖上界：`{a['multimodal_audio_plus_subtitles']['dual_channel_effective_accuracy']}`，重听请求：`{a['multimodal_audio_plus_subtitles']['mean_relisten_requests']}`",
+        f"- 口径说明：{a['note']}",
         "",
-        "## 4B. 固定适老播报 vs 个性化自适应播报 (20 轮典型用户/噪声画像)",
+        "## 4B. 固定适老播报 vs 个性化自适应（Selector v2）播报 (20 轮典型用户/噪声画像)",
         f"- 固定播报：有效任务时长 `{b['fixed_broadcast']['mean_effective_task_time_s']} s`，重听率 `{b['fixed_broadcast']['mean_relisten_count']}`，召回率 `{b['fixed_broadcast']['dual_field_recall']}`",
-        f"- 个性化自适应：有效任务时长 `{b['personalized_adaptive']['mean_effective_task_time_s']} s`，重听率 `{b['personalized_adaptive']['mean_relisten_count']}`，召回率 `{b['personalized_adaptive']['dual_field_recall']}`",
+        f"- 个性化自适应 v2：有效任务时长 `{b['personalized_adaptive']['mean_effective_task_time_s']} s`，重听率 `{b['personalized_adaptive']['mean_relisten_count']}`，召回率 `{b['personalized_adaptive']['dual_field_recall']}`",
         "",
-        "## 4C. 顺序执行 vs 并行流水线调度（端到端首段响应延迟 N=20）",
+        "## 4C. 顺序执行 vs 并行流水线调度（本地局部调度+首段合成就绪延迟 N=20）",
+        f"- 口径界定：{c['scope_note']}",
         f"- 顺序整句执行：P50=`{c['serial']['e2e_ttfa_p50_ms']} ms` / P90=`{c['serial']['e2e_ttfa_p90_ms']} ms`",
         f"- 并行+分段先播：P50=`{c['parallel_pipelined']['e2e_ttfa_p50_ms']} ms` / P90=`{c['parallel_pipelined']['e2e_ttfa_p90_ms']} ms`（P50 降幅 **`{c['p50_reduction_pct']}%`**，欠载 `{c['parallel_pipelined']['total_underrun_count']}`）",
         "",
-        "## 4D. 单模块 (E) vs 五模块并发 (A+B+C+D+E) 资源与合成性能",
+        "## 4D. 单模块 (E) vs 五模块代理负载并发资源与合成性能",
+        "",
+        "> 并发负载说明：A 为 Zipformer 真实解码；B 为能量帧 `Detector` 判停；C 为 `DialogService` 会话决策；D 为 `FrameScorer` + CAM++ ONNX 前向（80 维频谱张量输入）；E 为 Matcha+Vocos 分段流式合成。",
         "",
         "| 线程数 | 模式 | 平均 CPU (%) | RSS 内存 (MB) | RTF P50 | TTFA P50 (ms) |",
         "| :---: | :--- | ---: | ---: | ---: | ---: |",
@@ -630,10 +653,10 @@ def _render_markdown(report: Dict[str, Any]) -> str:
 
     lines.extend([
         "",
-        "## 4E. 50 轮连续稳定性压力测试（10 会话 × 5 轮）",
+        "## 4E. 50 轮连续稳定性压力回归（EModuleService + 真实 Matcha + 质量核验 + MockAudioPlayer，10 会话 × 5 轮）",
         f"- 轮次完成率：`{e['completed_turns']}/{e['total_turns']}`（`{e['completion_rate']}`）",
         f"- 注入播报故障恢复次数：`{e['playback_fault_recoveries']}`，质量自检触发次数：`{e['quality_guard_checks']}`，医生端授权交接：`{e['handoff_authorized_sessions']}/10`",
-        f"- 前 10 轮 vs 后 10 轮耗时：`{e['first_10_turns_latency_ms']} ms` -> `{e['last_10_turns_latency_ms']} ms`",
+        f"- 前 10 轮 vs 后 10 轮单轮耗时：`{e['first_10_turns_latency_ms']} ms` -> `{e['last_10_turns_latency_ms']} ms`",
         f"- 前 10 轮 vs 后 10 轮进程 RSS：`{e['first_10_turns_rss_mb']} MB` -> `{e['last_10_turns_rss_mb']} MB`（总增长 `{e['rss_growth_mb']} MB`）",
         f"- 真实监控流水日志：`{e['monitor_trace_path']}`",
         "",

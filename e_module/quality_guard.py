@@ -186,7 +186,7 @@ def check_audio_signal(
     active_rms = float(np.mean(rms_frames[active_mask])) if np.any(active_mask) else float(np.mean(rms_frames))
 
     issues: List[str] = []
-    if peak < 0.012 or active_rms < 0.008 or active_ratio < 0.12:
+    if peak < 0.020 or active_rms < 0.010 or active_ratio < 0.12:
         issues.append("silence_abnormal")
 
     if clip_rate > 0.004:
@@ -199,6 +199,15 @@ def check_audio_signal(
         issues.append("abnormal_trailing_or_slow")
     elif cps > 11.5 or (n_chars >= 6 and dur_s < 0.45):
         issues.append("abnormal_short_truncation")
+
+    # Catch prolonged dead/buzz tails even on long utterances where whole-clip CPS stays >= 1.35
+    speech_thresh = max(0.015, 0.12 * peak)
+    strong_frames = np.where(rms_frames >= speech_thresh)[0]
+    if strong_frames.size > 0:
+        last_active_end_s = float(min(len(x), int(strong_frames[-1]) * hop + frame_len) / sr)
+        trailing_low_energy_s = dur_s - last_active_end_s
+        if trailing_low_energy_s > 1.8 and "abnormal_trailing_or_slow" not in issues:
+            issues.append("abnormal_trailing_or_slow")
 
     # Tail truncation heuristic: detect abrupt high-energy ending in the final 40 ms
     tail_win = min(len(x), int(0.040 * sr))
@@ -244,15 +253,11 @@ def verify_medical_utterance(
         drug_terms=drug_terms,
     )
 
-    # Prefer SenseVoice (fast single-pass CTC) if loaded, or Zipformer; cross-check if use_dual_asr=True
+    # Primary ASR pass (SenseVoice fast CTC, fallback to Zipformer)
     if evaluator.sensevoice is not None:
         hyp_primary, _ = evaluator.transcribe_sensevoice(wav, sr)
     else:
         hyp_primary, _ = evaluator.transcribe_zipformer(wav, sr)
-
-    hyp_secondary = ""
-    if use_dual_asr and evaluator.zipformer is not None and evaluator.sensevoice is not None:
-        hyp_secondary, _ = evaluator.transcribe_zipformer(wav, sr)
 
     def _check_single_hyp(hyp: str) -> Tuple[float, float, Optional[float], Optional[float], Optional[float], float, List[str], List[str]]:
         ref_c = clean_for_cer(ref_text)
@@ -267,17 +272,33 @@ def verify_medical_utterance(
         homophones: List[str] = []
         weighted_err = cer * w_cfg.general_char_weight
 
-        if neg_acc is not None and neg_acc < 1.0:
+        # Explicit negation polarity-flip check (e.g. 没有吃药 -> 在吃药, 暂未做过 -> 已经做过)
+        polarity_pairs = (
+            ("没有吃药", "在吃药", ("没有", "没", "未")),
+            ("未服用", "已服用", ("未", "没有", "没")),
+            ("没有药物过敏", "有药物过敏", ("没有", "无", "未")),
+            ("暂未做过", "已经做过", ("暂未", "未", "没有", "没")),
+            ("没有停用", "已经停用", ("没有", "未", "没")),
+            ("没有发热", "有发热", ("没有", "无", "未")),
+        )
+        polarity_flipped = False
+        for neg_pat, aff_pat, cues in polarity_pairs:
+            if neg_pat in ref_text and aff_pat in hyp and not any(c in hyp for c in cues):
+                polarity_flipped = True
+                break
+        if polarity_flipped:
+            issues.append("negation_polarity_flip")
+            weighted_err += w_cfg.negation_weight
+        elif neg_acc is not None and neg_acc < 1.0:
             issues.append("negation_omission")
             weighted_err += (1.0 - neg_acc) * w_cfg.negation_weight
 
         if num_acc is not None and num_acc < 1.0:
-            # Check if mismatched digit only happened via exact pinyin match (rare for numbers, e.g. 四/十)
             issues.append("numeric_mismatch")
             weighted_err += (1.0 - num_acc) * w_cfg.numeric_weight
 
         if drug_acc is not None and drug_acc < 1.0:
-            missing_drugs = [d for d in targets["drug_terms"] if d not in hyp and clean_for_cer(d) not in hyp_c]
+            missing_drugs = [d for d in targets["drug_terms"] if not _match_term(d, hyp, hyp_c)]
             real_miss = []
             for d in missing_drugs:
                 if _pinyin_match(d, hyp):
@@ -295,6 +316,20 @@ def verify_medical_utterance(
             real_field_miss = []
             for tf in uncovered_fields:
                 if _match_term(tf, hyp, hyp_c):
+                    continue
+                # Handle non-contiguous abbreviated targets like '没有心脏手术' in '也没有做过心脏手术'
+                matched_split = False
+                if tf not in ref_text:
+                    for cue in ("没有", "未", "切勿", "不要"):
+                        if tf.startswith(cue) and len(tf) > len(cue) + 1:
+                            tail = tf[len(cue) :]
+                            if cue in ref_text and tail in ref_text:
+                                tail_ok = _match_term(tail, hyp, hyp_c) or _pinyin_match(tail, hyp)
+                                cue_ok = compute_term_accuracy(hyp, [cue], is_negation=True) == 1.0
+                                if tail_ok and cue_ok:
+                                    matched_split = True
+                                    break
+                if matched_split:
                     continue
                 norm_tf, _, _ = normalize_text(tf)
                 if _pinyin_match(tf, hyp) or _pinyin_match(norm_tf, hyp):
@@ -318,22 +353,24 @@ def verify_medical_utterance(
     cer, recall, neg_acc, num_acc, drug_acc, w_err, issues, homophones = _check_single_hyp(hyp_primary)
     chosen_hyp = hyp_primary
 
-    # Dual ASR confirmation: if primary flagged an error, verify whether secondary ASR agrees
-    # (prevents single-ASR false alarms when TTS actually spoke clearly)
-    if issues and hyp_secondary:
-        cer2, rec2, neg2, num2, drug2, w_err2, issues2, homo2 = _check_single_hyp(hyp_secondary)
-        if not issues2 and cer2 < cer:
-            chosen_hyp = hyp_secondary
-            cer, recall, neg_acc, num_acc, drug_acc, w_err, issues, homophones = (
-                cer2,
-                rec2,
-                neg2,
-                num2,
-                drug2,
-                w_err2,
-                issues2,
-                homo2 + [f"primary_asr_disagreed:{hyp_primary}"],
-            )
+    # On-demand dual-ASR consensus: only invoke Zipformer when primary ASR flags a suspicion,
+    # keeping normal-traffic overhead minimal while filtering single-ASR false alarms.
+    if issues and use_dual_asr and evaluator.zipformer is not None and evaluator.sensevoice is not None:
+        hyp_secondary, _ = evaluator.transcribe_zipformer(wav, sr)
+        if hyp_secondary:
+            cer2, rec2, neg2, num2, drug2, w_err2, issues2, homo2 = _check_single_hyp(hyp_secondary)
+            if not issues2 and "negation_polarity_flip" not in issues:
+                chosen_hyp = hyp_secondary
+                cer, recall, neg_acc, num_acc, drug_acc, w_err, issues, homophones = (
+                    cer2,
+                    rec2,
+                    neg2,
+                    num2,
+                    drug2,
+                    w_err2,
+                    issues2,
+                    homo2 + [f"primary_asr_disagreed:{hyp_primary}"],
+                )
 
     return ASRVerifyResult(
         passed=(len(issues) == 0),

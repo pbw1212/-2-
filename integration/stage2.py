@@ -274,12 +274,22 @@ def make_playback(args, flush_capture):
     player = create_default_player(device=args.playback_device, mock=args.player == "mock" or args.tts == "mock")
     if args.require_audio and isinstance(player, MockAudioPlayer):
         raise RuntimeError("no real playback backend is available")
+    guard_obj = None
+    guard_policy = getattr(args, "quality_guard", "none")
+    if guard_policy != "none" and args.tts != "mock":
+        from e_module.dual_asr_eval import DualASREvaluator
+        from e_module.quality_guard import SpeechQualityGuard
+
+        guard_eval = DualASREvaluator(threads=args.threads, enable_zipformer=True, enable_sensevoice=True)
+        guard_obj = SpeechQualityGuard(evaluator=guard_eval, sample_rate_tier1=0.25, max_retries=2)
     return EModuleService(
         synthesizer, player, work_dir=args.work_dir / "e",
         mode="tn_psp_ec", clear_speech=True, trim_silence=True,
         enable_pipelined=not args.no_pipelined,
         speaking_style=args.speaking_style,
         on_mic_flush_and_open=flush_capture,
+        quality_guard=guard_obj,
+        quality_policy=guard_policy,
     )
 
 
@@ -349,6 +359,7 @@ def main(argv=None):
     parser.add_argument("--require-audio", action="store_true")
     parser.add_argument("--no-pipelined", action="store_true", help="disable sentence-level pipelined TTS synthesis")
     parser.add_argument("--speaking-style", default="field_protected")
+    parser.add_argument("--quality-guard", choices=("none", "selective", "full"), default="none")
     parser.add_argument("--handoff-db", type=Path, help="optional SQLite path for doctor-view HandoffStore sync")
     parser.add_argument("--share-handoff", action="store_true", help="authorize saved summary for doctor view")
     parser.add_argument("--phase3", action="store_true", help="enable profiles, B/D side channels and patient consent")
@@ -468,6 +479,7 @@ def main(argv=None):
                   "tts": args.tts, "playback": type(playback.player).__name__, "endpoint": args.endpoint,
                   "endpoint_config": str(args.endpoint_config) if args.endpoint_config else None,
                   "pipelined": not args.no_pipelined, "speaking_style": args.speaking_style,
+                  "quality_guard": args.quality_guard,
                   "asr_threads": asr_threads, "asr_model_id": MODEL_ID,
                   "asr_final_padding_ms": FINAL_PADDING_MS,
                   "capture_latency_ms": round(stream.latency * 1000, 2) if stream is not None else None,

@@ -22,7 +22,7 @@ class SummaryStore:
     def __init__(self, path):
         if str(path) != ":memory:":
             Path(path).resolve().parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(path)
+        self.conn = sqlite3.connect(path, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript("""
             CREATE TABLE IF NOT EXISTS previsit_summaries (

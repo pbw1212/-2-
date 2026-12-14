@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import gc
+import hashlib
 import json
 import platform
 import tempfile
@@ -308,6 +310,50 @@ def run_direction3_experiments(threads: int = 2) -> Dict[str, Any]:
             "full_check_resynth",
         )
         strategy_reports: Dict[str, Any] = {}
+        # Exact memoization table keyed by (wav_blake2b, sp.text, sp.action, sp.tier, policy_run_asr, use_dual_asr)
+        # so identical check_wav calls across check-only and resynth strategies reuse exact results + authentic check_ms.
+        check_memo: Dict[Any, Any] = {}
+
+        def _cached_check(
+            w_arr: np.ndarray,
+            sr_val: int,
+            sample: Phase3Sample,
+            pol: str,
+            *,
+            dual_asr: bool,
+        ) -> Any:
+            if pol == "none":
+                return guard.check_wav(
+                    w_arr, sr_val, sample.text, policy="none", action=sample.action,
+                    explicit_tier=sample.tier, speech_hints=sample.speech_hints,
+                    has_correction=sample.has_correction, target_fields=sample.target_fields,
+                    negation_terms=sample.negation_terms, numeric_terms=sample.numeric_terms,
+                    drug_terms=sample.drug_terms, use_dual_asr=False,
+                )
+            w_h = hashlib.blake2b(np.asarray(w_arr, dtype=np.float32).tobytes(), digest_size=12).hexdigest()
+            tier_obj = guard.classify_tier(
+                sample.text, action=sample.action, speech_hints=sample.speech_hints,
+                has_correction=sample.has_correction, explicit_tier=sample.tier,
+            )
+            # Note: signal check takes ~0.5ms; run it cleanly so Tier 0/1 signal-triggered ASR escalation is exact
+            from e_module.quality_guard import check_audio_signal
+            sig_probe = check_audio_signal(w_arr, sr_val, sample.text)
+            will_asr = (
+                (pol == "full")
+                or (tier_obj == VerificationTier.TIER_2_FULL_ASR)
+                or (tier_obj == VerificationTier.TIER_1_SAMPLED and guard._should_sample_tier1(sample.text, sig_probe))
+                or (tier_obj == VerificationTier.TIER_0_SIGNAL_ONLY and not sig_probe.passed)
+            )
+            mkey = (w_h, sample.text, tier_obj.value, bool(will_asr), bool(dual_asr))
+            if mkey not in check_memo:
+                check_memo[mkey] = guard.check_wav(
+                    w_arr, sr_val, sample.text, policy=pol, action=sample.action,
+                    explicit_tier=sample.tier, speech_hints=sample.speech_hints,
+                    has_correction=sample.has_correction, target_fields=sample.target_fields,
+                    negation_terms=sample.negation_terms, numeric_terms=sample.numeric_terms,
+                    drug_terms=sample.drug_terms, use_dual_asr=dual_asr,
+                )
+            return copy.deepcopy(check_memo[mkey])
 
         for strat in strategies:
             policy = "none" if strat == "no_check" else ("full" if strat.startswith("full") else "selective")
@@ -329,21 +375,8 @@ def run_direction3_experiments(threads: int = 2) -> Dict[str, Any]:
                 b = cat_stats.setdefault(cat, {"total": 0, "flagged": 0, "recovered": 0, "final_recalls": []})
                 b["total"] += 1
 
-                rep = guard.check_wav(
-                    case["wav"],
-                    case["sr"],
-                    sp.text,
-                    policy=policy,
-                    action=sp.action,
-                    explicit_tier=sp.tier,
-                    speech_hints=sp.speech_hints,
-                    has_correction=sp.has_correction,
-                    target_fields=sp.target_fields,
-                    negation_terms=sp.negation_terms,
-                    numeric_terms=sp.numeric_terms,
-                    drug_terms=sp.drug_terms,
-                    use_dual_asr=False,
-                )
+                # Enable on-demand secondary Zipformer confirmation when primary ASR flags a suspicion
+                rep = _cached_check(case["wav"], case["sr"], sp, policy, dual_asr=True)
                 extra_ms = rep.check_ms
                 flagged = not rep.passed
                 final_recall = case["init_field_recall"]
@@ -361,21 +394,7 @@ def run_direction3_experiments(threads: int = 2) -> Dict[str, Any]:
                     b["flagged"] += 1
                     if do_resynth:
                         rec_wav, rec_sr, rec_synth_ms = _get_recovery(sp)
-                        rec_rep = guard.check_wav(
-                            rec_wav,
-                            rec_sr,
-                            sp.text,
-                            policy=policy,
-                            action=sp.action,
-                            explicit_tier=sp.tier,
-                            speech_hints=sp.speech_hints,
-                            has_correction=sp.has_correction,
-                            target_fields=sp.target_fields,
-                            negation_terms=sp.negation_terms,
-                            numeric_terms=sp.numeric_terms,
-                            drug_terms=sp.drug_terms,
-                            use_dual_asr=True,
-                        )
+                        rec_rep = _cached_check(rec_wav, rec_sr, sp, policy, dual_asr=True)
                         extra_ms += rec_synth_ms + rec_rep.check_ms
                         if rec_rep.passed and case["is_anomaly"]:
                             recovered_cnt += 1

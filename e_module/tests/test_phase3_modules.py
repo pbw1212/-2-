@@ -20,10 +20,11 @@ from e_module.adaptive_speech import (
     UserProfile,
     analyze_environment,
     apply_acoustic_enhancement,
+    estimate_environment_blind,
     plan_dynamic_segments,
 )
 from e_module.config import SAMPLE_RATE
-from e_module.dual_asr_eval import compute_cer, compute_field_recall_and_ker, compute_term_accuracy
+from e_module.dual_asr_eval import _match_term, clean_for_cer, compute_cer, compute_field_recall_and_ker, compute_term_accuracy
 from e_module.e_service import EModuleService
 from e_module.audio_player import MockAudioPlayer
 from e_module.events import make_reply_request, make_turn_context
@@ -39,6 +40,7 @@ from e_module.quality_guard import (
     SpeechQualityGuard,
     VerificationTier,
     check_audio_signal,
+    verify_medical_utterance,
 )
 from e_module.tts_backends import AdaptiveBackendRouter, AdaptivePromptCache, create_tts_engine
 
@@ -279,5 +281,197 @@ def test_multimodal_server_routes_and_apis(tmp_path: Path):
     finally:
         server.shutdown()
         server.server_close()
-        rt.handoff_store.close()
-        rt.voice_store.close()
+        rt.close()
+
+
+def test_blind_env_estimation_and_selector_v2():
+    ctrl = AdaptiveSpeechController()
+    sr = 16000
+    rng = np.random.default_rng(7)
+    # 1. Quiet floor -> blind estimate quiet -> natural/raw
+    quiet_clip = (rng.normal(0.0, 0.001, size=sr)).astype(np.float32)
+    env_q = estimate_environment_blind(quiet_clip, sr=sr)
+    assert env_q.env_type == "quiet" and env_q.estimated_snr_db >= 28.0
+    p_q = ctrl.decide(env_q, UserProfile("u", 1.0, False, 0), SemanticContext("multi_field_confirm", 2, [], [], False, 20))
+    assert p_q.selected_strategy == "raw" and p_q.base_speed == 1.0
+
+    # 2. Loud wideband noise -> blind low SNR + white_noise -> adaptive_clear_speech
+    loud_white = (rng.normal(0.0, 0.14, size=sr)).astype(np.float32)
+    env_w = estimate_environment_blind(loud_white, sr=sr)
+    assert env_w.estimated_snr_db <= 4.0 and env_w.env_type == "white_noise"
+    p_w = ctrl.decide(env_w, UserProfile("u", 1.0, False, 0), SemanticContext("multi_field_confirm", 2, [], [], False, 20))
+    assert p_w.selected_strategy == "adaptive_clear_speech" and p_w.key_field_speed < 1.0
+
+    # 3. Mild & moderate regimes stay intact speed without over-fragmenting
+    p_mild = ctrl.decide(EnvironmentProfile("multi_talker", 18.0), UserProfile("u"), SemanticContext())
+    p_mod = ctrl.decide(EnvironmentProfile("public_indoor", 8.0), UserProfile("u"), SemanticContext())
+    assert p_mild.selected_strategy == "multiband_eq" and p_mild.key_field_speed == 1.0
+    assert p_mod.selected_strategy == "noise_aware_eq" and p_mod.key_field_speed == 1.0
+
+
+def test_hhmm_time_equivalence_and_negation_polarity_flip():
+    hyp = "门诊取号时间是上午8点05分到11点半，下午1点半到4点半。"
+    hc = clean_for_cer(hyp)
+    for t in ("08:05", "11:30", "13:30", "16:30"):
+        assert _match_term(t, hyp, hc)
+    assert not _match_term("14:30", "下午两点见", clean_for_cer("下午两点见"))
+    assert not _match_term("08:00", "上午8点半", clean_for_cer("上午8点半"))
+
+    class _PolarityFlipEval:
+        sensevoice = True
+        zipformer = True
+
+        def transcribe_sensevoice(self, wav, sr):
+            return "头疼三天目前在吃药", 5.0
+
+        def transcribe_zipformer(self, wav, sr):
+            return "头疼三天目前在吃药", 6.0
+
+    t = np.arange(int(1.2 * SAMPLE_RATE)) / float(SAMPLE_RATE)
+    wav = (0.2 * np.sin(2.0 * np.pi * 300.0 * t)).astype(np.float32)
+    res_flip = verify_medical_utterance(
+        wav, SAMPLE_RATE, "头疼三天，目前没有吃药。", _PolarityFlipEval(), use_dual_asr=True, negation_terms=["没有吃药"]
+    )
+    assert res_flip.passed is False and "negation_polarity_flip" in res_flip.issues
+
+    class _DisagreeEval:
+        sensevoice = True
+        zipformer = True
+
+        def transcribe_sensevoice(self, wav, sr):
+            return "目前用药阿司匹", 4.0
+
+        def transcribe_zipformer(self, wav, sr):
+            return "目前用药阿司匹林", 5.0
+
+    res_ok = verify_medical_utterance(
+        wav, SAMPLE_RATE, "目前用药阿司匹林。", _DisagreeEval(), use_dual_asr=True, drug_terms=["阿司匹林"]
+    )
+    assert res_ok.passed is True
+
+
+def test_e_service_fail_closed_quality_guard_blocks_playback(tmp_path: Path):
+    class _CleanToneSynth:
+        def synthesize(self, text: str, output_wav: Path, **kwargs):
+            from e_module.tts_common import SynthResult, _save_normalized_int16_wav
+
+            sr = SAMPLE_RATE
+            t = np.arange(int(1.4 * sr)) / float(sr)
+            w = (0.25 * np.sin(2.0 * np.pi * 320.0 * t)).astype(np.float32)
+            _save_normalized_int16_wav(w, output_wav, sr)
+            return SynthResult(
+                wav_path=str(output_wav), sample_rate=sr, num_samples=len(w), audio_duration_s=1.4,
+                frontend_ms=0.5, tacotron2_ms=5.0, vocoder_ms=5.0, postprocess_ms=0.5, total_ms=11.0,
+                rtf=0.01, cache_hit=False, hit_max_steps=False, quantized=False,
+                quantize_mode="mock", vocoder_mode="mock", mode="mock", trace={},
+            )
+
+    class _RejectAllEval:
+        sensevoice = True
+        zipformer = True
+
+        def transcribe_sensevoice(self, wav, sr):
+            return "主要不适头疼，目前在吃药", 5.0
+
+        def transcribe_zipformer(self, wav, sr):
+            return "主要不适头疼，目前在吃药", 5.0
+
+    player = MockAudioPlayer(speed_factor=0.0)
+    guard = SpeechQualityGuard(evaluator=_RejectAllEval(), max_retries=2)
+    svc = EModuleService(
+        synthesizer=_CleanToneSynth(),
+        player=player,
+        work_dir=tmp_path / "fail_closed",
+        enable_pipelined=True,
+        quality_guard=guard,
+        quality_policy="selective",
+    )
+    svc.handle_turn_context(make_turn_context("s-fc", 1, "confirming", "yes_no", ["current_medication"], "2026-12-14"))
+    res, listen = svc.handle_reply_request(
+        make_reply_request("s-fc", 1, "r-fc-1", "您说的是头疼，目前没有吃药，对吗？", action="restate_confirm")
+    )
+    assert res["payload"]["status"] == "failed"
+    assert res["payload"]["error_code"] == "quality_guard_rejected"
+    assert player.played_paths == []  # Strictly blocked before playback
+    assert svc.mic_open is False and listen is None
+    assert res["payload"]["timing"]["needs_clarification"] is True
+    assert res["payload"]["timing"]["record_mutated"] is False
+    assert res["payload"]["timing"]["quality_guard"]["retry_count"] == 2
+
+
+def test_multimodal_live_c_and_e_session_and_handoff(tmp_path: Path):
+    rt = MultimodalRuntime(db_path=tmp_path / "live_mm.sqlite3", monitor_trace_path=tmp_path / "live_trace.jsonl", lazy_models=True)
+    try:
+        rt.start_live_session(session_id="sess-live-test")
+        rt.handle_patient_action("user_utterance", "头疼")
+        rt.handle_patient_action("user_utterance", "两天")
+        rt.handle_patient_action("user_utterance", "没有吃药")
+        st_corr = rt.handle_patient_action("user_utterance", "不对，不是两天，是三天")
+        assert st_corr["gate_state"] == "WAIT_CONFIRM"
+        dur_card = next(c for c in st_corr["cards"] if c["field"] == "duration")
+        assert dur_card["value"] == "三天" and dur_card["corrected"] is True
+
+        # Step 1 confirm -> saves unshared draft & asks patient for doctor handoff consent
+        st_ask = rt.handle_patient_action("confirm")
+        assert st_ask["awaiting_handoff"] is True
+        sid = st_ask["authorized_summary_id"]
+        assert rt.handoff_store.read_handoff(sid)["status"] == "not_shared"
+
+        # Step 2 confirm -> real C+E patient consent authorization -> shared on /doctor
+        st_done = rt.handle_patient_action("confirm")
+        assert st_done["gate_state"] == "CONFIRMED_SHARED"
+        shared = rt.handoff_store.read_handoff(sid)
+        assert shared["status"] == "shared"
+        assert shared["fields"]["duration"]["value"] == "三天"
+    finally:
+        rt.close()
+
+
+def test_multimodal_threading_confirm_and_reset(tmp_path: Path):
+    import json
+    import threading
+    import urllib.request
+    from e_module.multimodal_app import MultimodalRuntime, create_multimodal_server
+
+    rt = MultimodalRuntime(db_path=tmp_path / "thread_mm.sqlite3", monitor_trace_path=tmp_path / "thread_trace.jsonl", lazy_models=True)
+    server = None
+    try:
+        # Seed live session on the main thread (matches --demo-seed startup pattern)
+        rt.start_live_session(
+            session_id="sess-thread-check",
+            seed_turns=["头疼", "两天", "没有吃药", "不对，不是两天，是三天"],
+        )
+        server = create_multimodal_server(rt, host="127.0.0.1", port=0)
+        port = server.server_address[1]
+        th = threading.Thread(target=server.serve_forever, daemon=True)
+        th.start()
+
+        def _post(path: str, body: dict) -> dict:
+            req = urllib.request.Request(
+                f"http://127.0.0.1:{port}{path}",
+                data=json.dumps(body).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                assert resp.status == 200
+                return json.loads(resp.read().decode("utf-8"))
+
+        # Step 1 & Step 2 confirm executed inside HTTP worker threads
+        st1 = _post("/api/patient/action", {"action": "confirm", "text": ""})
+        assert st1["awaiting_handoff"] is True
+        st2 = _post("/api/patient/action", {"action": "confirm", "text": ""})
+        assert st2["gate_state"] == "CONFIRMED_SHARED"
+
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/handoffs", timeout=10) as resp:
+            handoffs = json.loads(resp.read().decode("utf-8"))["handoffs"]
+        assert any(h["summary_id"] == st2["authorized_summary_id"] and h["status"] == "shared" for h in handoffs)
+
+        # Reset session across threads must not hit SQLite thread-affinity failure
+        st3 = _post("/api/patient/action", {"action": "reset_session", "text": ""})
+        assert st3["session_id"] != "sess-thread-check" and st3["gate_state"] == "COLLECTING"
+    finally:
+        if server is not None:
+            server.shutdown()
+            server.server_close()
+        rt.close()

@@ -128,7 +128,7 @@ def plot_fig1_quantization(exp1: Dict[str, Any], out_dir: Path) -> Path:
         bm_short = "Mix-INT8" if "mixed" in bm else bm
         bv_short = "DynPC" if "perchannel" in bv else bv
         break_items.append((
-            f"联合最优\n({bm_short}+{bv_short})",
+            f"异构联合量化\n({bm_short}+{bv_short})",
             float(j.get("frontend_ms_mean") or 0.0),
             float(j.get("acoustic_ms_mean") or 0.0),
             float(j.get("vocoder_plus_istft_ms_mean") or 0.0),
@@ -228,12 +228,12 @@ def plot_fig2_pareto(exp1: Dict[str, Any], out_dir: Path) -> Path:
 
     # Place labels cleanly without crowding bottom-left cluster
     cluster_offsets = {
-        "piper_xiaoya_fp32": (18, 125),
-        "matcha_steps2_fp32": (24, 96),
-        "matcha_steps3_fp32": (190, 56),
-        "matcha_steps3_mixed_precision_int8": (165, 16),
-        "piper_xiaoya_int8": (68, -2),
-        "tacotron2_int8": (32, -24),
+        "piper_xiaoya_fp32": (18, 138),
+        "matcha_steps2_fp32": (34, 102),
+        "matcha_steps3_fp32": (145, 72),
+        "matcha_steps3_mixed_precision_int8": (165, 38),
+        "piper_xiaoya_int8": (95, 10),
+        "tacotron2_int8": (28, -24),
         "vits_aishell3_8k": (10, -4),
         "vits_fanchen_16k": (14, 10),
         "melotts_zh_fp32": (16, 8),
@@ -252,10 +252,10 @@ def plot_fig2_pareto(exp1: Dict[str, Any], out_dir: Path) -> Path:
             arrowprops={"arrowstyle": "-", "color": "#94a3b8", "lw": 0.7} if mid in cluster_offsets and abs(dx) + abs(dy) > 25 else None,
         )
     ax.set_xlim(-0.10, 2.25)
-    ax.set_ylim(2.5, 42.0)
+    ax.set_ylim(1.0, 42.5)
     ax.set_xlabel("医疗句推理实时率 RTF (P50，越左越快)", fontsize=10)
     ax.set_ylabel("双 ASR 字符错误率 CER (%，越低越准确)", fontsize=10)
-    ax.set_title("(a) 6 大架构多模型矩阵（气泡大小∝模型体积）", fontsize=11, fontweight="bold")
+    ax.set_title("(a) 10 组模型/精度配置对比（气泡大小∝模型体积）", fontsize=11, fontweight="bold")
     ax.grid(True, linestyle="--", alpha=0.35)
     ax.legend(loc="upper right", fontsize=9)
 
@@ -303,6 +303,7 @@ def plot_fig2_pareto(exp1: Dict[str, Any], out_dir: Path) -> Path:
 
     ax.set_xlabel("推理实时率 RTF (P50，越左越快)", fontsize=10)
     ax.set_ylabel("医疗关键字段错误率 KER (%，越低越可靠)", fontsize=10)
+    ax.set_ylim(14.0, 21.5)
     ax.set_title("(b) Matcha+Vocos 量化与 ODE 步数联合 Pareto 前沿", fontsize=11, fontweight="bold")
     ax.grid(True, linestyle="--", alpha=0.35)
     ax.legend(loc="upper right", fontsize=9)
@@ -391,18 +392,22 @@ def plot_fig3_acoustic_eq(exp2: Dict[str, Any], out_dir: Path) -> Path:
 
 
 def plot_fig4_heatmap_and_corpora(exp2: Dict[str, Any], out_dir: Path) -> Path:
-    """Figure 4: 5x5 Adaptive recall heatmap, delta heatmap vs Default, and 6-corpus generalization."""
+    """Figure 4: Held-out Selector v2 (Blind) heatmap, delta vs Default, and 6-corpus generalization."""
     fig, axes = plt.subplots(1, 3, figsize=(18.0, 5.8))
-    fig.suptitle("方向 02-B/C：5×5 真实噪声鲁棒性矩阵与 6 语料库泛化能力实测", fontsize=14, fontweight="bold", y=0.98)
+    fig.suptitle("方向 02-B/C：留出集 5×5 噪声鲁棒性矩阵（盲感知多策略选择器 v2）与 6 语料库泛化", fontsize=14, fontweight="bold", y=0.98)
 
     envs = ["white_noise", "device_lowfreq", "multi_talker", "public_indoor", "elderly_channel"]
     snrs = ["clean", "20dB", "10dB", "5dB", "0dB"]
-    snr_titles = ["Clean", "20 dB", "10 dB", "5 dB", "0 dB"]
+    snr_titles = ["Clean*", "20 dB", "10 dB", "5 dB", "0 dB"]
 
-    # Panel A: Adaptive Recall Matrix Heatmap
+    # Panel A: Held-Out Adaptive v2 (Blind) Recall Matrix Heatmap
     ax = axes[0]
     mat_adp = np.zeros((len(envs), len(snrs)), dtype=np.float64)
-    adp_raw = exp2["exp2b_noise_snr_matrix"]["adaptive_clear_speech"]
+    mat_box = exp2["exp2b_noise_snr_matrix"]
+    adp_key = "adaptive_v2_blind" if "adaptive_v2_blind" in mat_box else (
+        "adaptive_v2_oracle" if "adaptive_v2_oracle" in mat_box else "adaptive_clear_speech"
+    )
+    adp_raw = mat_box[adp_key]
     for i, e in enumerate(envs):
         for j, s in enumerate(snrs):
             mat_adp[i, j] = (adp_raw[e][s]["dual_field_recall"] or 0.0) * 100.0
@@ -415,18 +420,18 @@ def plot_fig4_heatmap_and_corpora(exp2: Dict[str, Any], out_dir: Path) -> Path:
     ax.set_xticklabels(snr_titles, fontsize=9)
     ax.set_yticks(np.arange(len(envs)))
     ax.set_yticklabels([ENV_LABELS[e] for e in envs], fontsize=9)
-    ax.set_title("(a) 自适应清晰语关键字段召回率矩阵", fontsize=11, fontweight="bold")
+    ax.set_title("(a) 留出集 Selector v2 (盲感知) 召回率 (*Clean 共享)", fontsize=10.5, fontweight="bold")
     fig.colorbar(im1, ax=ax, fraction=0.046, pad=0.04)
 
-    # Panel B: Delta (Adaptive - Default) Heatmap
+    # Panel B: Held-Out Delta (Adaptive v2 Blind - Default) Heatmap
     ax = axes[1]
     mat_delta = np.zeros((len(envs), len(snrs)), dtype=np.float64)
-    d_raw = exp2["exp2b_delta_vs_default"]
+    d_raw = exp2.get("exp2b_delta_v2_blind_vs_default") or exp2["exp2b_delta_vs_default"]
     for i, e in enumerate(envs):
         for j, s in enumerate(snrs):
             mat_delta[i, j] = (d_raw[e][s] or 0.0) * 100.0
     vabs = max(10.0, float(np.max(np.abs(mat_delta))))
-    im2 = ax.imshow(mat_delta, cmap="RdYlGn", vmin=-vabs * 0.4, vmax=vabs, aspect="auto")
+    im2 = ax.imshow(mat_delta, cmap="RdYlGn", vmin=-vabs, vmax=vabs, aspect="auto")
     for i in range(len(envs)):
         for j in range(len(snrs)):
             val = mat_delta[i, j]
@@ -435,7 +440,7 @@ def plot_fig4_heatmap_and_corpora(exp2: Dict[str, Any], out_dir: Path) -> Path:
     ax.set_xticklabels(snr_titles, fontsize=9)
     ax.set_yticks(np.arange(len(envs)))
     ax.set_yticklabels([ENV_LABELS[e] for e in envs], fontsize=9)
-    ax.set_title("(b) 相对默认基线召回提升 Δ (Adaptive - Default)", fontsize=11, fontweight="bold")
+    ax.set_title("(b) 留出集相对 Default 召回增益 Δ (Selector v2 - Default)", fontsize=10.5, fontweight="bold")
     fig.colorbar(im2, ax=ax, fraction=0.046, pad=0.04)
 
     # Panel C: Cross-Dataset Generalization (CER across 6 corpora)
@@ -453,14 +458,14 @@ def plot_fig4_heatmap_and_corpora(exp2: Dict[str, Any], out_dir: Path) -> Path:
         for b in bars:
             h = b.get_height()
             if h > 0:
-                ax.text(b.get_x() + b.get_width() / 2, h + 0.3, f"{h:.1f}", ha="center", va="bottom", fontsize=7)
+                ax.text(b.get_x() + b.get_width() / 2, h + 1.0, f"{h:.1f}", ha="center", va="bottom", fontsize=7.0, rotation=90)
     ax.set_xticks(x)
     ax.set_xticklabels(ds_titles, fontsize=8.5)
-    ax.set_ylim(0, 92)
+    ax.set_ylim(0, 96)
     ax.set_ylabel("双 ASR 字符错误率 CER (%，越低越好)", fontsize=10)
     ax.set_title("(c) 5 大语料库 + 多音字困难集跨数据集 CER", fontsize=11, fontweight="bold")
     ax.grid(axis="y", linestyle="--", alpha=0.35)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.56, 0.99), ncol=1, fontsize=8, framealpha=0.92)
+    ax.legend(loc="upper right", fontsize=8, framealpha=0.92)
 
     fig.tight_layout(rect=[0.0, 0.02, 1.0, 0.93])
     out_path = out_dir / "p3_fig4_noise_snr_heatmap.png"
@@ -589,9 +594,9 @@ def plot_fig6_system_and_stress(exp4: Dict[str, Any], out_dir: Path) -> Path:
         ax.text(b.get_x() + b.get_width() / 2, b.get_height() + max(vals) * 0.02, f"{b.get_height():.1f}ms", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
     ax.set_xticks(np.arange(len(cats)))
     ax.set_xticklabels(cats, fontsize=8.5)
-    ax.set_ylabel("端到端首段响应延迟 (ms)", fontsize=10)
+    ax.set_ylabel("局部调度 + 首段合成就绪延迟 (ms)", fontsize=10)
     ax.set_ylim(0, max(vals) * 1.22)
-    ax.set_title(f"(a) 顺序 vs 并行调度（P50 降幅 {e4c['p50_reduction_pct']}%）", fontsize=11, fontweight="bold")
+    ax.set_title(f"(a) 局部调度与首段就绪延迟 (P50 降幅 {e4c['p50_reduction_pct']}%)", fontsize=10.5, fontweight="bold")
     ax.grid(axis="y", linestyle="--", alpha=0.35)
 
     # Panel B: Single E vs 5-Module Concurrent (threads=2, 4)
@@ -624,13 +629,13 @@ def plot_fig6_system_and_stress(exp4: Dict[str, Any], out_dir: Path) -> Path:
     ax2 = ax.twinx()
     ax2.plot(xb, rtfs, color=PALETTE["red"], marker="o", lw=2.2, label="E 合成 RTF (P50)")
     for idx, r in enumerate(rtfs):
-        ax2.text(xb[idx], r + 0.004, f"RTF {r:.2f}", color=PALETTE["red"], ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+        ax2.text(xb[idx], r + 0.005, f"RTF {r:.2f}", color=PALETTE["red"], ha="center", va="bottom", fontsize=8.5, fontweight="bold")
     ax2.set_ylabel("E 模块合成实时率 RTF (P50)", fontsize=10, color=PALETTE["red"])
-    ax2.set_ylim(0, max(rtfs) * 1.55 + 0.02)
+    ax2.set_ylim(0, max(rtfs) * 1.40 + 0.015)
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8)
-    ax.set_title("(b) 单模块 E vs 五模块并发开销", fontsize=11, fontweight="bold")
+    ax.set_title("(b) 单模块 E vs 五模块代理负载并发开销", fontsize=10.5, fontweight="bold")
 
     # Panel C: 50-turn stress test latency & RSS
     ax = axes[2]
@@ -651,7 +656,7 @@ def plot_fig6_system_and_stress(exp4: Dict[str, Any], out_dir: Path) -> Path:
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=8)
-    ax.set_title(f"(c) 50 轮连续稳定性（完成 {e4e['completed_turns']}/50，RSS+{e4e['rss_growth_mb']:.1f}MB）", fontsize=11, fontweight="bold")
+    ax.set_title(f"(c) 50 轮连续回归（MockPlayer {e4e['completed_turns']}/50，RSS+{e4e['rss_growth_mb']:.1f}MB）", fontsize=10.5, fontweight="bold")
 
     fig.tight_layout(rect=[0.0, 0.02, 1.0, 0.93])
     out_path = out_dir / "p3_fig6_system_and_stress.png"

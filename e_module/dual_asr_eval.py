@@ -114,17 +114,37 @@ def _match_term(term: str, hyp_raw: str, hyp_clean: str) -> bool:
     if term in _NUMBER_SPOKEN_VARIANTS:
         if any(v in hyp_raw or v in hyp_clean for v in _NUMBER_SPOKEN_VARIANTS[term]):
             return True
+
+    # Handle HH:MM where normalize_text auto-prepends "上午"/"下午" (e.g. "08:05到11:30" -> hyp omits second "上午")
+    if re.match(r"^\d{1,2}:\d{2}$", term.strip()):
+        t_core = re.sub(r"^(?:上午|下午|凌晨|晚上)", "", t_clean)
+        hhmm_cands = [t_core]
+        if "零五分" in t_core:
+            hhmm_cands.append(t_core.replace("零五分", "零五"))
+        if "十五分" in t_core:
+            hhmm_cands.extend([t_core.replace("十五分", "十五"), t_core.replace("十五分", "一刻")])
+        if "两点" in t_core:
+            hhmm_cands.append(t_core.replace("两点", "二点"))
+        for cand in hhmm_cands:
+            if not cand:
+                continue
+            pos = hyp_clean.find(cand)
+            if pos >= 0:
+                # Ensure "八点" does not match "八点半" or "八点十五"
+                after = hyp_clean[pos + len(cand) : pos + len(cand) + 1]
+                if not cand.endswith(("半", "刻", "分")) and after in ("半", "一", "二", "三", "四", "五", "零", "十"):
+                    continue
+                return True
+
     # Handle common Chinese time variants (14:30 <-> 十四点三十 / 两点半)
     alt = t_clean.replace("十四点三十", "两点半").replace("十三点三十", "一点半").replace("十点零零", "十点")
     if alt in hyp_clean:
         return True
-    # Handle 2-char+ pinyin homophone matching for ASR tolerance on rare drug/name characters?
-    # Keep strict character match for KER so mispronunciations are faithfully caught,
-    # except standard 二/两 interchange in durations/times.
-    if "两点" in t_clean and "二点" in hyp_clean:
-        return True
-    if "两周" in t_clean and "二周" in hyp_clean:
-        return True
+
+    # Standard 二/两 interchange in durations/ranges/times (never blurring distinct numbers)
+    for src, dst in (("两点", "二点"), ("两周", "二周"), ("一到两", "一到二"), ("一到二", "一到两")):
+        if src in t_clean and t_clean.replace(src, dst) in hyp_clean:
+            return True
     return False
 
 
