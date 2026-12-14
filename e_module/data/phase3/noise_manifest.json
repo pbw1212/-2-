@@ -1,0 +1,108 @@
+{
+  "demand": {
+    "multi_talker": {
+      "description": "Real DEMAND multi-talker/cafeteria spectral noise (separated from VoiceBank-DEMAND-16k)",
+      "files": [
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p232_007.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p232_010.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p232_029.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p232_065.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p232_082.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p232_089.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p232_133.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p232_136.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p232_152.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p232_221.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p257_129.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/multi_talker/demand_p257_331.wav"
+      ],
+      "count": 12
+    },
+    "public_indoor": {
+      "description": "Real DEMAND public indoor ambient noise (separated from VoiceBank-DEMAND-16k)",
+      "files": [
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/public_indoor/demand_p232_006.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/public_indoor/demand_p232_071.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/public_indoor/demand_p232_072.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/public_indoor/demand_p232_132.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/public_indoor/demand_p232_134.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/public_indoor/demand_p232_143.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/public_indoor/demand_p232_239.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/public_indoor/demand_p232_305.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/public_indoor/demand_p232_306.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/public_indoor/demand_p232_307.wav"
+      ],
+      "count": 10
+    },
+    "device_lowfreq": {
+      "description": "Real DEMAND low-frequency mechanical/indoor noise (separated from VoiceBank-DEMAND-16k)",
+      "files": [
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_001.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_002.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_003.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_005.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_006.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_009.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_010.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_011.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_012.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_013.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_014.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/demand/device_lowfreq/demand_p232_015.wav"
+      ],
+      "count": 12
+    }
+  },
+  "musan": {
+    "noise": {
+      "files": [
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_00.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_01.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_02.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_03.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_04.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_05.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_06.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_07.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_08.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_09.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_10.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_11.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_12.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_13.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_14.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_15.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_16.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_17.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_18.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/noise/musan_noise_19.wav"
+      ],
+      "count": 20
+    },
+    "speech": {
+      "files": [
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_00.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_01.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_02.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_03.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_04.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_05.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_06.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_07.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_08.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_09.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_10.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_11.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_12.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_13.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_14.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_15.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_16.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_17.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_18.wav",
+        "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/data/phase3/noise/musan/speech/musan_speech_19.wav"
+      ],
+      "count": 20
+    }
+  }
+}

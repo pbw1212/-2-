@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>离线复诊播报 · 去标签盲听对照评估表</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 24px; background: #f4f7f9; color: #162430; line-height: 1.5; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #d8e2ec; border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+    .guide { background: #f0f6fc; border: 1px solid #c5d9ec; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; }
+    h1 { font-size: 21px; margin: 0 0 8px 0; color: #00467A; }
+    .muted { color: #5a6b7b; font-size: 13px; }
+    label { font-weight: 600; font-size: 14px; display: block; margin-top: 8px; }
+    input[type="text"], select { width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #cbd5df; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+    button { padding: 10px 18px; border: 0; border-radius: 8px; background: #005DA2; color: #fff; font-weight: 600; cursor: pointer; font-size: 14px; }
+    audio { width: 100%; margin: 8px 0; }
+    .warn { color: #9a5b00; font-size: 13px; margin-top: 8px; display: none; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>老年适老播报盲听对照表（去标签 · 响度对齐）</h1>
+    <div class="guide">
+      <strong>测试说明：</strong>共 <span id="clipCountHint">12</span> 段打乱顺序的语音，包含安静与多种真实背景声学条件。请佩戴耳机或以固定外放音量逐条收听，尽量仅听 1–2 遍后写出听清的关键信息（如科室、医生、日期时段、天数或药名），并按 1–5 分评价自然清晰程度。完成后点击页面底部按钮导出 JSON 结果。
+    </div>
+    <div class="card">
+      <label>听者编号 / 昵称：</label>
+      <input type="text" id="listenerId" placeholder="例如 L01" />
+      <label>听者人群分组：</label>
+      <select id="cohort">
+        <option value="teammate_pilot">组员及同龄初测（teammate_pilot）</option>
+        <option value="elderly">老年听者（elderly）</option>
+        <option value="other">其他受试者（other）</option>
+      </select>
+    </div>
+    <div id="clips"></div>
+    <div class="card">
+      <button id="exportBtn">导出评分 JSON</button>
+      <div class="warn" id="exportWarn"></div>
+    </div>
+  </div>
+  <script>
+    const CLIPS = [{"clip_id": "p3_clip_01", "filename": "p3_clip_01.wav", "condition": "多人交谈背景 (10 dB)"}, {"clip_id": "p3_clip_02", "filename": "p3_clip_02.wav", "condition": "安静环境"}, {"clip_id": "p3_clip_03", "filename": "p3_clip_03.wav", "condition": "公共室内嘈杂环境 (5 dB)"}, {"clip_id": "p3_clip_04", "filename": "p3_clip_04.wav", "condition": "安静环境"}, {"clip_id": "p3_clip_05", "filename": "p3_clip_05.wav", "condition": "安静环境"}, {"clip_id": "p3_clip_06", "filename": "p3_clip_06.wav", "condition": "安静环境"}, {"clip_id": "p3_clip_07", "filename": "p3_clip_07.wav", "condition": "多人交谈背景 (10 dB)"}, {"clip_id": "p3_clip_08", "filename": "p3_clip_08.wav", "condition": "安静环境"}, {"clip_id": "p3_clip_09", "filename": "p3_clip_09.wav", "condition": "多人交谈背景 (10 dB)"}, {"clip_id": "p3_clip_10", "filename": "p3_clip_10.wav", "condition": "公共室内嘈杂环境 (5 dB)"}, {"clip_id": "p3_clip_11", "filename": "p3_clip_11.wav", "condition": "多人交谈背景 (10 dB)"}, {"clip_id": "p3_clip_12", "filename": "p3_clip_12.wav", "condition": "多人交谈背景 (10 dB)"}, {"clip_id": "p3_clip_13", "filename": "p3_clip_13.wav", "condition": "安静环境"}, {"clip_id": "p3_clip_14", "filename": "p3_clip_14.wav", "condition": "公共室内嘈杂环境 (5 dB)"}, {"clip_id": "p3_clip_15", "filename": "p3_clip_15.wav", "condition": "公共室内嘈杂环境 (5 dB)"}, {"clip_id": "p3_clip_16", "filename": "p3_clip_16.wav", "condition": "安静环境"}, {"clip_id": "p3_clip_17", "filename": "p3_clip_17.wav", "condition": "公共室内嘈杂环境 (5 dB)"}, {"clip_id": "p3_clip_18", "filename": "p3_clip_18.wav", "condition": "公共室内嘈杂环境 (5 dB)"}, {"clip_id": "p3_clip_19", "filename": "p3_clip_19.wav", "condition": "安静环境"}, {"clip_id": "p3_clip_20", "filename": "p3_clip_20.wav", "condition": "公共室内嘈杂环境 (5 dB)"}, {"clip_id": "p3_clip_21", "filename": "p3_clip_21.wav", "condition": "公共室内嘈杂环境 (5 dB)"}, {"clip_id": "p3_clip_22", "filename": "p3_clip_22.wav", "condition": "多人交谈背景 (10 dB)"}, {"clip_id": "p3_clip_23", "filename": "p3_clip_23.wav", "condition": "多人交谈背景 (10 dB)"}, {"clip_id": "p3_clip_24", "filename": "p3_clip_24.wav", "condition": "多人交谈背景 (10 dB)"}];
+    document.getElementById("clipCountHint").textContent = String(CLIPS.length);
+    const root = document.getElementById("clips");
+    const playCounts = {};
+    CLIPS.forEach((c, idx) => {
+      playCounts[c.clip_id] = 0;
+      const condText = c.condition === "clean" ? "安静环境" : (c.condition === "clinic_noise" ? "诊室背景噪声" : c.condition);
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <div class="meta-row">
+          <div><strong>音频 #${idx + 1}</strong>（编号：<code>${c.clip_id}</code> · 声学条件：${condText}）</div>
+          <span class="muted" id="cnt_${c.clip_id}">已播放 0 次</span>
+        </div>
+        <audio controls src="clips/${c.filename}" id="aud_${c.clip_id}"></audio>
+        <label>听辨复述出的关键字段（用空格或逗号隔开）：</label>
+        <input type="text" id="recall_${c.clip_id}" placeholder="例如：康复科 张医生 12月5日 下午两点半" />
+        <label>自然度评分（1=很难听清，5=非常自然清晰）：</label>
+        <select id="nat_${c.clip_id}">
+          <option value="5">5 分（非常自然清晰）</option>
+          <option value="4" selected>4 分（比较自然清晰）</option>
+          <option value="3">3 分（一般）</option>
+          <option value="2">2 分（较生硬或含糊）</option>
+          <option value="1">1 分（很难听清）</option>
+        </select>
+      `;
+      root.appendChild(div);
+      const aud = document.getElementById("aud_" + c.clip_id);
+      aud.addEventListener("play", () => {
+        playCounts[c.clip_id] += 1;
+        document.getElementById("cnt_" + c.clip_id).textContent = `已播放 ${playCounts[c.clip_id]} 次`;
+      });
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const listenerId = document.getElementById("listenerId").value.trim() || "listener_anon";
+      const cohort = document.getElementById("cohort").value;
+      const missing = CLIPS.filter(c => !document.getElementById("recall_" + c.clip_id).value.trim()).map(c => c.clip_id);
+      const warn = document.getElementById("exportWarn");
+      if (missing.length > 0) {
+        warn.style.display = "block";
+        warn.textContent = `提示：以下音频尚未填写复述字段（${missing.join(", ")}），已按空值一并导出。`;
+      } else {
+        warn.style.display = "none";
+      }
+      const responses = CLIPS.map(c => ({
+        clip_id: c.clip_id,
+        recalled_text: document.getElementById("recall_" + c.clip_id).value.trim(),
+        naturalness: Number(document.getElementById("nat_" + c.clip_id).value),
+        play_count: playCounts[c.clip_id]
+      }));
+      const payload = { listener_id: listenerId, cohort, submitted_at: new Date().toISOString(), responses };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `listening_response_${listenerId}.json`;
+      a.click();
+    });
+  </script>
+</body>
+</html>

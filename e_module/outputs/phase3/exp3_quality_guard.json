@@ -1,0 +1,644 @@
+{
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "threads": 2,
+    "elapsed_s": 1294.77
+  },
+  "exp3a_injected_suite": {
+    "total_cases": 250,
+    "category_counts": {
+      "normal": 100,
+      "truncation": 30,
+      "numeric_misread": 30,
+      "negation_omission": 30,
+      "medical_term_error": 30,
+      "signal_corruption": 30
+    },
+    "strategies": {
+      "no_check": {
+        "policy": "none",
+        "resynthesis_enabled": false,
+        "anomaly_detection_tpr": 0.0,
+        "normal_false_positive_fpr": 0.0,
+        "resynthesis_recovery_rate": 0.0,
+        "final_key_field_accuracy": 0.734,
+        "mean_extra_latency_ms": 0.0,
+        "p90_extra_latency_ms": 0.0,
+        "normal_traffic_mean_latency_ms": 0.0,
+        "normal_traffic_p90_latency_ms": 0.0,
+        "by_category": {
+          "normal": {
+            "total": 100,
+            "flagged_count": 0,
+            "detection_or_fp_rate": 0.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.8805
+          },
+          "truncation": {
+            "total": 30,
+            "flagged_count": 0,
+            "detection_or_fp_rate": 0.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.3811
+          },
+          "numeric_misread": {
+            "total": 30,
+            "flagged_count": 0,
+            "detection_or_fp_rate": 0.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.6911
+          },
+          "negation_omission": {
+            "total": 30,
+            "flagged_count": 0,
+            "detection_or_fp_rate": 0.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.5833
+          },
+          "medical_term_error": {
+            "total": 30,
+            "flagged_count": 0,
+            "detection_or_fp_rate": 0.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.6661
+          },
+          "signal_corruption": {
+            "total": 30,
+            "flagged_count": 0,
+            "detection_or_fp_rate": 0.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.86
+          }
+        }
+      },
+      "full_check_only": {
+        "policy": "full",
+        "resynthesis_enabled": false,
+        "anomaly_detection_tpr": 0.9467,
+        "normal_false_positive_fpr": 0.17,
+        "resynthesis_recovery_rate": 0.0,
+        "final_key_field_accuracy": 0.734,
+        "mean_extra_latency_ms": 252.51,
+        "p90_extra_latency_ms": 411.54,
+        "normal_traffic_mean_latency_ms": 219.23,
+        "normal_traffic_p90_latency_ms": 406.79,
+        "by_category": {
+          "normal": {
+            "total": 100,
+            "flagged_count": 17,
+            "detection_or_fp_rate": 0.17,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.8805
+          },
+          "truncation": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.3811
+          },
+          "numeric_misread": {
+            "total": 30,
+            "flagged_count": 28,
+            "detection_or_fp_rate": 0.9333,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.6911
+          },
+          "negation_omission": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.5833
+          },
+          "medical_term_error": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.6661
+          },
+          "signal_corruption": {
+            "total": 30,
+            "flagged_count": 24,
+            "detection_or_fp_rate": 0.8,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.86
+          }
+        }
+      },
+      "selective_check_only": {
+        "policy": "selective",
+        "resynthesis_enabled": false,
+        "anomaly_detection_tpr": 0.9467,
+        "normal_false_positive_fpr": 0.16,
+        "resynthesis_recovery_rate": 0.0,
+        "final_key_field_accuracy": 0.734,
+        "mean_extra_latency_ms": 223.6,
+        "p90_extra_latency_ms": 411.92,
+        "normal_traffic_mean_latency_ms": 146.78,
+        "normal_traffic_p90_latency_ms": 409.88,
+        "by_category": {
+          "normal": {
+            "total": 100,
+            "flagged_count": 16,
+            "detection_or_fp_rate": 0.16,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.8805
+          },
+          "truncation": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.3811
+          },
+          "numeric_misread": {
+            "total": 30,
+            "flagged_count": 28,
+            "detection_or_fp_rate": 0.9333,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.6911
+          },
+          "negation_omission": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.5833
+          },
+          "medical_term_error": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.6661
+          },
+          "signal_corruption": {
+            "total": 30,
+            "flagged_count": 24,
+            "detection_or_fp_rate": 0.8,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.86
+          }
+        }
+      },
+      "selective_check_resynth": {
+        "policy": "selective",
+        "resynthesis_enabled": true,
+        "anomaly_detection_tpr": 0.9467,
+        "normal_false_positive_fpr": 0.16,
+        "resynthesis_recovery_rate": 0.7958,
+        "final_key_field_accuracy": 0.8858,
+        "mean_extra_latency_ms": 1627.88,
+        "p90_extra_latency_ms": 3119.94,
+        "normal_traffic_mean_latency_ms": 469.46,
+        "normal_traffic_p90_latency_ms": 1987.55,
+        "by_category": {
+          "normal": {
+            "total": 100,
+            "flagged_count": 16,
+            "detection_or_fp_rate": 0.16,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.9113
+          },
+          "truncation": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 24,
+            "recovery_rate_given_flagged": 0.8,
+            "final_field_recall": 0.8667
+          },
+          "numeric_misread": {
+            "total": 30,
+            "flagged_count": 28,
+            "detection_or_fp_rate": 0.9333,
+            "recovered_count": 22,
+            "recovery_rate_given_flagged": 0.7857,
+            "final_field_recall": 0.875
+          },
+          "negation_omission": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 21,
+            "recovery_rate_given_flagged": 0.7,
+            "final_field_recall": 0.8389
+          },
+          "medical_term_error": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 24,
+            "recovery_rate_given_flagged": 0.8,
+            "final_field_recall": 0.8667
+          },
+          "signal_corruption": {
+            "total": 30,
+            "flagged_count": 24,
+            "detection_or_fp_rate": 0.8,
+            "recovered_count": 22,
+            "recovery_rate_given_flagged": 0.9167,
+            "final_field_recall": 0.8967
+          }
+        }
+      },
+      "full_check_resynth": {
+        "policy": "full",
+        "resynthesis_enabled": true,
+        "anomaly_detection_tpr": 0.9467,
+        "normal_false_positive_fpr": 0.17,
+        "resynthesis_recovery_rate": 0.7958,
+        "final_key_field_accuracy": 0.8858,
+        "mean_extra_latency_ms": 1660.57,
+        "p90_extra_latency_ms": 3103.46,
+        "normal_traffic_mean_latency_ms": 550.03,
+        "normal_traffic_p90_latency_ms": 1899.21,
+        "by_category": {
+          "normal": {
+            "total": 100,
+            "flagged_count": 17,
+            "detection_or_fp_rate": 0.17,
+            "recovered_count": 0,
+            "recovery_rate_given_flagged": 0.0,
+            "final_field_recall": 0.9113
+          },
+          "truncation": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 24,
+            "recovery_rate_given_flagged": 0.8,
+            "final_field_recall": 0.8667
+          },
+          "numeric_misread": {
+            "total": 30,
+            "flagged_count": 28,
+            "detection_or_fp_rate": 0.9333,
+            "recovered_count": 22,
+            "recovery_rate_given_flagged": 0.7857,
+            "final_field_recall": 0.875
+          },
+          "negation_omission": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 21,
+            "recovery_rate_given_flagged": 0.7,
+            "final_field_recall": 0.8389
+          },
+          "medical_term_error": {
+            "total": 30,
+            "flagged_count": 30,
+            "detection_or_fp_rate": 1.0,
+            "recovered_count": 24,
+            "recovery_rate_given_flagged": 0.8,
+            "final_field_recall": 0.8667
+          },
+          "signal_corruption": {
+            "total": 30,
+            "flagged_count": 24,
+            "detection_or_fp_rate": 0.8,
+            "recovered_count": 22,
+            "recovery_rate_given_flagged": 0.9167,
+            "final_field_recall": 0.8967
+          }
+        }
+      }
+    }
+  },
+  "exp3b_real_uninjected_audit": {
+    "note": "Strictly separated from synthetic anomaly injection; distinguishes dual-ASR confirmed TTS anomalies from single-ASR transcription disagreements.",
+    "total_samples": 150,
+    "signal_flagged_count": 0,
+    "single_asr_disagreement_count": 8,
+    "dual_asr_agreed_error_count": 30,
+    "total_flagged_count": 38,
+    "resynth_resolved_count": 23,
+    "review_csv": "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/outputs/phase3/real_tts_flagged_review.csv",
+    "flagged_samples": [
+      {
+        "sample_id": "clinic_t1_008",
+        "dataset": "clinic_medical",
+        "tier": 1,
+        "ref_text": "门诊取号时间是上午08:05到11:30，下午13:30到16:30。",
+        "sensevoice_hyp": "门诊取号时间是上午8点05分到11点半，下午1点半到4点半。",
+        "zipformer_hyp": "门诊取耗时间是上午八点零五分到十一点半下午一点半到四点",
+        "issues": "numeric_mismatch",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": false,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t1_016",
+        "dataset": "clinic_medical",
+        "tier": 1,
+        "ref_text": "核磁共振检查前需要提前取下身上的金属饰品和磁卡。",
+        "sensevoice_hyp": "和和共振检查前需要提前取下身上的金属饰品和核擦。",
+        "zipformer_hyp": "和和共振检查前需要提前取下身上的金属饰品和核",
+        "issues": "key_field_mismatch:核磁共振",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t1_024",
+        "dataset": "clinic_medical",
+        "tier": 1,
+        "ref_text": "如果您需要改约时间，请在就诊前一天下午四点前办理。",
+        "sensevoice_hyp": "如果您需要改约时间，请在就诊前天下午4点前办理。",
+        "zipformer_hyp": "如果您需要改约时间请在就诊前一天下午四点前办",
+        "issues": "key_field_mismatch:前一天",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": false,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_002",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "我记录的是右膝关节疼痛持续十二天，近期未服用抗生素，请核对是否正确？",
+        "sensevoice_hyp": "我记录的是右膝关节疼痛持续12天，近期为服用抗生素，请核对是否正确。",
+        "zipformer_hyp": "我记录的是右膝关节疼痛持续十二天近期为服用抗生素请核对是否正",
+        "issues": "negation_omission",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": false,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_004",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "复诊摘要：预约12月12日下午两点内分泌科，阿托伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？",
+        "sensevoice_hyp": "复诊摘要预约12月12日下午2点内分泌科阿图和伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？",
+        "zipformer_hyp": "复诊摘要预约十二月十二日下午两点内分泌科阿托霍伐他汀钙饭后服用一片目前暂未做过检查确认保存吗",
+        "issues": "medical_term_error:阿托伐他汀钙",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_005",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "骨科刘医生，12月10日 08:15，主要不适是右膝关节疼痛，已经持续三天，当前用药硝苯地平，对吗？",
+        "sensevoice_hyp": "骨科例由医生12月10日测成上午8点15分，主要不是是右膝关节疼痛，已经持续3天，当前用药消板地平，对吗？",
+        "zipformer_hyp": "骨颗粒欧医生十二月十日偷偷上午八点十五分主要不是是右膝关节疼痛已经持续三天当前用药消本地平对吗",
+        "issues": "medical_term_error:硝苯地平|key_field_mismatch:刘医生",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_006",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "我记录的是咽喉干痛持续十二天，没有停用降压药，请核对是否正确？",
+        "sensevoice_hyp": "我记录的是英喉干痛持续12天，没有停用降压药，请核对是否正确。",
+        "zipformer_hyp": "我记录的是殷红干痛持续十二天没有停用降压药请核对是否正",
+        "issues": "key_field_mismatch:咽喉干痛",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_007",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "已帮您把持续时间更正为三天，预约康复科张医生，在3号诊室候诊，对吗？",
+        "sensevoice_hyp": "以帮您把持续时间更正位，三天预约康复科张医生在三候诊室候诊，对吗？",
+        "zipformer_hyp": "以帮您把持续时间更正为三天预约康复科张医生在三号诊室候诊对吗",
+        "issues": "numeric_mismatch",
+        "dual_asr_agreed_error": false,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_008",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "复诊摘要：预约12月18日下午三点半心内科，氨氯地平饭后服用一片，目前近期未服用抗生素，确认保存吗？",
+        "sensevoice_hyp": "复诊摘要预约12月18日下午3点半，新内科安绿地频繁后服用一片，目前近期未服用抗生素确认保存吗？",
+        "zipformer_hyp": "复诊摘要预约十二月十八日下午三点半心内科阿绿地平饭后服用一片目前近期为服用抗生素确认保存",
+        "issues": "numeric_mismatch|medical_term_error:氨氯地平",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": false,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_009",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "呼吸科李医生，12月15日 10:30，主要不适是咽喉干痛，已经持续三天，当前用药盐酸二甲双胍，对吗？",
+        "sensevoice_hyp": "呼吸科李医生12月15日翘成上午10点半，主要不是是炎纹喉干痛，已经持续3天，当前用药盐酸二甲双胍，对吗？",
+        "zipformer_hyp": "呼吸科里医生十二月十五日秋天上午十点半主要不是是英文侯干痛已经持续三天当前用药盐酸二甲双刮对吗",
+        "issues": "key_field_mismatch:咽喉干痛",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_014",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "我记录的是右膝关节疼痛持续十二天，近期未服用抗生素，请核对是否正确？",
+        "sensevoice_hyp": "我记录的是右膝关节疼痛持续12天，近期为服用抗生素，请核对是否正确。",
+        "zipformer_hyp": "我记录的是右膝关节疼痛持续十二天近期为服用抗生素请核对是否正",
+        "issues": "negation_omission",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_016",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "复诊摘要：预约12月12日下午两点内分泌科，阿托伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？",
+        "sensevoice_hyp": "复诊摘要预于12月12日下午2点内分泌科哈托伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？",
+        "zipformer_hyp": "复诊摘要预约十二月十二日下午两点内分泌科阿托伐他汀钙饭后服用一片目前暂未做过检查确认保存吗",
+        "issues": "medical_term_error:阿托伐他汀钙",
+        "dual_asr_agreed_error": false,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_017",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "骨科刘医生，12月10日 08:15，主要不适是右膝关节疼痛，已经持续三天，当前用药硝苯地平，对吗？",
+        "sensevoice_hyp": "骨科泪游医生12月10日创成上午8点15分，主要不是是右膝关节疼痛，已经持续3天，当前用药消本地平，对吗？",
+        "zipformer_hyp": "骨科留医生十二月十日上午八点十五分主要不是是右膝关节疼痛已经持续三天当前用药消本地平对吗",
+        "issues": "key_field_mismatch:刘医生",
+        "dual_asr_agreed_error": false,
+        "resolved_after_resynth": false,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_021",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "呼吸科李医生，12月15日 10:30，主要不适是咽喉干痛，已经持续三天，当前用药盐酸二甲双胍，对吗？",
+        "sensevoice_hyp": "呼吸科李医生，12月15日抽抽上午10点半，主要不是是婴灵喉干痛，已经持续3天，当前用药盐酸二甲双胍，对吗？",
+        "zipformer_hyp": "呼吸科里医生十二月十五日抽抽上午十点半主要不是是英文喉干痛已经持续三天当前用药盐酸二钾双瓜对吗",
+        "issues": "key_field_mismatch:咽喉干痛",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_025",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "康复科张医生，12月5日 14:30，主要不适是头疼，已经持续三天，当前用药阿司匹林，对吗？",
+        "sensevoice_hyp": "康复克张医生12月5日测下午2点半，主要不是是头疼，已经持续三天，当前用药阿司匹，对吗？",
+        "zipformer_hyp": "康复刻章医生十二月五日测下午两点半主要不是是头疼已经持续三天当前用药阿司匹林对吗",
+        "issues": "medical_term_error:阿司匹林",
+        "dual_asr_agreed_error": false,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_026",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "我记录的是右膝关节疼痛持续十二天，近期未服用抗生素，请核对是否正确？",
+        "sensevoice_hyp": "我记录的是右膝关节疼痛持续12天，近期为服用抗生素，请核对是否正确。",
+        "zipformer_hyp": "我记录的是右膝关节疼痛持续十二天近期为服用抗生素请核对是否正",
+        "issues": "negation_omission",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": false,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_028",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "复诊摘要：预约12月12日下午两点内分泌科，阿托伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？",
+        "sensevoice_hyp": "复诊摘要预约12月12日下午2点内分泌科哈托伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？",
+        "zipformer_hyp": "复诊摘要预约十二月十二日下午两点内分泌科哈托伐他汀钙饭后服用一片目前暂未做过检查确认保存",
+        "issues": "medical_term_error:阿托伐他汀钙",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_031",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "已帮您把持续时间更正为三天，预约康复科张医生，在3号诊室候诊，对吗？",
+        "sensevoice_hyp": "以帮您把持续时间更正位，三天预约康复科张医生在餐后诊室后诊，对吗？",
+        "zipformer_hyp": "已帮您把持续时间更正为三天预约康复科章医生在参好诊室候诊对吗",
+        "issues": "numeric_mismatch",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_032",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "复诊摘要：预约12月18日下午三点半心内科，氨氯地平饭后服用一片，目前近期未服用抗生素，确认保存吗？",
+        "sensevoice_hyp": "复诊摘要预约12月18日下午3点半心内科阿绿地频繁后服用一片，目前近期未服用抗生素确认保存吗？",
+        "zipformer_hyp": "复诊摘要预约十二月十八日下午三点半心内科阿绿蒂平饭后服用一片目前近期为服用抗生素确认保存",
+        "issues": "numeric_mismatch|medical_term_error:氨氯地平",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": false,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_033",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "呼吸科李医生，12月15日 10:30，主要不适是咽喉干痛，已经持续三天，当前用药盐酸二甲双胍，对吗？",
+        "sensevoice_hyp": "呼吸科李医生，12月15日昨头上午10点半，主要不是是英子喉干痛，已经持续3天，当前用药盐酸二甲双胍，对吗？",
+        "zipformer_hyp": "呼吸科里医生十二月十五日秋天上午十点半主要不是是英子喉干痛已经持续三天当前用药盐酸二钾双瓜对吗",
+        "issues": "key_field_mismatch:咽喉干痛",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_038",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "我记录的是右膝关节疼痛持续十二天，近期未服用抗生素，请核对是否正确？",
+        "sensevoice_hyp": "我记录的是右膝关节疼痛持续122天，近期为服用抗生素，请核对是否正确。",
+        "zipformer_hyp": "我记录的是右膝关节疼痛持续十二二天近期为服用抗生素请核对是否正",
+        "issues": "negation_omission",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": false,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_040",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "复诊摘要：预约12月12日下午两点内分泌科，阿托伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？",
+        "sensevoice_hyp": "复诊摘药预于12月12日下午2点内分泌科阿图和伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？",
+        "zipformer_hyp": "复诊摘要预约十二月十二日下午两点内分泌科哈托伐他汀钙饭后服用一片目前暂未做过检查确认保存",
+        "issues": "medical_term_error:阿托伐他汀钙",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": false,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_042",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "我记录的是咽喉干痛持续十二天，没有停用降压药，请核对是否正确？",
+        "sensevoice_hyp": "我记录的是，婴从干痛持续12天，没有停用降压药，请核对是否正确。",
+        "zipformer_hyp": "我记录的是殷红干痛持续十二天没有停用降压药请核对是否正",
+        "issues": "key_field_mismatch:咽喉干痛",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_043",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "已帮您把持续时间更正为三天，预约康复科张医生，在3号诊室候诊，对吗？",
+        "sensevoice_hyp": "以帮您把持续时间更正位，三天预约康复科张医生在三后诊室候诊，对吗？",
+        "zipformer_hyp": "以帮您把持续时间更正位三天预约康复科章医生在三号诊室候诊对吗",
+        "issues": "numeric_mismatch",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      },
+      {
+        "sample_id": "clinic_t2_050",
+        "dataset": "clinic_medical",
+        "tier": 2,
+        "ref_text": "我记录的是右膝关节疼痛持续十二天，近期未服用抗生素，请核对是否正确？",
+        "sensevoice_hyp": "我记录的是右膝关节疼痛，持续12天，近期为服用抗生素，请核对是否正确。",
+        "zipformer_hyp": "我记录的是右膝关节疼痛持续十二天近期为服用抗生素请核对是否正",
+        "issues": "negation_omission",
+        "dual_asr_agreed_error": true,
+        "resolved_after_resynth": true,
+        "manual_review_status": "PENDING_HUMAN_REVIEW"
+      }
+    ]
+  }
+}

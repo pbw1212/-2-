@@ -1,0 +1,1901 @@
+{
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "threads": 2,
+    "elapsed_s": 3909.46,
+    "note": "All acoustic scores use dual offline ASR proxies (Zipformer + SenseVoice INT8) and real DEMAND/MUSAN noise; separate from human blind listening."
+  },
+  "exp2a_enhancement_methods": {
+    "raw": {
+      "clean": {
+        "dual_field_recall": 0.849,
+        "dual_ker": 0.151,
+        "dual_cer": 0.0667,
+        "dual_negation_acc": 0.75,
+        "dual_numeric_acc": 0.9688,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -11.478,
+        "mean_clipping_rate": 0.0
+      },
+      "multi_talker_10dB": {
+        "dual_field_recall": 0.8429,
+        "dual_ker": 0.1571,
+        "dual_cer": 0.0619,
+        "dual_negation_acc": 0.75,
+        "dual_numeric_acc": 0.9437,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -11.478,
+        "mean_clipping_rate": 0.0
+      },
+      "public_indoor_5dB": {
+        "dual_field_recall": 0.8011,
+        "dual_ker": 0.1989,
+        "dual_cer": 0.0728,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.9187,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -11.478,
+        "mean_clipping_rate": 0.0
+      },
+      "elderly_channel_0dB": {
+        "dual_field_recall": 0.6121,
+        "dual_ker": 0.3879,
+        "dual_cer": 0.1235,
+        "dual_negation_acc": 0.425,
+        "dual_numeric_acc": 0.9187,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -11.478,
+        "mean_clipping_rate": 0.0
+      }
+    },
+    "fixed_hf_eq": {
+      "clean": {
+        "dual_field_recall": 0.849,
+        "dual_ker": 0.151,
+        "dual_cer": 0.0666,
+        "dual_negation_acc": 0.75,
+        "dual_numeric_acc": 0.9563,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -7.867,
+        "mean_clipping_rate": 0.0
+      },
+      "multi_talker_10dB": {
+        "dual_field_recall": 0.8498,
+        "dual_ker": 0.1502,
+        "dual_cer": 0.0621,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.9437,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -7.867,
+        "mean_clipping_rate": 0.0
+      },
+      "public_indoor_5dB": {
+        "dual_field_recall": 0.8238,
+        "dual_ker": 0.1762,
+        "dual_cer": 0.0696,
+        "dual_negation_acc": 0.7,
+        "dual_numeric_acc": 0.9563,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -7.867,
+        "mean_clipping_rate": 0.0
+      },
+      "elderly_channel_0dB": {
+        "dual_field_recall": 0.6867,
+        "dual_ker": 0.3133,
+        "dual_cer": 0.1068,
+        "dual_negation_acc": 0.6,
+        "dual_numeric_acc": 0.9062,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -7.867,
+        "mean_clipping_rate": 0.0
+      }
+    },
+    "multiband_eq": {
+      "clean": {
+        "dual_field_recall": 0.8546,
+        "dual_ker": 0.1454,
+        "dual_cer": 0.0682,
+        "dual_negation_acc": 0.75,
+        "dual_numeric_acc": 0.9688,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -8.83,
+        "mean_clipping_rate": 0.0
+      },
+      "multi_talker_10dB": {
+        "dual_field_recall": 0.8573,
+        "dual_ker": 0.1427,
+        "dual_cer": 0.0617,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.95,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -8.83,
+        "mean_clipping_rate": 0.0
+      },
+      "public_indoor_5dB": {
+        "dual_field_recall": 0.8254,
+        "dual_ker": 0.1746,
+        "dual_cer": 0.0697,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.9625,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -8.83,
+        "mean_clipping_rate": 0.0
+      },
+      "elderly_channel_0dB": {
+        "dual_field_recall": 0.6552,
+        "dual_ker": 0.3448,
+        "dual_cer": 0.112,
+        "dual_negation_acc": 0.475,
+        "dual_numeric_acc": 0.9125,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -8.83,
+        "mean_clipping_rate": 0.0
+      }
+    },
+    "noise_aware_eq": {
+      "clean": {
+        "dual_field_recall": 0.8442,
+        "dual_ker": 0.1558,
+        "dual_cer": 0.0668,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.9563,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -10.446,
+        "mean_clipping_rate": 0.0
+      },
+      "multi_talker_10dB": {
+        "dual_field_recall": 0.85,
+        "dual_ker": 0.15,
+        "dual_cer": 0.0611,
+        "dual_negation_acc": 0.75,
+        "dual_numeric_acc": 0.9313,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -9.959,
+        "mean_clipping_rate": 0.0
+      },
+      "public_indoor_5dB": {
+        "dual_field_recall": 0.8342,
+        "dual_ker": 0.1658,
+        "dual_cer": 0.068,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.9563,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -9.152,
+        "mean_clipping_rate": 0.0
+      },
+      "elderly_channel_0dB": {
+        "dual_field_recall": 0.6944,
+        "dual_ker": 0.3056,
+        "dual_cer": 0.1049,
+        "dual_negation_acc": 0.575,
+        "dual_numeric_acc": 0.9062,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -7.249,
+        "mean_clipping_rate": 0.0
+      }
+    },
+    "drc": {
+      "clean": {
+        "dual_field_recall": 0.8404,
+        "dual_ker": 0.1596,
+        "dual_cer": 0.07,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.9563,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -10.798,
+        "mean_clipping_rate": 0.0
+      },
+      "multi_talker_10dB": {
+        "dual_field_recall": 0.8398,
+        "dual_ker": 0.1602,
+        "dual_cer": 0.0643,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.9313,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -10.798,
+        "mean_clipping_rate": 0.0
+      },
+      "public_indoor_5dB": {
+        "dual_field_recall": 0.8342,
+        "dual_ker": 0.1658,
+        "dual_cer": 0.0699,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.9437,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -10.798,
+        "mean_clipping_rate": 0.0
+      },
+      "elderly_channel_0dB": {
+        "dual_field_recall": 0.6748,
+        "dual_ker": 0.3252,
+        "dual_cer": 0.1039,
+        "dual_negation_acc": 0.6,
+        "dual_numeric_acc": 0.8938,
+        "mean_duration_s": 8.349,
+        "mean_clarity_band_db": -10.798,
+        "mean_clipping_rate": 0.0
+      }
+    },
+    "adaptive_clear_speech": {
+      "clean": {
+        "dual_field_recall": 0.7913,
+        "dual_ker": 0.2087,
+        "dual_cer": 0.0708,
+        "dual_negation_acc": 0.65,
+        "dual_numeric_acc": 0.95,
+        "mean_duration_s": 10.559,
+        "mean_clarity_band_db": -10.007,
+        "mean_clipping_rate": 0.0
+      },
+      "multi_talker_10dB": {
+        "dual_field_recall": 0.76,
+        "dual_ker": 0.24,
+        "dual_cer": 0.0785,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.8812,
+        "mean_duration_s": 10.838,
+        "mean_clarity_band_db": -9.495,
+        "mean_clipping_rate": 0.0
+      },
+      "public_indoor_5dB": {
+        "dual_field_recall": 0.7625,
+        "dual_ker": 0.2375,
+        "dual_cer": 0.0814,
+        "dual_negation_acc": 0.725,
+        "dual_numeric_acc": 0.9125,
+        "mean_duration_s": 10.834,
+        "mean_clarity_band_db": -8.746,
+        "mean_clipping_rate": 0.0
+      },
+      "elderly_channel_0dB": {
+        "dual_field_recall": 0.7069,
+        "dual_ker": 0.2931,
+        "dual_cer": 0.1068,
+        "dual_negation_acc": 0.7,
+        "dual_numeric_acc": 0.8688,
+        "mean_duration_s": 10.837,
+        "mean_clarity_band_db": -7.075,
+        "mean_clipping_rate": 0.0
+      }
+    }
+  },
+  "exp2a_frequency_response": {
+    "freqs_hz": [
+      50.0,
+      112.2,
+      174.5,
+      236.7,
+      298.9,
+      361.2,
+      423.4,
+      485.6,
+      547.8,
+      610.1,
+      672.3,
+      734.5,
+      796.8,
+      859.0,
+      921.2,
+      983.5,
+      1045.7,
+      1107.9,
+      1170.2,
+      1232.4,
+      1294.6,
+      1356.8,
+      1419.1,
+      1481.3,
+      1543.5,
+      1605.8,
+      1668.0,
+      1730.2,
+      1792.5,
+      1854.7,
+      1916.9,
+      1979.2,
+      2041.4,
+      2103.6,
+      2165.9,
+      2228.1,
+      2290.3,
+      2352.5,
+      2414.8,
+      2477.0,
+      2539.2,
+      2601.5,
+      2663.7,
+      2725.9,
+      2788.2,
+      2850.4,
+      2912.6,
+      2974.9,
+      3037.1,
+      3099.3,
+      3161.5,
+      3223.8,
+      3286.0,
+      3348.2,
+      3410.5,
+      3472.7,
+      3534.9,
+      3597.2,
+      3659.4,
+      3721.6,
+      3783.9,
+      3846.1,
+      3908.3,
+      3970.5,
+      4032.8,
+      4095.0,
+      4157.2,
+      4219.5,
+      4281.7,
+      4343.9,
+      4406.2,
+      4468.4,
+      4530.6,
+      4592.9,
+      4655.1,
+      4717.3,
+      4779.5,
+      4841.8,
+      4904.0,
+      4966.2,
+      5028.5,
+      5090.7,
+      5152.9,
+      5215.2,
+      5277.4,
+      5339.6,
+      5401.9,
+      5464.1,
+      5526.3,
+      5588.6,
+      5650.8,
+      5713.0,
+      5775.2,
+      5837.5,
+      5899.7,
+      5961.9,
+      6024.2,
+      6086.4,
+      6148.6,
+      6210.9,
+      6273.1,
+      6335.3,
+      6397.6,
+      6459.8,
+      6522.0,
+      6584.2,
+      6646.5,
+      6708.7,
+      6770.9,
+      6833.2,
+      6895.4,
+      6957.6,
+      7019.9,
+      7082.1,
+      7144.3,
+      7206.6,
+      7268.8,
+      7331.0,
+      7393.2,
+      7455.5,
+      7517.7,
+      7579.9,
+      7642.2,
+      7704.4,
+      7766.6,
+      7828.9,
+      7891.1,
+      7953.3
+    ],
+    "fixed_hf_eq_db": [
+      0.001,
+      0.007,
+      0.017,
+      0.031,
+      0.05,
+      0.075,
+      0.107,
+      0.145,
+      0.192,
+      0.249,
+      0.317,
+      0.399,
+      0.493,
+      0.601,
+      0.719,
+      0.842,
+      0.961,
+      1.073,
+      1.177,
+      1.28,
+      1.388,
+      1.509,
+      1.647,
+      1.803,
+      1.977,
+      2.164,
+      2.359,
+      2.554,
+      2.74,
+      2.907,
+      3.045,
+      3.148,
+      3.212,
+      3.239,
+      3.232,
+      3.199,
+      3.148,
+      3.087,
+      3.024,
+      2.963,
+      2.909,
+      2.864,
+      2.831,
+      2.809,
+      2.799,
+      2.8,
+      2.809,
+      2.826,
+      2.848,
+      2.872,
+      2.897,
+      2.919,
+      2.935,
+      2.944,
+      2.944,
+      2.933,
+      2.91,
+      2.874,
+      2.828,
+      2.77,
+      2.703,
+      2.629,
+      2.548,
+      2.463,
+      2.375,
+      2.286,
+      2.197,
+      2.11,
+      2.024,
+      1.942,
+      1.863,
+      1.788,
+      1.717,
+      1.65,
+      1.587,
+      1.529,
+      1.475,
+      1.424,
+      1.378,
+      1.335,
+      1.295,
+      1.258,
+      1.224,
+      1.193,
+      1.163,
+      1.135,
+      1.109,
+      1.083,
+      1.059,
+      1.034,
+      1.01,
+      0.985,
+      0.96,
+      0.934,
+      0.907,
+      0.88,
+      0.853,
+      0.824,
+      0.795,
+      0.766,
+      0.737,
+      0.707,
+      0.678,
+      0.649,
+      0.62,
+      0.592,
+      0.565,
+      0.539,
+      0.513,
+      0.488,
+      0.464,
+      0.442,
+      0.42,
+      0.399,
+      0.379,
+      0.359,
+      0.341,
+      0.324,
+      0.307,
+      0.291,
+      0.276,
+      0.262,
+      0.248,
+      0.235,
+      0.223,
+      0.211,
+      0.2,
+      0.189
+    ],
+    "noise_aware_talker_db": [
+      -0.093,
+      -0.685,
+      -2.352,
+      -2.157,
+      -1.022,
+      -0.422,
+      -0.054,
+      0.202,
+      0.362,
+      0.464,
+      0.563,
+      0.688,
+      0.844,
+      1.027,
+      1.225,
+      1.416,
+      1.576,
+      1.687,
+      1.747,
+      1.769,
+      1.773,
+      1.779,
+      1.797,
+      1.835,
+      1.893,
+      1.969,
+      2.059,
+      2.156,
+      2.253,
+      2.341,
+      2.414,
+      2.466,
+      2.494,
+      2.499,
+      2.483,
+      2.451,
+      2.409,
+      2.361,
+      2.313,
+      2.269,
+      2.23,
+      2.199,
+      2.176,
+      2.163,
+      2.159,
+      2.162,
+      2.173,
+      2.189,
+      2.209,
+      2.232,
+      2.254,
+      2.274,
+      2.291,
+      2.302,
+      2.306,
+      2.302,
+      2.29,
+      2.268,
+      2.238,
+      2.201,
+      2.156,
+      2.106,
+      2.052,
+      1.995,
+      1.936,
+      1.877,
+      1.818,
+      1.761,
+      1.705,
+      1.653,
+      1.604,
+      1.558,
+      1.516,
+      1.477,
+      1.442,
+      1.411,
+      1.384,
+      1.359,
+      1.338,
+      1.321,
+      1.305,
+      1.292,
+      1.281,
+      1.272,
+      1.263,
+      1.255,
+      1.248,
+      1.239,
+      1.23,
+      1.22,
+      1.207,
+      1.193,
+      1.175,
+      1.156,
+      1.133,
+      1.108,
+      1.08,
+      1.05,
+      1.018,
+      0.984,
+      0.949,
+      0.913,
+      0.876,
+      0.839,
+      0.802,
+      0.766,
+      0.73,
+      0.695,
+      0.66,
+      0.627,
+      0.595,
+      0.564,
+      0.535,
+      0.507,
+      0.48,
+      0.454,
+      0.43,
+      0.406,
+      0.384,
+      0.363,
+      0.343,
+      0.325,
+      0.307,
+      0.29,
+      0.274,
+      0.258,
+      0.244,
+      0.23
+    ],
+    "noise_aware_lowfreq_db": [
+      -0.043,
+      -0.32,
+      -1.115,
+      -0.982,
+      -0.369,
+      0.003,
+      0.282,
+      0.514,
+      0.684,
+      0.822,
+      0.978,
+      1.179,
+      1.43,
+      1.725,
+      2.047,
+      2.368,
+      2.654,
+      2.881,
+      3.047,
+      3.171,
+      3.283,
+      3.41,
+      3.568,
+      3.765,
+      4.001,
+      4.27,
+      4.56,
+      4.856,
+      5.139,
+      5.388,
+      5.585,
+      5.716,
+      5.773,
+      5.758,
+      5.677,
+      5.545,
+      5.377,
+      5.187,
+      4.989,
+      4.793,
+      4.607,
+      4.435,
+      4.281,
+      4.146,
+      4.029,
+      3.931,
+      3.849,
+      3.781,
+      3.725,
+      3.678,
+      3.637,
+      3.599,
+      3.562,
+      3.523,
+      3.48,
+      3.43,
+      3.374,
+      3.311,
+      3.24,
+      3.162,
+      3.078,
+      2.99,
+      2.899,
+      2.806,
+      2.712,
+      2.62,
+      2.529,
+      2.441,
+      2.357,
+      2.277,
+      2.202,
+      2.131,
+      2.066,
+      2.005,
+      1.95,
+      1.9,
+      1.854,
+      1.813,
+      1.777,
+      1.744,
+      1.715,
+      1.689,
+      1.666,
+      1.645,
+      1.626,
+      1.607,
+      1.59,
+      1.572,
+      1.554,
+      1.534,
+      1.513,
+      1.49,
+      1.464,
+      1.435,
+      1.404,
+      1.37,
+      1.334,
+      1.295,
+      1.254,
+      1.212,
+      1.168,
+      1.123,
+      1.078,
+      1.033,
+      0.988,
+      0.943,
+      0.9,
+      0.857,
+      0.816,
+      0.776,
+      0.737,
+      0.7,
+      0.664,
+      0.63,
+      0.597,
+      0.566,
+      0.536,
+      0.508,
+      0.481,
+      0.456,
+      0.431,
+      0.408,
+      0.386,
+      0.365,
+      0.345,
+      0.326,
+      0.309,
+      0.292
+    ],
+    "rep_wav_files": {
+      "raw": "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/outputs/phase3/acoustic_viz/rep_raw.wav",
+      "fixed_hf_eq": "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/outputs/phase3/acoustic_viz/rep_fixed_hf_eq.wav",
+      "noise_aware_eq": "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/outputs/phase3/acoustic_viz/rep_noise_aware_eq.wav",
+      "adaptive_clear_speech": "/Users/mac/Desktop/DEVELOP/code_brandnewme/speech-pro/e_module/outputs/phase3/acoustic_viz/rep_adaptive_clear.wav"
+    },
+    "rep_text": "康复科张医生，12月5日 14:30，主要不适是头疼，已经持续三天，当前用药阿司匹林，对吗？"
+  },
+  "exp2b_noise_snr_matrix": {
+    "default": {
+      "white_noise": {
+        "clean": {
+          "dual_field_recall": 0.8483,
+          "dual_ker": 0.1517,
+          "dual_cer": 0.0673,
+          "dual_negation_acc": 0.75,
+          "dual_numeric_acc": 0.9563
+        },
+        "20dB": {
+          "dual_field_recall": 0.8448,
+          "dual_ker": 0.1552,
+          "dual_cer": 0.0645,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9375
+        },
+        "10dB": {
+          "dual_field_recall": 0.7856,
+          "dual_ker": 0.2144,
+          "dual_cer": 0.0747,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.925
+        },
+        "5dB": {
+          "dual_field_recall": 0.744,
+          "dual_ker": 0.256,
+          "dual_cer": 0.092,
+          "dual_negation_acc": 0.675,
+          "dual_numeric_acc": 0.9187
+        },
+        "0dB": {
+          "dual_field_recall": 0.5625,
+          "dual_ker": 0.4375,
+          "dual_cer": 0.1509,
+          "dual_negation_acc": 0.575,
+          "dual_numeric_acc": 0.8063
+        }
+      },
+      "device_lowfreq": {
+        "clean": {
+          "dual_field_recall": 0.8483,
+          "dual_ker": 0.1517,
+          "dual_cer": 0.0673,
+          "dual_negation_acc": 0.75,
+          "dual_numeric_acc": 0.9563
+        },
+        "20dB": {
+          "dual_field_recall": 0.8292,
+          "dual_ker": 0.1708,
+          "dual_cer": 0.067,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9375
+        },
+        "10dB": {
+          "dual_field_recall": 0.8373,
+          "dual_ker": 0.1627,
+          "dual_cer": 0.0644,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9375
+        },
+        "5dB": {
+          "dual_field_recall": 0.8225,
+          "dual_ker": 0.1775,
+          "dual_cer": 0.0694,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.9313
+        },
+        "0dB": {
+          "dual_field_recall": 0.8,
+          "dual_ker": 0.2,
+          "dual_cer": 0.0741,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.9313
+        }
+      },
+      "multi_talker": {
+        "clean": {
+          "dual_field_recall": 0.8483,
+          "dual_ker": 0.1517,
+          "dual_cer": 0.0673,
+          "dual_negation_acc": 0.75,
+          "dual_numeric_acc": 0.9563
+        },
+        "20dB": {
+          "dual_field_recall": 0.8379,
+          "dual_ker": 0.1621,
+          "dual_cer": 0.0648,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9437
+        },
+        "10dB": {
+          "dual_field_recall": 0.8454,
+          "dual_ker": 0.1546,
+          "dual_cer": 0.0628,
+          "dual_negation_acc": 0.75,
+          "dual_numeric_acc": 0.9375
+        },
+        "5dB": {
+          "dual_field_recall": 0.8342,
+          "dual_ker": 0.1658,
+          "dual_cer": 0.0677,
+          "dual_negation_acc": 0.75,
+          "dual_numeric_acc": 0.925
+        },
+        "0dB": {
+          "dual_field_recall": 0.6825,
+          "dual_ker": 0.3175,
+          "dual_cer": 0.1415,
+          "dual_negation_acc": 0.65,
+          "dual_numeric_acc": 0.8313
+        }
+      },
+      "public_indoor": {
+        "clean": {
+          "dual_field_recall": 0.8483,
+          "dual_ker": 0.1517,
+          "dual_cer": 0.0673,
+          "dual_negation_acc": 0.75,
+          "dual_numeric_acc": 0.9563
+        },
+        "20dB": {
+          "dual_field_recall": 0.8479,
+          "dual_ker": 0.1521,
+          "dual_cer": 0.0619,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.95
+        },
+        "10dB": {
+          "dual_field_recall": 0.8367,
+          "dual_ker": 0.1633,
+          "dual_cer": 0.0637,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9563
+        },
+        "5dB": {
+          "dual_field_recall": 0.7973,
+          "dual_ker": 0.2027,
+          "dual_cer": 0.0746,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9187
+        },
+        "0dB": {
+          "dual_field_recall": 0.7492,
+          "dual_ker": 0.2508,
+          "dual_cer": 0.0858,
+          "dual_negation_acc": 0.65,
+          "dual_numeric_acc": 0.925
+        }
+      },
+      "elderly_channel": {
+        "clean": {
+          "dual_field_recall": 0.8404,
+          "dual_ker": 0.1596,
+          "dual_cer": 0.0654,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9313
+        },
+        "20dB": {
+          "dual_field_recall": 0.8317,
+          "dual_ker": 0.1683,
+          "dual_cer": 0.0672,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9125
+        },
+        "10dB": {
+          "dual_field_recall": 0.8085,
+          "dual_ker": 0.1915,
+          "dual_cer": 0.0731,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.9187
+        },
+        "5dB": {
+          "dual_field_recall": 0.7404,
+          "dual_ker": 0.2596,
+          "dual_cer": 0.0903,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.9062
+        },
+        "0dB": {
+          "dual_field_recall": 0.6152,
+          "dual_ker": 0.3848,
+          "dual_cer": 0.1233,
+          "dual_negation_acc": 0.425,
+          "dual_numeric_acc": 0.9062
+        }
+      }
+    },
+    "fixed_clear_speech": {
+      "white_noise": {
+        "clean": {
+          "dual_field_recall": 0.7575,
+          "dual_ker": 0.2425,
+          "dual_cer": 0.0824,
+          "dual_negation_acc": 0.625,
+          "dual_numeric_acc": 0.9625
+        },
+        "20dB": {
+          "dual_field_recall": 0.7619,
+          "dual_ker": 0.2381,
+          "dual_cer": 0.083,
+          "dual_negation_acc": 0.65,
+          "dual_numeric_acc": 0.95
+        },
+        "10dB": {
+          "dual_field_recall": 0.7511,
+          "dual_ker": 0.2489,
+          "dual_cer": 0.0899,
+          "dual_negation_acc": 0.75,
+          "dual_numeric_acc": 0.9313
+        },
+        "5dB": {
+          "dual_field_recall": 0.7325,
+          "dual_ker": 0.2675,
+          "dual_cer": 0.1007,
+          "dual_negation_acc": 0.75,
+          "dual_numeric_acc": 0.9187
+        },
+        "0dB": {
+          "dual_field_recall": 0.6473,
+          "dual_ker": 0.3527,
+          "dual_cer": 0.1352,
+          "dual_negation_acc": 0.65,
+          "dual_numeric_acc": 0.8938
+        }
+      },
+      "device_lowfreq": {
+        "clean": {
+          "dual_field_recall": 0.7575,
+          "dual_ker": 0.2425,
+          "dual_cer": 0.0824,
+          "dual_negation_acc": 0.625,
+          "dual_numeric_acc": 0.9625
+        },
+        "20dB": {
+          "dual_field_recall": 0.7577,
+          "dual_ker": 0.2423,
+          "dual_cer": 0.0789,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.9563
+        },
+        "10dB": {
+          "dual_field_recall": 0.7538,
+          "dual_ker": 0.2462,
+          "dual_cer": 0.082,
+          "dual_negation_acc": 0.675,
+          "dual_numeric_acc": 0.9437
+        },
+        "5dB": {
+          "dual_field_recall": 0.75,
+          "dual_ker": 0.25,
+          "dual_cer": 0.0852,
+          "dual_negation_acc": 0.675,
+          "dual_numeric_acc": 0.9187
+        },
+        "0dB": {
+          "dual_field_recall": 0.7633,
+          "dual_ker": 0.2367,
+          "dual_cer": 0.0838,
+          "dual_negation_acc": 0.675,
+          "dual_numeric_acc": 0.9563
+        }
+      },
+      "multi_talker": {
+        "clean": {
+          "dual_field_recall": 0.7575,
+          "dual_ker": 0.2425,
+          "dual_cer": 0.0824,
+          "dual_negation_acc": 0.625,
+          "dual_numeric_acc": 0.9625
+        },
+        "20dB": {
+          "dual_field_recall": 0.7623,
+          "dual_ker": 0.2377,
+          "dual_cer": 0.077,
+          "dual_negation_acc": 0.675,
+          "dual_numeric_acc": 0.925
+        },
+        "10dB": {
+          "dual_field_recall": 0.7575,
+          "dual_ker": 0.2425,
+          "dual_cer": 0.0829,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9375
+        },
+        "5dB": {
+          "dual_field_recall": 0.725,
+          "dual_ker": 0.275,
+          "dual_cer": 0.0869,
+          "dual_negation_acc": 0.675,
+          "dual_numeric_acc": 0.9
+        },
+        "0dB": {
+          "dual_field_recall": 0.6767,
+          "dual_ker": 0.3233,
+          "dual_cer": 0.1403,
+          "dual_negation_acc": 0.6,
+          "dual_numeric_acc": 0.8875
+        }
+      },
+      "public_indoor": {
+        "clean": {
+          "dual_field_recall": 0.7575,
+          "dual_ker": 0.2425,
+          "dual_cer": 0.0824,
+          "dual_negation_acc": 0.625,
+          "dual_numeric_acc": 0.9625
+        },
+        "20dB": {
+          "dual_field_recall": 0.7492,
+          "dual_ker": 0.2508,
+          "dual_cer": 0.0831,
+          "dual_negation_acc": 0.675,
+          "dual_numeric_acc": 0.9437
+        },
+        "10dB": {
+          "dual_field_recall": 0.7644,
+          "dual_ker": 0.2356,
+          "dual_cer": 0.0838,
+          "dual_negation_acc": 0.75,
+          "dual_numeric_acc": 0.9437
+        },
+        "5dB": {
+          "dual_field_recall": 0.7546,
+          "dual_ker": 0.2454,
+          "dual_cer": 0.0897,
+          "dual_negation_acc": 0.675,
+          "dual_numeric_acc": 0.9563
+        },
+        "0dB": {
+          "dual_field_recall": 0.7565,
+          "dual_ker": 0.2435,
+          "dual_cer": 0.1003,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.9688
+        }
+      },
+      "elderly_channel": {
+        "clean": {
+          "dual_field_recall": 0.7492,
+          "dual_ker": 0.2508,
+          "dual_cer": 0.0745,
+          "dual_negation_acc": 0.625,
+          "dual_numeric_acc": 0.9437
+        },
+        "20dB": {
+          "dual_field_recall": 0.7808,
+          "dual_ker": 0.2192,
+          "dual_cer": 0.0724,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9375
+        },
+        "10dB": {
+          "dual_field_recall": 0.7644,
+          "dual_ker": 0.2356,
+          "dual_cer": 0.0895,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.9313
+        },
+        "5dB": {
+          "dual_field_recall": 0.761,
+          "dual_ker": 0.2389,
+          "dual_cer": 0.0951,
+          "dual_negation_acc": 0.65,
+          "dual_numeric_acc": 0.9375
+        },
+        "0dB": {
+          "dual_field_recall": 0.6904,
+          "dual_ker": 0.3096,
+          "dual_cer": 0.1099,
+          "dual_negation_acc": 0.575,
+          "dual_numeric_acc": 0.95
+        }
+      }
+    },
+    "adaptive_clear_speech": {
+      "white_noise": {
+        "clean": {
+          "dual_field_recall": 0.7913,
+          "dual_ker": 0.2087,
+          "dual_cer": 0.0708,
+          "dual_negation_acc": 0.65,
+          "dual_numeric_acc": 0.95
+        },
+        "20dB": {
+          "dual_field_recall": 0.7629,
+          "dual_ker": 0.2371,
+          "dual_cer": 0.0843,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.875
+        },
+        "10dB": {
+          "dual_field_recall": 0.7769,
+          "dual_ker": 0.2231,
+          "dual_cer": 0.0911,
+          "dual_negation_acc": 0.8,
+          "dual_numeric_acc": 0.9
+        },
+        "5dB": {
+          "dual_field_recall": 0.7538,
+          "dual_ker": 0.2462,
+          "dual_cer": 0.0962,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.8688
+        },
+        "0dB": {
+          "dual_field_recall": 0.6269,
+          "dual_ker": 0.3731,
+          "dual_cer": 0.1218,
+          "dual_negation_acc": 0.575,
+          "dual_numeric_acc": 0.8562
+        }
+      },
+      "device_lowfreq": {
+        "clean": {
+          "dual_field_recall": 0.7913,
+          "dual_ker": 0.2087,
+          "dual_cer": 0.0708,
+          "dual_negation_acc": 0.65,
+          "dual_numeric_acc": 0.95
+        },
+        "20dB": {
+          "dual_field_recall": 0.7546,
+          "dual_ker": 0.2454,
+          "dual_cer": 0.0824,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.925
+        },
+        "10dB": {
+          "dual_field_recall": 0.76,
+          "dual_ker": 0.24,
+          "dual_cer": 0.083,
+          "dual_negation_acc": 0.8,
+          "dual_numeric_acc": 0.9187
+        },
+        "5dB": {
+          "dual_field_recall": 0.7935,
+          "dual_ker": 0.2065,
+          "dual_cer": 0.0785,
+          "dual_negation_acc": 0.75,
+          "dual_numeric_acc": 0.9
+        },
+        "0dB": {
+          "dual_field_recall": 0.7448,
+          "dual_ker": 0.2552,
+          "dual_cer": 0.0884,
+          "dual_negation_acc": 0.625,
+          "dual_numeric_acc": 0.875
+        }
+      },
+      "multi_talker": {
+        "clean": {
+          "dual_field_recall": 0.7913,
+          "dual_ker": 0.2087,
+          "dual_cer": 0.0708,
+          "dual_negation_acc": 0.65,
+          "dual_numeric_acc": 0.95
+        },
+        "20dB": {
+          "dual_field_recall": 0.7415,
+          "dual_ker": 0.2585,
+          "dual_cer": 0.0813,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.8812
+        },
+        "10dB": {
+          "dual_field_recall": 0.76,
+          "dual_ker": 0.24,
+          "dual_cer": 0.0785,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.8812
+        },
+        "5dB": {
+          "dual_field_recall": 0.7506,
+          "dual_ker": 0.2494,
+          "dual_cer": 0.0898,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.925
+        },
+        "0dB": {
+          "dual_field_recall": 0.7496,
+          "dual_ker": 0.2504,
+          "dual_cer": 0.1099,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.8938
+        }
+      },
+      "public_indoor": {
+        "clean": {
+          "dual_field_recall": 0.7913,
+          "dual_ker": 0.2087,
+          "dual_cer": 0.0708,
+          "dual_negation_acc": 0.65,
+          "dual_numeric_acc": 0.95
+        },
+        "20dB": {
+          "dual_field_recall": 0.7538,
+          "dual_ker": 0.2462,
+          "dual_cer": 0.08,
+          "dual_negation_acc": 0.675,
+          "dual_numeric_acc": 0.8938
+        },
+        "10dB": {
+          "dual_field_recall": 0.7494,
+          "dual_ker": 0.2506,
+          "dual_cer": 0.0838,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.8875
+        },
+        "5dB": {
+          "dual_field_recall": 0.7625,
+          "dual_ker": 0.2375,
+          "dual_cer": 0.0814,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.9125
+        },
+        "0dB": {
+          "dual_field_recall": 0.7436,
+          "dual_ker": 0.2564,
+          "dual_cer": 0.0964,
+          "dual_negation_acc": 0.8,
+          "dual_numeric_acc": 0.9187
+        }
+      },
+      "elderly_channel": {
+        "clean": {
+          "dual_field_recall": 0.7644,
+          "dual_ker": 0.2356,
+          "dual_cer": 0.078,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.8812
+        },
+        "20dB": {
+          "dual_field_recall": 0.785,
+          "dual_ker": 0.215,
+          "dual_cer": 0.0797,
+          "dual_negation_acc": 0.725,
+          "dual_numeric_acc": 0.8938
+        },
+        "10dB": {
+          "dual_field_recall": 0.7752,
+          "dual_ker": 0.2248,
+          "dual_cer": 0.086,
+          "dual_negation_acc": 0.825,
+          "dual_numeric_acc": 0.8812
+        },
+        "5dB": {
+          "dual_field_recall": 0.7508,
+          "dual_ker": 0.2492,
+          "dual_cer": 0.0928,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.9187
+        },
+        "0dB": {
+          "dual_field_recall": 0.7069,
+          "dual_ker": 0.2931,
+          "dual_cer": 0.1068,
+          "dual_negation_acc": 0.7,
+          "dual_numeric_acc": 0.8688
+        }
+      }
+    }
+  },
+  "exp2b_delta_vs_default": {
+    "white_noise": {
+      "clean": -0.057,
+      "20dB": -0.0819,
+      "10dB": -0.0087,
+      "5dB": 0.0098,
+      "0dB": 0.0644
+    },
+    "device_lowfreq": {
+      "clean": -0.057,
+      "20dB": -0.0746,
+      "10dB": -0.0773,
+      "5dB": -0.029,
+      "0dB": -0.0552
+    },
+    "multi_talker": {
+      "clean": -0.057,
+      "20dB": -0.0964,
+      "10dB": -0.0854,
+      "5dB": -0.0836,
+      "0dB": 0.0671
+    },
+    "public_indoor": {
+      "clean": -0.057,
+      "20dB": -0.0941,
+      "10dB": -0.0873,
+      "5dB": -0.0348,
+      "0dB": -0.0056
+    },
+    "elderly_channel": {
+      "clean": -0.076,
+      "20dB": -0.0467,
+      "10dB": -0.0333,
+      "5dB": 0.0104,
+      "0dB": 0.0917
+    }
+  },
+  "exp2b_delta_vs_fixed": {
+    "white_noise": {
+      "clean": 0.0338,
+      "20dB": 0.001,
+      "10dB": 0.0258,
+      "5dB": 0.0213,
+      "0dB": -0.0204
+    },
+    "device_lowfreq": {
+      "clean": 0.0338,
+      "20dB": -0.0031,
+      "10dB": 0.0062,
+      "5dB": 0.0435,
+      "0dB": -0.0185
+    },
+    "multi_talker": {
+      "clean": 0.0338,
+      "20dB": -0.0208,
+      "10dB": 0.0025,
+      "5dB": 0.0256,
+      "0dB": 0.0729
+    },
+    "public_indoor": {
+      "clean": 0.0338,
+      "20dB": 0.0046,
+      "10dB": -0.015,
+      "5dB": 0.0079,
+      "0dB": -0.0129
+    },
+    "elderly_channel": {
+      "clean": 0.0152,
+      "20dB": 0.0042,
+      "10dB": 0.0108,
+      "5dB": -0.0102,
+      "0dB": 0.0165
+    }
+  },
+  "exp2c_cross_dataset_generalization": {
+    "matcha_fp32": {
+      "biaobei": {
+        "sample_count": 100,
+        "overlap_note": "overlap:tacotron2_and_matcha_baker_train_source",
+        "rtf_mean": 0.0337,
+        "dual_cer": 0.1286,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "aishell1": {
+        "sample_count": 200,
+        "overlap_note": "disjoint_from_baker_vits_aishell3_piper",
+        "rtf_mean": 0.0343,
+        "dual_cer": 0.0762,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "aishell3": {
+        "sample_count": 120,
+        "overlap_note": "overlap_corpus:vits_aishell3_test_split",
+        "rtf_mean": 0.0347,
+        "dual_cer": 0.0905,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "thchs30": {
+        "sample_count": 120,
+        "overlap_note": "disjoint_cross_corpus_mandarin",
+        "rtf_mean": 0.0324,
+        "dual_cer": 0.1263,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "clinic_medical": {
+        "sample_count": 120,
+        "overlap_note": "in_house_synthetic_clinical_tier0",
+        "rtf_mean": 0.0351,
+        "dual_cer": 0.0685,
+        "dual_ker": 0.1961,
+        "dual_field_recall": 0.8039,
+        "dual_negation_acc": 0.6833,
+        "dual_numeric_acc": 0.9392,
+        "dual_drug_acc": 0.3667
+      },
+      "medical_polyphone_hard": {
+        "sample_count": 30,
+        "overlap_note": "in_house_hard_clinical_polyphone_set",
+        "rtf_mean": 0.0359,
+        "dual_cer": 0.0835,
+        "dual_ker": 0.2458,
+        "dual_field_recall": 0.7542,
+        "dual_negation_acc": 1.0,
+        "dual_numeric_acc": 0.9318,
+        "dual_drug_acc": 0.5833
+      }
+    },
+    "matcha_mixed_precision_int8": {
+      "biaobei": {
+        "sample_count": 40,
+        "overlap_note": "overlap:tacotron2_and_matcha_baker_train_source",
+        "rtf_mean": 0.0367,
+        "dual_cer": 0.1209,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "aishell1": {
+        "sample_count": 40,
+        "overlap_note": "disjoint_from_baker_vits_aishell3_piper",
+        "rtf_mean": 0.0358,
+        "dual_cer": 0.0689,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "aishell3": {
+        "sample_count": 40,
+        "overlap_note": "overlap_corpus:vits_aishell3_test_split",
+        "rtf_mean": 0.0371,
+        "dual_cer": 0.1113,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "thchs30": {
+        "sample_count": 40,
+        "overlap_note": "disjoint_cross_corpus_mandarin",
+        "rtf_mean": 0.0337,
+        "dual_cer": 0.1441,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "clinic_medical": {
+        "sample_count": 40,
+        "overlap_note": "in_house_synthetic_clinical_tier0",
+        "rtf_mean": 0.0376,
+        "dual_cer": 0.0562,
+        "dual_ker": 0.2187,
+        "dual_field_recall": 0.7813,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": 0.9,
+        "dual_drug_acc": null
+      },
+      "medical_polyphone_hard": {
+        "sample_count": 30,
+        "overlap_note": "in_house_hard_clinical_polyphone_set",
+        "rtf_mean": 0.0398,
+        "dual_cer": 0.0782,
+        "dual_ker": 0.2555,
+        "dual_field_recall": 0.7444,
+        "dual_negation_acc": 1.0,
+        "dual_numeric_acc": 0.9432,
+        "dual_drug_acc": 0.5417
+      }
+    },
+    "piper_xiaoya_fp32": {
+      "biaobei": {
+        "sample_count": 40,
+        "overlap_note": "overlap:tacotron2_and_matcha_baker_train_source",
+        "rtf_mean": 0.0691,
+        "dual_cer": 0.1306,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "aishell1": {
+        "sample_count": 40,
+        "overlap_note": "disjoint_from_baker_vits_aishell3_piper",
+        "rtf_mean": 0.0699,
+        "dual_cer": 0.0854,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "aishell3": {
+        "sample_count": 40,
+        "overlap_note": "overlap_corpus:vits_aishell3_test_split",
+        "rtf_mean": 0.0689,
+        "dual_cer": 0.0996,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "thchs30": {
+        "sample_count": 40,
+        "overlap_note": "disjoint_cross_corpus_mandarin",
+        "rtf_mean": 0.0683,
+        "dual_cer": 0.1272,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "clinic_medical": {
+        "sample_count": 40,
+        "overlap_note": "in_house_synthetic_clinical_tier0",
+        "rtf_mean": 0.0727,
+        "dual_cer": 0.0439,
+        "dual_ker": 0.243,
+        "dual_field_recall": 0.757,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": 0.9,
+        "dual_drug_acc": null
+      },
+      "medical_polyphone_hard": {
+        "sample_count": 30,
+        "overlap_note": "in_house_hard_clinical_polyphone_set",
+        "rtf_mean": 0.0771,
+        "dual_cer": 0.0801,
+        "dual_ker": 0.2667,
+        "dual_field_recall": 0.7333,
+        "dual_negation_acc": 1.0,
+        "dual_numeric_acc": 0.9394,
+        "dual_drug_acc": 0.4583
+      }
+    },
+    "vits_aishell3_8k": {
+      "biaobei": {
+        "sample_count": 40,
+        "overlap_note": "overlap:tacotron2_and_matcha_baker_train_source",
+        "rtf_mean": 0.0514,
+        "dual_cer": 0.7743,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "aishell1": {
+        "sample_count": 40,
+        "overlap_note": "disjoint_from_baker_vits_aishell3_piper",
+        "rtf_mean": 0.0465,
+        "dual_cer": 0.3679,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "aishell3": {
+        "sample_count": 40,
+        "overlap_note": "overlap_corpus:vits_aishell3_test_split",
+        "rtf_mean": 0.0487,
+        "dual_cer": 0.3788,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "thchs30": {
+        "sample_count": 40,
+        "overlap_note": "disjoint_cross_corpus_mandarin",
+        "rtf_mean": 0.0404,
+        "dual_cer": 0.5144,
+        "dual_ker": null,
+        "dual_field_recall": null,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": null,
+        "dual_drug_acc": null
+      },
+      "clinic_medical": {
+        "sample_count": 40,
+        "overlap_note": "in_house_synthetic_clinical_tier0",
+        "rtf_mean": 0.0457,
+        "dual_cer": 0.3036,
+        "dual_ker": 0.4514,
+        "dual_field_recall": 0.5486,
+        "dual_negation_acc": null,
+        "dual_numeric_acc": 0.75,
+        "dual_drug_acc": null
+      },
+      "medical_polyphone_hard": {
+        "sample_count": 30,
+        "overlap_note": "in_house_hard_clinical_polyphone_set",
+        "rtf_mean": 0.0545,
+        "dual_cer": 0.5357,
+        "dual_ker": 0.7639,
+        "dual_field_recall": 0.2361,
+        "dual_negation_acc": 0.7143,
+        "dual_numeric_acc": 0.4356,
+        "dual_drug_acc": 0.0
+      }
+    }
+  },
+  "exp2d_adaptive_scenarios": [
+    {
+      "scenario_id": "S1_quiet",
+      "name": "安静环境常规提示",
+      "text": "您好，我是离线复诊语音助手，请问有什么可以帮您？",
+      "strategy_mode": "natural",
+      "base_speed": 1.0,
+      "key_field_speed": 0.94,
+      "corrected_field_speed": 0.84,
+      "pause_ms": 180,
+      "key_pause_ms": 140,
+      "segment_count": 3,
+      "band_gains_db": [
+        0.0,
+        0.0,
+        0.5,
+        1.2,
+        1.0,
+        0.0
+      ],
+      "drc_strength": 0.15,
+      "duration_s": 5.1069,
+      "clarity_band_db": -11.935,
+      "clipping_rate": 0.0,
+      "reasons": [
+        "quiet_env_low_risk->natural"
+      ]
+    },
+    {
+      "scenario_id": "S2_multi_talker",
+      "name": "多人交谈背景",
+      "text": "康复科张医生，12月5日 14:30，主要不适是头疼，已经持续三天，当前用药阿司匹林，对吗？",
+      "strategy_mode": "clear",
+      "base_speed": 0.98,
+      "key_field_speed": 0.78,
+      "corrected_field_speed": 0.76,
+      "pause_ms": 260,
+      "key_pause_ms": 210,
+      "segment_count": 9,
+      "band_gains_db": [
+        -2.48,
+        0.24,
+        0.97,
+        1.45,
+        1.33,
+        0.6
+      ],
+      "drc_strength": 0.75,
+      "duration_s": 13.0786,
+      "clarity_band_db": -9.041,
+      "clipping_rate": 0.0,
+      "reasons": [
+        "env=multi_talker(8.0dB)->clear_compensation",
+        "multi_field_long->semantic_block_chunking"
+      ]
+    },
+    {
+      "scenario_id": "S3_explicit_slow",
+      "name": "用户主动要求慢一点",
+      "text": "康复科张医生，12月5日 14:30，主要不适是头疼，已经持续三天，当前用药阿司匹林，对吗？",
+      "strategy_mode": "clear",
+      "base_speed": 0.791,
+      "key_field_speed": 0.671,
+      "corrected_field_speed": 0.654,
+      "pause_ms": 260,
+      "key_pause_ms": 210,
+      "segment_count": 9,
+      "band_gains_db": [
+        0.0,
+        0.0,
+        0.5,
+        1.2,
+        1.0,
+        0.0
+      ],
+      "drc_strength": 0.5,
+      "duration_s": 15.106,
+      "clarity_band_db": -10.002,
+      "clipping_rate": 0.0,
+      "reasons": [
+        "explicit_user_rate=0.86->slow",
+        "multi_field_long->semantic_block_chunking"
+      ]
+    },
+    {
+      "scenario_id": "S4_repeated_relisten",
+      "name": "用户反复要求重听",
+      "text": "我记录的是右膝关节疼痛持续十二天，近期未服用抗生素，请核对是否正确？",
+      "strategy_mode": "reinforced_restate",
+      "base_speed": 0.846,
+      "key_field_speed": 0.705,
+      "corrected_field_speed": 0.677,
+      "pause_ms": 320,
+      "key_pause_ms": 260,
+      "segment_count": 4,
+      "band_gains_db": [
+        -0.72,
+        0.16,
+        1.04,
+        1.35,
+        1.21,
+        0.5
+      ],
+      "drc_strength": 0.5,
+      "duration_s": 9.6461,
+      "clarity_band_db": -10.461,
+      "clipping_rate": 0.0,
+      "reasons": [
+        "user_relisten_count=2->reinforced_restate",
+        "reinforced_restate->fine_granularity_extended_pauses"
+      ]
+    },
+    {
+      "scenario_id": "S5_patient_correction",
+      "name": "患者更正病程突出字段",
+      "text": "已帮您把持续时间更正为三天，预约呼吸科李医生，在5号诊室候诊，对吗？",
+      "strategy_mode": "reinforced_restate",
+      "base_speed": 0.9,
+      "key_field_speed": 0.75,
+      "corrected_field_speed": 0.72,
+      "pause_ms": 320,
+      "key_pause_ms": 260,
+      "segment_count": 5,
+      "band_gains_db": [
+        0.0,
+        0.0,
+        0.5,
+        1.2,
+        1.0,
+        0.0
+      ],
+      "drc_strength": 0.5,
+      "duration_s": 9.1892,
+      "clarity_band_db": -10.645,
+      "clipping_rate": 0.0,
+      "reasons": [
+        "corrected_fields=['duration']->highlight_restate",
+        "reinforced_restate->fine_granularity_extended_pauses"
+      ]
+    },
+    {
+      "scenario_id": "S6_short_confirm",
+      "name": "简短确认减少冗余停顿",
+      "text": "没关系，您可以慢慢回忆一下。",
+      "strategy_mode": "natural",
+      "base_speed": 1.0,
+      "key_field_speed": 0.94,
+      "corrected_field_speed": 0.84,
+      "pause_ms": 120,
+      "key_pause_ms": 120,
+      "segment_count": 2,
+      "band_gains_db": [
+        0.0,
+        0.0,
+        0.5,
+        1.2,
+        1.0,
+        0.0
+      ],
+      "drc_strength": 0.15,
+      "duration_s": 2.5484,
+      "clarity_band_db": -10.455,
+      "clipping_rate": 0.0,
+      "reasons": [
+        "quiet_env_low_risk->natural",
+        "short_confirm->compact_pauses"
+      ]
+    },
+    {
+      "scenario_id": "S7_multi_info_long",
+      "name": "多信息长回复语义分块",
+      "text": "复诊摘要：预约12月12日下午两点内分泌科，阿托伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？",
+      "strategy_mode": "clear",
+      "base_speed": 0.98,
+      "key_field_speed": 0.78,
+      "corrected_field_speed": 0.76,
+      "pause_ms": 260,
+      "key_pause_ms": 210,
+      "segment_count": 5,
+      "band_gains_db": [
+        -0.9,
+        0.2,
+        0.88,
+        1.42,
+        1.56,
+        1.33
+      ],
+      "drc_strength": 0.75,
+      "duration_s": 12.8512,
+      "clarity_band_db": -9.337,
+      "clipping_rate": 0.0,
+      "reasons": [
+        "env=public_indoor(10.0dB)->clear_compensation",
+        "multi_field_long->semantic_block_chunking"
+      ]
+    }
+  ]
+}

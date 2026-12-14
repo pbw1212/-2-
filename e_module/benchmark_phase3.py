@@ -10,6 +10,7 @@ import platform
 import resource
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -35,11 +36,43 @@ from e_module.tts_frontend import normalize_text
 PHASE1_REPORT_PATH = OUTPUTS_DIR / "exp2_4_objective_report.json"
 
 
-def _current_rss_mb() -> float:
+def _read_current_rss_mb() -> float:
+    try:
+        proc_status = Path("/proc/self/status")
+        if proc_status.is_file():
+            for line in proc_status.read_text(encoding="utf-8").splitlines():
+                if line.startswith("VmRSS:"):
+                    kb = float(line.split()[1])
+                    return round(kb / 1024.0, 2)
+    except Exception:
+        pass
     try:
         import psutil  # type: ignore
 
         return round(psutil.Process(os.getpid()).memory_info().rss / (1024.0 * 1024.0), 2)
+    except Exception:
+        pass
+    if platform.system().lower() == "darwin":
+        try:
+            out = subprocess.check_output(["ps", "-o", "rss=", "-p", str(os.getpid())], text=True).strip()
+            return round(float(out) / 1024.0, 2)
+        except Exception:
+            pass
+    return _peak_rss_mb()
+
+
+def _current_rss_mb() -> float:
+    return _read_current_rss_mb()
+
+
+def _peak_rss_mb() -> float:
+    try:
+        proc_status = Path("/proc/self/status")
+        if proc_status.is_file():
+            for line in proc_status.read_text(encoding="utf-8").splitlines():
+                if line.startswith("VmHWM:"):
+                    kb = float(line.split()[1])
+                    return round(kb / 1024.0, 2)
     except Exception:
         pass
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
@@ -48,38 +81,104 @@ def _current_rss_mb() -> float:
     return round(rss / 1024.0, 2)
 
 
-def _peak_rss_mb() -> float:
-    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    if platform.system().lower() == "darwin":
-        return round(rss / (1024.0 * 1024.0), 2)
-    return round(rss / 1024.0, 2)
+def _measure_standalone_memory(backend_name: str, threads: int) -> Dict[str, Any]:
+    """Measure isolated single-backend RSS stages in a fresh subprocess without torch contamination."""
+    code = r"""
+import json, os, platform, resource, subprocess, sys, tempfile
+from pathlib import Path
 
+def cur_rss():
+    ps = Path('/proc/self/status')
+    if ps.is_file():
+        for ln in ps.read_text(encoding='utf-8').splitlines():
+            if ln.startswith('VmRSS:'):
+                return round(float(ln.split()[1]) / 1024.0, 2)
+    try:
+        import psutil
+        return round(psutil.Process(os.getpid()).memory_info().rss / (1024.0 * 1024.0), 2)
+    except Exception:
+        pass
+    if platform.system().lower() == 'darwin':
+        out = subprocess.check_output(['ps', '-o', 'rss=', '-p', str(os.getpid())], text=True).strip()
+        return round(float(out) / 1024.0, 2)
+    return peak_rss()
 
-def _measure_standalone_peak_rss_mb(backend_name: str, threads: int) -> Optional[float]:
-    """Measure isolated single-backend load + warmup peak RSS in a fresh subprocess."""
-    code = (
-        "import json, platform, resource, sys; "
-        "import torch; torch.set_num_threads(int(sys.argv[2])); "
-        "from e_module.tts_backends import create_tts_engine; "
-        "eng = create_tts_engine(backend=sys.argv[1], num_threads=int(sys.argv[2])); "
-        "eng.warmup(); "
-        "r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss; "
-        "mb = round(r / (1024.0 * 1024.0), 2) if platform.system().lower() == 'darwin' else round(r / 1024.0, 2); "
-        "print(json.dumps({'peak_rss_mb': mb}))"
+def peak_rss():
+    ps = Path('/proc/self/status')
+    if ps.is_file():
+        for ln in ps.read_text(encoding='utf-8').splitlines():
+            if ln.startswith('VmHWM:'):
+                return round(float(ln.split()[1]) / 1024.0, 2)
+    r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(r / (1024.0 * 1024.0), 2) if platform.system().lower() == 'darwin' else round(r / 1024.0, 2)
+
+backend = sys.argv[1]
+threads = int(sys.argv[2])
+idle_rss = cur_rss()
+
+if backend == 'tacotron2':
+    import torch
+    torch.set_num_threads(threads)
+
+from e_module.benchmark_sets import MULTI_FIELD_CONFIRM_SAMPLES
+from e_module.tts_backends import create_tts_engine
+
+with tempfile.TemporaryDirectory() as tmp:
+    tmp_dir = Path(tmp)
+    eng = create_tts_engine(backend=backend, num_threads=threads, cache_dir=tmp_dir / 'cache')
+    loaded_rss = cur_rss()
+    eng.warmup()
+    warmup_rss = cur_rss()
+    sp = MULTI_FIELD_CONFIRM_SAMPLES[0]
+    eng.synthesize(
+        sp.text,
+        tmp_dir / 'mem_probe.wav',
+        mode='tn_psp_ec',
+        action=sp.action,
+        use_cache=False,
+        cacheable=False,
+        clear_speech=True,
+        trim_silence=True,
+        speech_hints=sp.speech_hints,
+        speaking_style='field_protected',
     )
+    after_synth_rss = cur_rss()
+    peak = peak_rss()
+
+print(json.dumps({
+    'backend': backend,
+    'threads': threads,
+    'idle_rss_mb': idle_rss,
+    'loaded_rss_mb': loaded_rss,
+    'warmup_rss_mb': warmup_rss,
+    'after_synth_rss_mb': after_synth_rss,
+    'peak_rss_mb': peak,
+    'torch_imported': ('torch' in sys.modules),
+}))
+"""
     try:
         res = subprocess.run(
             [sys.executable, "-c", code, backend_name, str(threads)],
             cwd=str(PROJECT_ROOT),
             capture_output=True,
             text=True,
-            timeout=120,
+            timeout=180,
             check=True,
         )
         last_line = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()][-1]
-        return float(json.loads(last_line)["peak_rss_mb"])
-    except Exception:
-        return None
+        return json.loads(last_line)
+    except Exception as exc:
+        return {
+            "backend": backend_name,
+            "threads": threads,
+            "idle_rss_mb": None,
+            "loaded_rss_mb": None,
+            "warmup_rss_mb": None,
+            "after_synth_rss_mb": None,
+            "peak_rss_mb": None,
+            "torch_imported": None,
+            "error": str(exc),
+        }
 
 
 def _pct(vals: List[float], q: float) -> Optional[float]:
@@ -148,16 +247,17 @@ def benchmark_backends(
     bench_dir = OUTPUTS_DIR / "benchmark_wavs" / f"phase3_{arch}"
     bench_dir.mkdir(parents=True, exist_ok=True)
 
-    import torch
-
-    torch.set_num_threads(threads)
-
     zipformer = _load_optional_zipformer(threads) if include_asr_proxy else None
     backend_reports: Dict[str, Any] = {}
 
     for b_name in backends:
         print(f"[benchmark_phase3] Starting backend={b_name} threads={threads}", flush=True)
-        standalone_peak_rss_mb = _measure_standalone_peak_rss_mb(b_name, threads)
+        if b_name == "tacotron2":
+            import torch
+
+            torch.set_num_threads(threads)
+        standalone_memory = _measure_standalone_memory(b_name, threads)
+        standalone_peak_rss_mb = standalone_memory.get("peak_rss_mb")
         rss_before = _current_rss_mb()
         engine = create_tts_engine(backend=b_name, num_threads=threads, cache_dir=bench_dir / f"cache_{b_name}")
         warmup_ms = engine.warmup()
@@ -406,6 +506,7 @@ def benchmark_backends(
             "threads": threads,
             "cold_load_ms": getattr(engine, "cold_load_ms", None),
             "warmup_ms": warmup_ms,
+            "standalone_memory": standalone_memory,
             "standalone_peak_rss_mb": standalone_peak_rss_mb,
             "rss_before_mb": rss_before,
             "rss_after_mb": rss_after,
@@ -540,6 +641,24 @@ def _render_matrix_markdown(report: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def profile_memory(backends: List[str], threads: int = 2) -> Dict[str, Any]:
+    """Run clean isolated subprocess memory profiling without cross-backend contamination."""
+    arch = platform.machine().lower()
+    results = {b_name: _measure_standalone_memory(b_name, threads) for b_name in backends}
+    report = {
+        "platform": {
+            "system": platform.system(),
+            "release": platform.release(),
+            "machine": arch,
+            "threads": threads,
+        },
+        "backends": results,
+    }
+    out_path = OUTPUTS_DIR / f"memory_profile_{arch}.json"
+    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    return report
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Run Phase 3 multi-backend TTS benchmark.")
     parser.add_argument(
@@ -551,7 +670,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--no-pipelined", action="store_true")
     parser.add_argument("--no-asr-proxy", action="store_true")
+    parser.add_argument("--memory-only", action="store_true")
     args = parser.parse_args(argv)
+
+    if args.memory_only:
+        rep = profile_memory(backends=list(args.backends), threads=args.threads)
+        arch = rep["platform"]["machine"]
+        print(f"Memory profile complete -> {OUTPUTS_DIR / f'memory_profile_{arch}.json'}")
+        for b_name, info in rep["backends"].items():
+            print(
+                f"  [{b_name}] idle={info.get('idle_rss_mb')}MB loaded={info.get('loaded_rss_mb')}MB "
+                f"warmup={info.get('warmup_rss_mb')}MB peak={info.get('peak_rss_mb')}MB "
+                f"torch_imported={info.get('torch_imported')}"
+            )
+        return 0
 
     rep = benchmark_backends(
         backends=list(args.backends),

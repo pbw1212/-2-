@@ -97,6 +97,20 @@ class HandoffStore:
                 )
                 """
             )
+            self._conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS handoff_revisions (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    summary_id TEXT NOT NULL,
+                    session_id TEXT NOT NULL,
+                    revision INTEGER NOT NULL,
+                    event_type TEXT NOT NULL,
+                    fields_json TEXT NOT NULL,
+                    changes_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                )
+                """
+            )
 
     def save_summary(
         self,
@@ -127,6 +141,26 @@ class HandoffStore:
         clean_fields = _sanitize_fields(fields)
         clean_unconfirmed = _sanitize_unconfirmed(unconfirmed_fields, clean_fields)
         now = _utc_now_iso()
+
+        prev_row = self._conn.execute(
+            "SELECT revision, fields_json FROM handoff_summaries WHERE summary_id = ?",
+            (summary_id,),
+        ).fetchone()
+        prev_fields = json.loads(prev_row["fields_json"]) if prev_row is not None else {}
+        field_changes: List[Dict[str, str]] = []
+        for k in HANDOFF_FIELD_KEYS:
+            old_v = (prev_fields.get(k) or {}).get("value")
+            new_v = (clean_fields.get(k) or {}).get("value")
+            if new_v and new_v != old_v:
+                field_changes.append(
+                    {
+                        "field": k,
+                        "label": HANDOFF_FIELD_LABELS.get(k, k),
+                        "old_value": old_v or "",
+                        "new_value": new_v,
+                        "action": "corrected" if old_v else "added",
+                    }
+                )
 
         with self._conn:
             cursor = self._conn.execute(
@@ -163,6 +197,22 @@ class HandoffStore:
             )
             if cursor.rowcount != 1:
                 raise ValueError("handoff publication refers to an older revision or a different session")
+            self._conn.execute(
+                """
+                INSERT INTO handoff_revisions (
+                    summary_id, session_id, revision, event_type, fields_json, changes_json, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    summary_id,
+                    session_id,
+                    rev,
+                    "save_shared" if shared else "save_draft",
+                    json.dumps(clean_fields, ensure_ascii=False),
+                    json.dumps(field_changes, ensure_ascii=False),
+                    now,
+                ),
+            )
 
         return {
             "summary_id": summary_id,
@@ -184,7 +234,22 @@ class HandoffStore:
                 """,
                 (now, summary_id, int(revision)),
             )
-            return cur.rowcount > 0
+            if cur.rowcount > 0:
+                row = self._conn.execute(
+                    "SELECT session_id, fields_json FROM handoff_summaries WHERE summary_id = ?",
+                    (summary_id,),
+                ).fetchone()
+                if row is not None:
+                    self._conn.execute(
+                        """
+                        INSERT INTO handoff_revisions (
+                            summary_id, session_id, revision, event_type, fields_json, changes_json, created_at
+                        ) VALUES (?, ?, ?, 'authorized', ?, '[]', ?)
+                        """,
+                        (summary_id, str(row["session_id"]), int(revision), str(row["fields_json"]), now),
+                    )
+                return True
+            return False
 
     def revoke_handoff(self, summary_id: str) -> bool:
         """Revoke handoff authorization without deleting the local patient summary."""
@@ -198,7 +263,47 @@ class HandoffStore:
                 """,
                 (now, summary_id),
             )
-            return cur.rowcount > 0
+            if cur.rowcount > 0:
+                row = self._conn.execute(
+                    "SELECT session_id, revision, fields_json FROM handoff_summaries WHERE summary_id = ?",
+                    (summary_id,),
+                ).fetchone()
+                if row is not None:
+                    self._conn.execute(
+                        """
+                        INSERT INTO handoff_revisions (
+                            summary_id, session_id, revision, event_type, fields_json, changes_json, created_at
+                        ) VALUES (?, ?, ?, 'revoked', ?, '[]', ?)
+                        """,
+                        (summary_id, str(row["session_id"]), int(row["revision"]), str(row["fields_json"]), now),
+                    )
+                return True
+            return False
+
+    def read_authorized_history(self, summary_id: str) -> Dict[str, Any]:
+        """Return authorized revision & field-change audit timeline; strictly hidden when not shared."""
+        meta = self.read_handoff(summary_id)
+        if meta.get("status") != "shared":
+            return {"status": meta.get("status", "not_found"), "summary_id": summary_id, "history": []}
+        rows = self._conn.execute(
+            """
+            SELECT revision, event_type, changes_json, created_at
+            FROM handoff_revisions
+            WHERE summary_id = ?
+            ORDER BY id ASC
+            """,
+            (summary_id,),
+        ).fetchall()
+        history = [
+            {
+                "revision": int(r["revision"]),
+                "event_type": str(r["event_type"]),
+                "changes": json.loads(r["changes_json"]),
+                "created_at": str(r["created_at"]),
+            }
+            for r in rows
+        ]
+        return {"status": "shared", "summary_id": summary_id, "history": history}
 
     def read_handoff(self, summary_id: str) -> Dict[str, Any]:
         """Return spec-compliant read-only handoff view enforcing authorization."""

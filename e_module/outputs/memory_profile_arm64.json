@@ -1,0 +1,40 @@
+{
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "threads": 2
+  },
+  "backends": {
+    "tacotron2": {
+      "backend": "tacotron2",
+      "threads": 2,
+      "idle_rss_mb": 12.47,
+      "loaded_rss_mb": 801.81,
+      "warmup_rss_mb": 824.02,
+      "after_synth_rss_mb": 825.12,
+      "peak_rss_mb": 834.75,
+      "torch_imported": true
+    },
+    "matcha_vocos": {
+      "backend": "matcha_vocos",
+      "threads": 2,
+      "idle_rss_mb": 11.81,
+      "loaded_rss_mb": 512.98,
+      "warmup_rss_mb": 514.78,
+      "after_synth_rss_mb": 523.5,
+      "peak_rss_mb": 523.5,
+      "torch_imported": false
+    },
+    "vits_aishell3": {
+      "backend": "vits_aishell3",
+      "threads": 2,
+      "idle_rss_mb": 11.86,
+      "loaded_rss_mb": 335.41,
+      "warmup_rss_mb": 345.3,
+      "after_synth_rss_mb": 366.55,
+      "peak_rss_mb": 366.55,
+      "torch_imported": false
+    }
+  }
+}

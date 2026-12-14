@@ -1,0 +1,414 @@
+{
+  "backend": "matcha_vocos",
+  "phase": 3,
+  "clips": [
+    {
+      "clip_id": "p3_clip_01",
+      "filename": "p3_clip_01.wav",
+      "sample_id": "clinic_t2_007",
+      "backend": "matcha_vocos",
+      "style": "fixed_clear_speech",
+      "condition": "multi_talker_10dB",
+      "rms_dbfs": -17.39,
+      "duration_s": 9.161,
+      "target_fields": [
+        "三天",
+        "康复科",
+        "张医生",
+        "3号诊室"
+      ],
+      "reference_text": "已帮您把持续时间更正为三天，预约康复科张医生，在3号诊室候诊，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_02",
+      "filename": "p3_clip_02.wav",
+      "sample_id": "clinic_t2_005",
+      "backend": "matcha_vocos",
+      "style": "fixed_clear_speech",
+      "condition": "clean",
+      "rms_dbfs": -18.2,
+      "duration_s": 14.362,
+      "target_fields": [
+        "骨科",
+        "刘医生",
+        "右膝关节疼痛",
+        "三天",
+        "硝苯地平"
+      ],
+      "reference_text": "骨科刘医生，12月10日 08:15，主要不适是右膝关节疼痛，已经持续三天，当前用药硝苯地平，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_03",
+      "filename": "p3_clip_03.wav",
+      "sample_id": "clinic_t2_007",
+      "backend": "matcha_vocos",
+      "style": "adaptive_clear_speech",
+      "condition": "public_indoor_5dB",
+      "rms_dbfs": -17.29,
+      "duration_s": 9.355,
+      "target_fields": [
+        "三天",
+        "康复科",
+        "张医生",
+        "3号诊室"
+      ],
+      "reference_text": "已帮您把持续时间更正为三天，预约康复科张医生，在3号诊室候诊，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_04",
+      "filename": "p3_clip_04.wav",
+      "sample_id": "clinic_t2_004",
+      "backend": "matcha_vocos",
+      "style": "default",
+      "condition": "clean",
+      "rms_dbfs": -18.3,
+      "duration_s": 11.414,
+      "target_fields": [
+        "内分泌科",
+        "阿托伐他汀钙",
+        "饭后服用一片",
+        "暂未做过检查"
+      ],
+      "reference_text": "复诊摘要：预约12月12日下午两点内分泌科，阿托伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？"
+    },
+    {
+      "clip_id": "p3_clip_05",
+      "filename": "p3_clip_05.wav",
+      "sample_id": "clinic_t2_002",
+      "backend": "matcha_vocos",
+      "style": "fixed_clear_speech",
+      "condition": "clean",
+      "rms_dbfs": -17.94,
+      "duration_s": 8.708,
+      "target_fields": [
+        "右膝关节疼痛",
+        "十二天",
+        "近期未服用抗生素"
+      ],
+      "reference_text": "我记录的是右膝关节疼痛持续十二天，近期未服用抗生素，请核对是否正确？"
+    },
+    {
+      "clip_id": "p3_clip_06",
+      "filename": "p3_clip_06.wav",
+      "sample_id": "clinic_t2_006",
+      "backend": "matcha_vocos",
+      "style": "adaptive_clear_speech",
+      "condition": "clean",
+      "rms_dbfs": -17.91,
+      "duration_s": 7.464,
+      "target_fields": [
+        "咽喉干痛",
+        "十二天",
+        "没有停用降压药"
+      ],
+      "reference_text": "我记录的是咽喉干痛持续十二天，没有停用降压药，请核对是否正确？"
+    },
+    {
+      "clip_id": "p3_clip_07",
+      "filename": "p3_clip_07.wav",
+      "sample_id": "clinic_t2_006",
+      "backend": "matcha_vocos",
+      "style": "default",
+      "condition": "multi_talker_10dB",
+      "rms_dbfs": -17.47,
+      "duration_s": 7.282,
+      "target_fields": [
+        "咽喉干痛",
+        "十二天",
+        "没有停用降压药"
+      ],
+      "reference_text": "我记录的是咽喉干痛持续十二天，没有停用降压药，请核对是否正确？"
+    },
+    {
+      "clip_id": "p3_clip_08",
+      "filename": "p3_clip_08.wav",
+      "sample_id": "clinic_t2_001",
+      "backend": "matcha_vocos",
+      "style": "default",
+      "condition": "clean",
+      "rms_dbfs": -19.4,
+      "duration_s": 10.964,
+      "target_fields": [
+        "康复科",
+        "张医生",
+        "头疼",
+        "三天",
+        "阿司匹林"
+      ],
+      "reference_text": "康复科张医生，12月5日 14:30，主要不适是头疼，已经持续三天，当前用药阿司匹林，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_09",
+      "filename": "p3_clip_09.wav",
+      "sample_id": "clinic_t2_008",
+      "backend": "matcha_vocos",
+      "style": "adaptive_clear_speech",
+      "condition": "multi_talker_10dB",
+      "rms_dbfs": -17.48,
+      "duration_s": 12.006,
+      "target_fields": [
+        "心内科",
+        "氨氯地平",
+        "饭后服用一片",
+        "近期未服用抗生素"
+      ],
+      "reference_text": "复诊摘要：预约12月18日下午三点半心内科，氨氯地平饭后服用一片，目前近期未服用抗生素，确认保存吗？"
+    },
+    {
+      "clip_id": "p3_clip_10",
+      "filename": "p3_clip_10.wav",
+      "sample_id": "clinic_t2_004",
+      "backend": "matcha_vocos",
+      "style": "adaptive_clear_speech",
+      "condition": "public_indoor_5dB",
+      "rms_dbfs": -17.33,
+      "duration_s": 12.417,
+      "target_fields": [
+        "内分泌科",
+        "阿托伐他汀钙",
+        "饭后服用一片",
+        "暂未做过检查"
+      ],
+      "reference_text": "复诊摘要：预约12月12日下午两点内分泌科，阿托伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？"
+    },
+    {
+      "clip_id": "p3_clip_11",
+      "filename": "p3_clip_11.wav",
+      "sample_id": "clinic_t2_005",
+      "backend": "matcha_vocos",
+      "style": "adaptive_clear_speech",
+      "condition": "multi_talker_10dB",
+      "rms_dbfs": -17.43,
+      "duration_s": 13.814,
+      "target_fields": [
+        "骨科",
+        "刘医生",
+        "右膝关节疼痛",
+        "三天",
+        "硝苯地平"
+      ],
+      "reference_text": "骨科刘医生，12月10日 08:15，主要不适是右膝关节疼痛，已经持续三天，当前用药硝苯地平，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_12",
+      "filename": "p3_clip_12.wav",
+      "sample_id": "clinic_t2_001",
+      "backend": "matcha_vocos",
+      "style": "fixed_clear_speech",
+      "condition": "multi_talker_10dB",
+      "rms_dbfs": -17.48,
+      "duration_s": 13.298,
+      "target_fields": [
+        "康复科",
+        "张医生",
+        "头疼",
+        "三天",
+        "阿司匹林"
+      ],
+      "reference_text": "康复科张医生，12月5日 14:30，主要不适是头疼，已经持续三天，当前用药阿司匹林，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_13",
+      "filename": "p3_clip_13.wav",
+      "sample_id": "clinic_t2_003",
+      "backend": "matcha_vocos",
+      "style": "adaptive_clear_speech",
+      "condition": "clean",
+      "rms_dbfs": -17.99,
+      "duration_s": 9.215,
+      "target_fields": [
+        "三天",
+        "呼吸科",
+        "李医生",
+        "5号诊室"
+      ],
+      "reference_text": "已帮您把持续时间更正为三天，预约呼吸科李医生，在5号诊室候诊，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_14",
+      "filename": "p3_clip_14.wav",
+      "sample_id": "clinic_t2_001",
+      "backend": "matcha_vocos",
+      "style": "adaptive_clear_speech",
+      "condition": "public_indoor_5dB",
+      "rms_dbfs": -17.98,
+      "duration_s": 12.739,
+      "target_fields": [
+        "康复科",
+        "张医生",
+        "头疼",
+        "三天",
+        "阿司匹林"
+      ],
+      "reference_text": "康复科张医生，12月5日 14:30，主要不适是头疼，已经持续三天，当前用药阿司匹林，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_15",
+      "filename": "p3_clip_15.wav",
+      "sample_id": "clinic_t2_005",
+      "backend": "matcha_vocos",
+      "style": "default",
+      "condition": "public_indoor_5dB",
+      "rms_dbfs": -18.19,
+      "duration_s": 11.875,
+      "target_fields": [
+        "骨科",
+        "刘医生",
+        "右膝关节疼痛",
+        "三天",
+        "硝苯地平"
+      ],
+      "reference_text": "骨科刘医生，12月10日 08:15，主要不适是右膝关节疼痛，已经持续三天，当前用药硝苯地平，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_16",
+      "filename": "p3_clip_16.wav",
+      "sample_id": "clinic_t2_007",
+      "backend": "matcha_vocos",
+      "style": "default",
+      "condition": "clean",
+      "rms_dbfs": -18.55,
+      "duration_s": 8.004,
+      "target_fields": [
+        "三天",
+        "康复科",
+        "张医生",
+        "3号诊室"
+      ],
+      "reference_text": "已帮您把持续时间更正为三天，预约康复科张医生，在3号诊室候诊，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_17",
+      "filename": "p3_clip_17.wav",
+      "sample_id": "clinic_t2_006",
+      "backend": "matcha_vocos",
+      "style": "fixed_clear_speech",
+      "condition": "public_indoor_5dB",
+      "rms_dbfs": -17.54,
+      "duration_s": 8.053,
+      "target_fields": [
+        "咽喉干痛",
+        "十二天",
+        "没有停用降压药"
+      ],
+      "reference_text": "我记录的是咽喉干痛持续十二天，没有停用降压药，请核对是否正确？"
+    },
+    {
+      "clip_id": "p3_clip_18",
+      "filename": "p3_clip_18.wav",
+      "sample_id": "clinic_t2_003",
+      "backend": "matcha_vocos",
+      "style": "fixed_clear_speech",
+      "condition": "public_indoor_5dB",
+      "rms_dbfs": -17.28,
+      "duration_s": 9.03,
+      "target_fields": [
+        "三天",
+        "呼吸科",
+        "李医生",
+        "5号诊室"
+      ],
+      "reference_text": "已帮您把持续时间更正为三天，预约呼吸科李医生，在5号诊室候诊，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_19",
+      "filename": "p3_clip_19.wav",
+      "sample_id": "clinic_t2_008",
+      "backend": "matcha_vocos",
+      "style": "fixed_clear_speech",
+      "condition": "clean",
+      "rms_dbfs": -18.01,
+      "duration_s": 12.61,
+      "target_fields": [
+        "心内科",
+        "氨氯地平",
+        "饭后服用一片",
+        "近期未服用抗生素"
+      ],
+      "reference_text": "复诊摘要：预约12月18日下午三点半心内科，氨氯地平饭后服用一片，目前近期未服用抗生素，确认保存吗？"
+    },
+    {
+      "clip_id": "p3_clip_20",
+      "filename": "p3_clip_20.wav",
+      "sample_id": "clinic_t2_002",
+      "backend": "matcha_vocos",
+      "style": "default",
+      "condition": "public_indoor_5dB",
+      "rms_dbfs": -17.72,
+      "duration_s": 7.737,
+      "target_fields": [
+        "右膝关节疼痛",
+        "十二天",
+        "近期未服用抗生素"
+      ],
+      "reference_text": "我记录的是右膝关节疼痛持续十二天，近期未服用抗生素，请核对是否正确？"
+    },
+    {
+      "clip_id": "p3_clip_21",
+      "filename": "p3_clip_21.wav",
+      "sample_id": "clinic_t2_008",
+      "backend": "matcha_vocos",
+      "style": "default",
+      "condition": "public_indoor_5dB",
+      "rms_dbfs": -17.35,
+      "duration_s": 11.004,
+      "target_fields": [
+        "心内科",
+        "氨氯地平",
+        "饭后服用一片",
+        "近期未服用抗生素"
+      ],
+      "reference_text": "复诊摘要：预约12月18日下午三点半心内科，氨氯地平饭后服用一片，目前近期未服用抗生素，确认保存吗？"
+    },
+    {
+      "clip_id": "p3_clip_22",
+      "filename": "p3_clip_22.wav",
+      "sample_id": "clinic_t2_003",
+      "backend": "matcha_vocos",
+      "style": "default",
+      "condition": "multi_talker_10dB",
+      "rms_dbfs": -19.09,
+      "duration_s": 7.929,
+      "target_fields": [
+        "三天",
+        "呼吸科",
+        "李医生",
+        "5号诊室"
+      ],
+      "reference_text": "已帮您把持续时间更正为三天，预约呼吸科李医生，在5号诊室候诊，对吗？"
+    },
+    {
+      "clip_id": "p3_clip_23",
+      "filename": "p3_clip_23.wav",
+      "sample_id": "clinic_t2_002",
+      "backend": "matcha_vocos",
+      "style": "adaptive_clear_speech",
+      "condition": "multi_talker_10dB",
+      "rms_dbfs": -17.35,
+      "duration_s": 8.36,
+      "target_fields": [
+        "右膝关节疼痛",
+        "十二天",
+        "近期未服用抗生素"
+      ],
+      "reference_text": "我记录的是右膝关节疼痛持续十二天，近期未服用抗生素，请核对是否正确？"
+    },
+    {
+      "clip_id": "p3_clip_24",
+      "filename": "p3_clip_24.wav",
+      "sample_id": "clinic_t2_004",
+      "backend": "matcha_vocos",
+      "style": "fixed_clear_speech",
+      "condition": "multi_talker_10dB",
+      "rms_dbfs": -17.39,
+      "duration_s": 13.041,
+      "target_fields": [
+        "内分泌科",
+        "阿托伐他汀钙",
+        "饭后服用一片",
+        "暂未做过检查"
+      ],
+      "reference_text": "复诊摘要：预约12月12日下午两点内分泌科，阿托伐他汀钙饭后服用一片，目前暂未做过检查，确认保存吗？"
+    }
+  ]
+}

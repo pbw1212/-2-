@@ -227,6 +227,8 @@ class Stage2Coordinator:
                 if self.is_closed:
                     if not self.dialogue.phase3 and self.handoff_result is None:
                         self._publish_handoff(self.session_id, self.auto_share_handoff)
+                    if hasattr(self.playback, "end_session"):
+                        self.playback.end_session("closed")
                     self.audio.end_session(self.session_id)
 
     def _emit_audio_ready(self, event):

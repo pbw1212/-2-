@@ -28,11 +28,10 @@ from e_module.config import (
 )
 from e_module.events import monotonic_ms
 from e_module.fetch_models import SHERPA_MODELS_DIR
-from e_module.tts_engine import (
+from e_module.tts_common import (
     FIXED_CACHEABLE_PROMPTS,
     PipelinedPlaybackResult,
     SynthResult,
-    Tacotron2Engine,
     _normalize_segment,
     _save_normalized_int16_wav,
 )
@@ -50,7 +49,7 @@ def _dir_onnx_size_mb(paths: List[Path]) -> float:
 
 
 class SherpaOnnxTTSEngine:
-    """Offline sherpa-onnx TTS engine wrapper for Matcha+Vocos and VITS-AISHELL3."""
+    """Offline sherpa-onnx TTS engine wrapper for Matcha+Vocos, VITS, Piper, and MeloTTS."""
 
     def __init__(
         self,
@@ -60,6 +59,10 @@ class SherpaOnnxTTSEngine:
         sid: Optional[int] = None,
         cache_dir: Path = CACHE_DIR,
         use_rule_far: bool = False,
+        acoustic_model_path: Optional[Path] = None,
+        vocoder_path: Optional[Path] = None,
+        ode_steps: Optional[int] = None,
+        quantize_mode: Optional[str] = None,
     ) -> None:
         import sherpa_onnx
 
@@ -68,15 +71,19 @@ class SherpaOnnxTTSEngine:
         self.num_threads = int(num_threads)
         self.cache_dir = Path(cache_dir)
         self.use_rule_far = bool(use_rule_far)
+        self.ode_steps = int(ode_steps) if ode_steps is not None else 3
 
         t0 = time.perf_counter()
         if self.backend_name == "matcha_vocos":
             m_dir = self.models_dir / "matcha-icefall-zh-baker"
-            vocos_path = self.models_dir / "vocos-22khz-univ.onnx"
-            acoustic_path = m_dir / "model-steps-3.onnx"
+            vocos_path = Path(vocoder_path) if vocoder_path is not None else (self.models_dir / "vocos-22khz-univ.onnx")
+            if acoustic_model_path is not None:
+                acoustic_path = Path(acoustic_model_path)
+            else:
+                acoustic_path = m_dir / f"model-steps-{self.ode_steps}.onnx"
             if not acoustic_path.is_file() or not vocos_path.is_file():
                 raise FileNotFoundError(
-                    f"Missing Matcha+Vocos models under {self.models_dir}; run `python e_module/fetch_models.py --backend matcha`"
+                    f"Missing Matcha+Vocos models ({acoustic_path}, {vocos_path}); run `python e_module/fetch_models.py --backend matcha`"
                 )
             fsts = [str(p) for p in (m_dir / "phone.fst", m_dir / "date.fst", m_dir / "number.fst") if p.is_file()]
             cfg = sherpa_onnx.OfflineTtsConfig(
@@ -97,6 +104,7 @@ class SherpaOnnxTTSEngine:
             self.sid = 0 if sid is None else int(sid)
             self.training_source = "DataBaker zh-CN (single female speaker)"
             self.model_size_mb = _dir_onnx_size_mb([acoustic_path, vocos_path])
+            self.vocoder_mode = f"{vocos_path.stem}"
         elif self.backend_name == "vits_aishell3":
             v_dir = self.models_dir / "vits-icefall-zh-aishell3"
             model_path = v_dir / "model.onnx"
@@ -129,28 +137,129 @@ class SherpaOnnxTTSEngine:
                 rule_fars=rule_far,
                 max_num_sentences=1,
             )
-            # Fixed clear speaker ID from AISHELL-3 (174 speakers)
             self.sid = 66 if sid is None else int(sid)
             self.training_source = "AISHELL-3 zh-CN multi-speaker (8 kHz; sid=66)"
             self.model_size_mb = _dir_onnx_size_mb([model_path])
+            self.vocoder_mode = "vits_end2end"
+        elif self.backend_name in ("piper_zh_xiaoya", "piper_zh_xiaoya_int8"):
+            is_int8 = self.backend_name.endswith("_int8")
+            p_dir = self.models_dir / (
+                "vits-piper-zh_CN-xiao_ya-medium-int8" if is_int8 else "vits-piper-zh_CN-xiao_ya-medium"
+            )
+            model_path = p_dir / "zh_CN-xiao_ya-medium.onnx"
+            if not model_path.is_file():
+                raise FileNotFoundError(f"Missing Piper XiaoYa model under {p_dir}")
+            fsts = [str(p_dir / f) for f in ("phone.fst", "date.fst", "number.fst") if (p_dir / f).is_file()]
+            cfg = sherpa_onnx.OfflineTtsConfig(
+                model=sherpa_onnx.OfflineTtsModelConfig(
+                    vits=sherpa_onnx.OfflineTtsVitsModelConfig(
+                        model=str(model_path),
+                        lexicon=str(p_dir / "lexicon.txt"),
+                        tokens=str(p_dir / "tokens.txt"),
+                    ),
+                    num_threads=self.num_threads,
+                    provider="cpu",
+                ),
+                rule_fsts=",".join(fsts),
+                max_num_sentences=1,
+            )
+            self.sid = 0 if sid is None else int(sid)
+            self.training_source = f"Piper zh_CN-xiao_ya-medium (22.05 kHz; {'int8' if is_int8 else 'fp32'})"
+            self.model_size_mb = _dir_onnx_size_mb([model_path])
+            self.vocoder_mode = "piper_vits_end2end"
+            if quantize_mode is None:
+                quantize_mode = "onnx_int8" if is_int8 else "onnx_fp32"
+        elif self.backend_name == "vits_zh_fanchen":
+            v_dir = self.models_dir / "vits-zh-hf-fanchen-C"
+            model_path = v_dir / "vits-zh-hf-fanchen-C.onnx"
+            if not model_path.is_file():
+                raise FileNotFoundError(f"Missing VITS Fanchen-C model under {v_dir}")
+            fsts = [
+                str(v_dir / f)
+                for f in ("phone.fst", "date.fst", "number.fst", "new_heteronym.fst")
+                if (v_dir / f).is_file()
+            ]
+            cfg = sherpa_onnx.OfflineTtsConfig(
+                model=sherpa_onnx.OfflineTtsModelConfig(
+                    vits=sherpa_onnx.OfflineTtsVitsModelConfig(
+                        model=str(model_path),
+                        lexicon=str(v_dir / "lexicon.txt"),
+                        tokens=str(v_dir / "tokens.txt"),
+                        dict_dir=str(v_dir / "dict") if (v_dir / "dict").is_dir() else "",
+                    ),
+                    num_threads=self.num_threads,
+                    provider="cpu",
+                ),
+                rule_fsts=",".join(fsts),
+                max_num_sentences=1,
+            )
+            self.sid = 0 if sid is None else int(sid)
+            self.training_source = "VITS-ZH Fanchen-C (16 kHz; multi-speaker sid=0)"
+            self.model_size_mb = _dir_onnx_size_mb([model_path])
+            self.vocoder_mode = "vits_end2end"
+        elif self.backend_name in ("melotts_zh_en", "melotts_zh_en_int8"):
+            is_int8 = self.backend_name.endswith("_int8")
+            m_dir = self.models_dir / "vits-melo-tts-zh_en"
+            model_path = m_dir / ("model.int8.onnx" if is_int8 else "model.onnx")
+            if not model_path.is_file():
+                raise FileNotFoundError(f"Missing MeloTTS model {model_path}")
+            fsts = [
+                str(m_dir / f)
+                for f in ("phone.fst", "date.fst", "number.fst", "new_heteronym.fst")
+                if (m_dir / f).is_file()
+            ]
+            cfg = sherpa_onnx.OfflineTtsConfig(
+                model=sherpa_onnx.OfflineTtsModelConfig(
+                    vits=sherpa_onnx.OfflineTtsVitsModelConfig(
+                        model=str(model_path),
+                        lexicon=str(m_dir / "lexicon.txt"),
+                        tokens=str(m_dir / "tokens.txt"),
+                        dict_dir=str(m_dir / "dict") if (m_dir / "dict").is_dir() else "",
+                    ),
+                    num_threads=self.num_threads,
+                    provider="cpu",
+                ),
+                rule_fsts=",".join(fsts),
+                max_num_sentences=1,
+            )
+            self.sid = 0 if sid is None else int(sid)
+            self.training_source = f"MeloTTS zh-en (44.1 kHz; {'int8' if is_int8 else 'fp32'})"
+            self.model_size_mb = _dir_onnx_size_mb([model_path])
+            self.vocoder_mode = "melotts_vits_end2end"
+            if quantize_mode is None:
+                quantize_mode = "onnx_int8" if is_int8 else "onnx_fp32"
         else:
             raise ValueError(f"Unsupported backend: {backend}")
 
         self.tts = sherpa_onnx.OfflineTts(cfg)
         self.sample_rate = int(self.tts.sample_rate)
         self.cold_load_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-        self.quantized = False
-        self.quantize_mode = "onnx_fp32"
-        self.vocoder_mode = "vocos_22khz" if self.backend_name == "matcha_vocos" else "vits_end2end"
+        self.quantize_mode = quantize_mode or "onnx_fp32"
+        self.quantized = self.quantize_mode != "onnx_fp32"
 
     @staticmethod
     def _canonical_backend(name: str) -> str:
         low = name.strip().lower()
-        if low in ("matcha", "matcha_vocos", "matcha-vocos"):
-            return "matcha_vocos"
-        if low in ("vits", "vits_aishell3", "vits-aishell3"):
-            return "vits_aishell3"
-        return low
+        aliases = {
+            "matcha": "matcha_vocos",
+            "matcha_vocos": "matcha_vocos",
+            "matcha-vocos": "matcha_vocos",
+            "vits": "vits_aishell3",
+            "vits_aishell3": "vits_aishell3",
+            "vits-aishell3": "vits_aishell3",
+            "piper": "piper_zh_xiaoya",
+            "piper_zh_xiaoya": "piper_zh_xiaoya",
+            "piper_xiaoya": "piper_zh_xiaoya",
+            "piper_zh_xiaoya_int8": "piper_zh_xiaoya_int8",
+            "piper_int8": "piper_zh_xiaoya_int8",
+            "vits_zh_fanchen": "vits_zh_fanchen",
+            "vits_fanchen": "vits_zh_fanchen",
+            "melotts": "melotts_zh_en",
+            "melotts_zh_en": "melotts_zh_en",
+            "melotts_zh_en_int8": "melotts_zh_en_int8",
+            "melotts_int8": "melotts_zh_en_int8",
+        }
+        return aliases.get(low, low)
 
     def warmup(self) -> float:
         t0 = time.perf_counter()
@@ -188,15 +297,24 @@ class SherpaOnnxTTSEngine:
         short_pause_ms: int,
         speech_hints: Optional[Dict[str, Any]],
         split_clauses: bool,
+        use_hint_segmentation: Optional[bool] = None,
+        key_pause_ms: Optional[int] = None,
     ) -> Tuple[str, List[HintSegment]]:
         normalized, _, _ = normalize_text(text)
-        if style == "field_protected":
+        use_hint = (style == "field_protected") if use_hint_segmentation is None else bool(use_hint_segmentation)
+        if use_hint:
+            eff_key_pause = (
+                (0 if pause_ms == 0 and short_pause_ms == 0 else 200)
+                if key_pause_ms is None
+                else int(key_pause_ms)
+            )
             return build_hint_aware_segments(
                 text,
                 action=action,
                 speech_hints=speech_hints,
                 pause_ms=pause_ms,
                 short_pause_ms=short_pause_ms,
+                key_pause_ms=eff_key_pause,
             )
         if split_clauses:
             grouped = _group_for_prosody(normalized, action=action)
@@ -270,12 +388,29 @@ class SherpaOnnxTTSEngine:
         clarity_eq_gain_db: float = 2.8,
         speech_hints: Optional[Dict[str, Any]] = None,
         speaking_style: Optional[str] = None,
+        override_speed: Optional[float] = None,
+        override_key_speed: Optional[float] = None,
+        override_non_key_speed: Optional[float] = None,
+        use_hint_segmentation: Optional[bool] = None,
+        apply_eq: Optional[bool] = None,
+        key_pause_ms: Optional[int] = None,
     ) -> SynthResult:
         """Synthesize Chinese text offline via sherpa-onnx and save a normalized 16-bit PCM WAV."""
         t_total_0 = time.perf_counter()
         eff_style, eff_clear, eff_eq, eff_trim = self._resolve_style(
             speaking_style, clear_speech, trim_silence, clarity_eq_gain_db, speech_hints
         )
+        if apply_eq is not None:
+            eff_clear = bool(apply_eq)
+            eff_eq = (clarity_eq_gain_db if clarity_eq_gain_db > 0 else 2.8) if eff_clear else 0.0
+        if trim_silence is not None and (
+            override_speed is not None
+            or override_key_speed is not None
+            or override_non_key_speed is not None
+            or use_hint_segmentation is not None
+            or apply_eq is not None
+        ):
+            eff_trim = bool(trim_silence)
 
         t_fe_0 = time.perf_counter()
         normalized, segments = self._plan_segments(
@@ -286,6 +421,8 @@ class SherpaOnnxTTSEngine:
             short_pause_ms=short_pause_ms,
             speech_hints=speech_hints,
             split_clauses=False,
+            use_hint_segmentation=use_hint_segmentation,
+            key_pause_ms=key_pause_ms,
         )
         frontend_ms = (time.perf_counter() - t_fe_0) * 1000.0
 
@@ -328,7 +465,14 @@ class SherpaOnnxTTSEngine:
         chunks: List[np.ndarray] = []
         seg_trace: List[Dict[str, Any]] = []
         for idx, seg in enumerate(segments):
-            spd = self._speed_for_segment(eff_style, seg, speech_hints)
+            if override_speed is not None:
+                spd = float(override_speed)
+            elif seg.is_key_field and override_key_speed is not None:
+                spd = float(override_key_speed)
+            elif (not seg.is_key_field) and override_non_key_speed is not None:
+                spd = float(override_non_key_speed)
+            else:
+                spd = self._speed_for_segment(eff_style, seg, speech_hints)
             wav_chunk, seg_ms = self._generate_chunk_audio(seg.text, spd, eff_trim)
             synth_total_ms += seg_ms
             chunks.append(wav_chunk)
@@ -598,10 +742,16 @@ def create_tts_engine(
     cache_dir: Path = CACHE_DIR,
     models_dir: Path = SHERPA_MODELS_DIR,
     sid: Optional[int] = None,
+    acoustic_model_path: Optional[Path] = None,
+    vocoder_path: Optional[Path] = None,
+    ode_steps: Optional[int] = None,
+    quantize_mode: Optional[str] = None,
 ) -> Any:
-    """Factory returning a ready TTS engine for Tacotron2, Matcha+Vocos, or VITS-AISHELL3."""
+    """Factory returning a ready TTS engine for Tacotron2, Matcha+Vocos, VITS, Piper, or MeloTTS."""
     key = backend.strip().lower()
     if key in ("real", "tacotron2"):
+        from e_module.tts_engine import Tacotron2Engine
+
         return Tacotron2Engine(
             quantize_mode="lstm_converted",
             vocoder_mode="fast_griffin_lim",
@@ -609,12 +759,104 @@ def create_tts_engine(
             max_decoder_steps=1000,
             cache_dir=cache_dir,
         )
-    if key in ("matcha", "matcha_vocos", "matcha-vocos", "vits", "vits_aishell3", "vits-aishell3"):
+    canon = SherpaOnnxTTSEngine._canonical_backend(key)
+    supported_sherpa = (
+        "matcha_vocos",
+        "vits_aishell3",
+        "piper_zh_xiaoya",
+        "piper_zh_xiaoya_int8",
+        "vits_zh_fanchen",
+        "melotts_zh_en",
+        "melotts_zh_en_int8",
+    )
+    if canon in supported_sherpa:
         return SherpaOnnxTTSEngine(
-            backend=key,
+            backend=canon,
             models_dir=models_dir,
             num_threads=num_threads,
             sid=sid,
             cache_dir=cache_dir,
+            acoustic_model_path=acoustic_model_path,
+            vocoder_path=vocoder_path,
+            ode_steps=ode_steps,
+            quantize_mode=quantize_mode,
         )
     raise ValueError(f"Unsupported TTS backend '{backend}'")
+
+
+class AdaptivePromptCache:
+    """Frequency- and recency-aware prompt cache manager for offline clinic speech."""
+
+    def __init__(self, max_entries: int = 64, prewarm_min_hits: int = 2) -> None:
+        self.max_entries = max(4, int(max_entries))
+        self.prewarm_min_hits = int(prewarm_min_hits)
+        self._counts: Dict[str, int] = {}
+        self._last_used: Dict[str, float] = {}
+        self._cached_keys: set[str] = set()
+        self.hits = 0
+        self.misses = 0
+        self.evictions = 0
+
+    def record_access(self, key: str, was_hit: bool) -> Dict[str, Any]:
+        self._counts[key] = self._counts.get(key, 0) + 1
+        self._last_used[key] = time.monotonic()
+        if was_hit:
+            self.hits += 1
+        else:
+            self.misses += 1
+            self._cached_keys.add(key)
+        evicted: List[str] = []
+        while len(self._cached_keys) > self.max_entries:
+            # Evict lowest frequency, breaking ties by oldest access time
+            victim = min(self._cached_keys, key=lambda k: (self._counts.get(k, 0), self._last_used.get(k, 0.0)))
+            self._cached_keys.remove(victim)
+            evicted.append(victim)
+            self.evictions += 1
+        return {
+            "key": key,
+            "count": self._counts[key],
+            "should_prewarm": self._counts[key] >= self.prewarm_min_hits,
+            "evicted": evicted,
+        }
+
+    def stats(self) -> Dict[str, Any]:
+        total = self.hits + self.misses
+        return {
+            "entries": len(self._cached_keys),
+            "max_entries": self.max_entries,
+            "hits": self.hits,
+            "misses": self.misses,
+            "hit_rate": round(self.hits / total, 4) if total else 0.0,
+            "evictions": self.evictions,
+            "top_prompts": sorted(self._counts.items(), key=lambda x: -x[1])[:8],
+        }
+
+
+class AdaptiveBackendRouter:
+    """Dynamic TTS backend selector balancing latency under CPU load vs medical accuracy."""
+
+    def __init__(
+        self,
+        primary_backend: str = "matcha_vocos",
+        lightweight_backend: str = "piper_zh_xiaoya_int8",
+        cpu_threshold_pct: float = 75.0,
+    ) -> None:
+        self.primary_backend = primary_backend
+        self.lightweight_backend = lightweight_backend
+        self.cpu_threshold_pct = float(cpu_threshold_pct)
+
+    def select(
+        self,
+        *,
+        tier: int = 1,
+        cpu_load_pct: float = 20.0,
+        has_key_fields: bool = False,
+    ) -> Tuple[str, str]:
+        """Select backend based on clinical criticality and current CPU utilization."""
+        if tier >= 2 or has_key_fields:
+            return self.primary_backend, "clinical_tier2_high_intelligibility"
+        if cpu_load_pct >= self.cpu_threshold_pct and tier == 0:
+            return self.lightweight_backend, f"high_cpu_{cpu_load_pct:.0f}pct_tier0_offload"
+        if tier == 0 and cpu_load_pct >= 55.0:
+            return self.lightweight_backend, "moderate_cpu_greeting_fast_path"
+        return self.primary_backend, "default_primary_backend"

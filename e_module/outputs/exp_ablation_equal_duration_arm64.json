@@ -1,0 +1,1379 @@
+{
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "threads": 2,
+    "backend": "matcha_vocos",
+    "dataset": "multi_field_confirm",
+    "sample_count": 8,
+    "loudness_normalization": "active_rms_0.15",
+    "elapsed_s": 466.43,
+    "note": "Local Mac controlled experiment using objective acoustics and Zipformer ASR proxy (not human listening)."
+  },
+  "ablation": {
+    "default": {
+      "sample_count": 8,
+      "failure_count": 0,
+      "mean_duration_s": 6.241,
+      "mean_clarity_band_db": -10.766,
+      "mean_pause_count": 1.75,
+      "mean_pause_total_ms": 270.4,
+      "zipformer_proxy_recall": {
+        "clean": 0.8125,
+        "noise_18db": 0.8125,
+        "noise_14db": 0.8125,
+        "noise_10db": 0.7146
+      },
+      "label": "默认播报",
+      "records": [
+        {
+          "duration_s": 5.4263,
+          "clarity_band_db": -11.339,
+          "pause_count": 2,
+          "pause_total_ms": 263.4,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_01"
+        },
+        {
+          "duration_s": 2.7384,
+          "clarity_band_db": -9.461,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_02"
+        },
+        {
+          "duration_s": 7.0912,
+          "clarity_band_db": -10.249,
+          "pause_count": 2,
+          "pause_total_ms": 267.4,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_03"
+        },
+        {
+          "duration_s": 7.1171,
+          "clarity_band_db": -10.904,
+          "pause_count": 2,
+          "pause_total_ms": 261.4,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_04"
+        },
+        {
+          "duration_s": 6.637,
+          "clarity_band_db": -11.561,
+          "pause_count": 1,
+          "pause_total_ms": 129.7,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_05"
+        },
+        {
+          "duration_s": 8.1138,
+          "clarity_band_db": -10.433,
+          "pause_count": 2,
+          "pause_total_ms": 377.1,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_06"
+        },
+        {
+          "duration_s": 6.7239,
+          "clarity_band_db": -10.759,
+          "pause_count": 3,
+          "pause_total_ms": 476.9,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 0.8
+          },
+          "sample_id": "mfc_07"
+        },
+        {
+          "duration_s": 6.0771,
+          "clarity_band_db": -11.422,
+          "pause_count": 2,
+          "pause_total_ms": 387.1,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 0.6667
+          },
+          "sample_id": "mfc_08"
+        }
+      ]
+    },
+    "slow_uniform": {
+      "sample_count": 8,
+      "failure_count": 0,
+      "mean_duration_s": 6.838,
+      "mean_clarity_band_db": -10.745,
+      "mean_pause_count": 2.25,
+      "mean_pause_total_ms": 360.2,
+      "zipformer_proxy_recall": {
+        "clean": 0.875,
+        "noise_18db": 0.8333,
+        "noise_14db": 0.8333,
+        "noise_10db": 0.8333
+      },
+      "label": "整句放慢 (0.82)",
+      "records": [
+        {
+          "duration_s": 5.8263,
+          "clarity_band_db": -11.299,
+          "pause_count": 2,
+          "pause_total_ms": 283.4,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_01"
+        },
+        {
+          "duration_s": 2.9295,
+          "clarity_band_db": -9.224,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_02"
+        },
+        {
+          "duration_s": 7.6368,
+          "clarity_band_db": -10.355,
+          "pause_count": 2,
+          "pause_total_ms": 281.4,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_03"
+        },
+        {
+          "duration_s": 7.688,
+          "clarity_band_db": -10.625,
+          "pause_count": 3,
+          "pause_total_ms": 403.1,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_04"
+        },
+        {
+          "duration_s": 7.1381,
+          "clarity_band_db": -12.522,
+          "pause_count": 3,
+          "pause_total_ms": 387.1,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_05"
+        },
+        {
+          "duration_s": 8.7239,
+          "clarity_band_db": -10.43,
+          "pause_count": 3,
+          "pause_total_ms": 532.8,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_06"
+        },
+        {
+          "duration_s": 8.2423,
+          "clarity_band_db": -9.947,
+          "pause_count": 3,
+          "pause_total_ms": 584.6,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_07"
+        },
+        {
+          "duration_s": 6.5219,
+          "clarity_band_db": -11.555,
+          "pause_count": 2,
+          "pause_total_ms": 409.1,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 0.6667,
+            "noise_14db": 0.6667,
+            "noise_10db": 0.6667
+          },
+          "sample_id": "mfc_08"
+        }
+      ]
+    },
+    "only_local_slow": {
+      "sample_count": 8,
+      "failure_count": 0,
+      "mean_duration_s": 6.331,
+      "mean_clarity_band_db": -10.779,
+      "mean_pause_count": 0.125,
+      "mean_pause_total_ms": 15.7,
+      "zipformer_proxy_recall": {
+        "clean": 0.7521,
+        "noise_18db": 0.7833,
+        "noise_14db": 0.7833,
+        "noise_10db": 0.7521
+      },
+      "label": "仅关键字段局部降速",
+      "records": [
+        {
+          "duration_s": 5.5614,
+          "clarity_band_db": -11.753,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_01"
+        },
+        {
+          "duration_s": 2.5163,
+          "clarity_band_db": -9.093,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_02"
+        },
+        {
+          "duration_s": 7.0999,
+          "clarity_band_db": -10.159,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_03"
+        },
+        {
+          "duration_s": 7.2735,
+          "clarity_band_db": -10.881,
+          "pause_count": 1,
+          "pause_total_ms": 125.7,
+          "channel_recall": {
+            "clean": 0.8,
+            "noise_18db": 0.8,
+            "noise_14db": 0.8,
+            "noise_10db": 0.8
+          },
+          "sample_id": "mfc_04"
+        },
+        {
+          "duration_s": 6.5192,
+          "clarity_band_db": -12.404,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_05"
+        },
+        {
+          "duration_s": 8.2892,
+          "clarity_band_db": -10.289,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_06"
+        },
+        {
+          "duration_s": 7.6965,
+          "clarity_band_db": -10.076,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.8,
+            "noise_18db": 0.8,
+            "noise_14db": 0.8,
+            "noise_10db": 0.8
+          },
+          "sample_id": "mfc_07"
+        },
+        {
+          "duration_s": 5.6911,
+          "clarity_band_db": -11.581,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.6667,
+            "noise_18db": 0.6667,
+            "noise_14db": 0.6667,
+            "noise_10db": 0.6667
+          },
+          "sample_id": "mfc_08"
+        }
+      ]
+    },
+    "only_semantic_pause": {
+      "sample_count": 8,
+      "failure_count": 0,
+      "mean_duration_s": 6.059,
+      "mean_clarity_band_db": -10.773,
+      "mean_pause_count": 3.25,
+      "mean_pause_total_ms": 787.0,
+      "zipformer_proxy_recall": {
+        "clean": 0.8187,
+        "noise_18db": 0.9062,
+        "noise_14db": 0.875,
+        "noise_10db": 0.8438
+      },
+      "label": "仅语义停顿调整",
+      "records": [
+        {
+          "duration_s": 4.9779,
+          "clarity_band_db": -10.874,
+          "pause_count": 2,
+          "pause_total_ms": 538.8,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_01"
+        },
+        {
+          "duration_s": 2.7249,
+          "clarity_band_db": -10.411,
+          "pause_count": 2,
+          "pause_total_ms": 492.9,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_02"
+        },
+        {
+          "duration_s": 6.7482,
+          "clarity_band_db": -10.151,
+          "pause_count": 3,
+          "pause_total_ms": 712.4,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 1.0,
+            "noise_14db": 0.75,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_03"
+        },
+        {
+          "duration_s": 6.9564,
+          "clarity_band_db": -10.271,
+          "pause_count": 4,
+          "pause_total_ms": 1021.7,
+          "channel_recall": {
+            "clean": 0.8,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_04"
+        },
+        {
+          "duration_s": 6.8506,
+          "clarity_band_db": -12.015,
+          "pause_count": 5,
+          "pause_total_ms": 1235.2,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_05"
+        },
+        {
+          "duration_s": 7.7706,
+          "clarity_band_db": -10.473,
+          "pause_count": 4,
+          "pause_total_ms": 1025.7,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_06"
+        },
+        {
+          "duration_s": 6.6719,
+          "clarity_band_db": -10.717,
+          "pause_count": 3,
+          "pause_total_ms": 516.8,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_07"
+        },
+        {
+          "duration_s": 5.7745,
+          "clarity_band_db": -11.273,
+          "pause_count": 3,
+          "pause_total_ms": 752.3,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_08"
+        }
+      ]
+    },
+    "only_clarity_eq": {
+      "sample_count": 8,
+      "failure_count": 0,
+      "mean_duration_s": 5.584,
+      "mean_clarity_band_db": -7.521,
+      "mean_pause_count": 0.625,
+      "mean_pause_total_ms": 108.8,
+      "zipformer_proxy_recall": {
+        "clean": 0.8021,
+        "noise_18db": 0.8333,
+        "noise_14db": 0.8333,
+        "noise_10db": 0.7708
+      },
+      "label": "仅高频清晰度增强",
+      "records": [
+        {
+          "duration_s": 4.7683,
+          "clarity_band_db": -7.786,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_01"
+        },
+        {
+          "duration_s": 2.4119,
+          "clarity_band_db": -6.154,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_02"
+        },
+        {
+          "duration_s": 6.2364,
+          "clarity_band_db": -6.624,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_03"
+        },
+        {
+          "duration_s": 6.2836,
+          "clarity_band_db": -7.826,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_04"
+        },
+        {
+          "duration_s": 5.825,
+          "clarity_band_db": -9.245,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_05"
+        },
+        {
+          "duration_s": 7.1452,
+          "clarity_band_db": -6.958,
+          "pause_count": 1,
+          "pause_total_ms": 245.4,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_06"
+        },
+        {
+          "duration_s": 6.6545,
+          "clarity_band_db": -7.633,
+          "pause_count": 3,
+          "pause_total_ms": 405.1,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_07"
+        },
+        {
+          "duration_s": 5.3489,
+          "clarity_band_db": -7.946,
+          "pause_count": 1,
+          "pause_total_ms": 219.5,
+          "channel_recall": {
+            "clean": 0.6667,
+            "noise_18db": 0.6667,
+            "noise_14db": 0.6667,
+            "noise_10db": 0.6667
+          },
+          "sample_id": "mfc_08"
+        }
+      ]
+    },
+    "field_protected_full": {
+      "sample_count": 8,
+      "failure_count": 0,
+      "mean_duration_s": 7.203,
+      "mean_clarity_band_db": -7.48,
+      "mean_pause_count": 3.375,
+      "mean_pause_total_ms": 805.9,
+      "zipformer_proxy_recall": {
+        "clean": 0.875,
+        "noise_18db": 0.8438,
+        "noise_14db": 0.875,
+        "noise_10db": 0.8021
+      },
+      "label": "完整字段保护方案",
+      "records": [
+        {
+          "duration_s": 6.1392,
+          "clarity_band_db": -7.552,
+          "pause_count": 2,
+          "pause_total_ms": 538.8,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_01"
+        },
+        {
+          "duration_s": 3.1599,
+          "clarity_band_db": -6.269,
+          "pause_count": 2,
+          "pause_total_ms": 518.8,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_02"
+        },
+        {
+          "duration_s": 8.0473,
+          "clarity_band_db": -7.234,
+          "pause_count": 3,
+          "pause_total_ms": 714.4,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.5,
+            "noise_14db": 0.75,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_03"
+        },
+        {
+          "duration_s": 8.3592,
+          "clarity_band_db": -7.478,
+          "pause_count": 4,
+          "pause_total_ms": 1015.7,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_04"
+        },
+        {
+          "duration_s": 7.9925,
+          "clarity_band_db": -8.31,
+          "pause_count": 5,
+          "pause_total_ms": 1259.1,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_05"
+        },
+        {
+          "duration_s": 9.3989,
+          "clarity_band_db": -7.24,
+          "pause_count": 5,
+          "pause_total_ms": 1147.4,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_06"
+        },
+        {
+          "duration_s": 7.8692,
+          "clarity_band_db": -7.503,
+          "pause_count": 3,
+          "pause_total_ms": 506.8,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_07"
+        },
+        {
+          "duration_s": 6.6585,
+          "clarity_band_db": -8.251,
+          "pause_count": 3,
+          "pause_total_ms": 746.3,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 0.6667
+          },
+          "sample_id": "mfc_08"
+        }
+      ]
+    },
+    "full_minus_local_slow": {
+      "sample_count": 8,
+      "failure_count": 0,
+      "mean_duration_s": 6.057,
+      "mean_clarity_band_db": -7.448,
+      "mean_pause_count": 3.25,
+      "mean_pause_total_ms": 785.2,
+      "zipformer_proxy_recall": {
+        "clean": 0.8021,
+        "noise_18db": 0.8021,
+        "noise_14db": 0.8021,
+        "noise_10db": 0.7708
+      },
+      "label": "完整方案去局部降速",
+      "records": [
+        {
+          "duration_s": 4.9859,
+          "clarity_band_db": -7.723,
+          "pause_count": 2,
+          "pause_total_ms": 536.8,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_01"
+        },
+        {
+          "duration_s": 2.7328,
+          "clarity_band_db": -5.955,
+          "pause_count": 2,
+          "pause_total_ms": 504.8,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_02"
+        },
+        {
+          "duration_s": 6.7542,
+          "clarity_band_db": -7.017,
+          "pause_count": 3,
+          "pause_total_ms": 728.3,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_03"
+        },
+        {
+          "duration_s": 6.9704,
+          "clarity_band_db": -7.665,
+          "pause_count": 4,
+          "pause_total_ms": 1013.7,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_04"
+        },
+        {
+          "duration_s": 6.8531,
+          "clarity_band_db": -9.098,
+          "pause_count": 5,
+          "pause_total_ms": 1225.2,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_05"
+        },
+        {
+          "duration_s": 7.7546,
+          "clarity_band_db": -7.443,
+          "pause_count": 4,
+          "pause_total_ms": 1015.7,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_06"
+        },
+        {
+          "duration_s": 6.646,
+          "clarity_band_db": -7.243,
+          "pause_count": 3,
+          "pause_total_ms": 504.8,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_07"
+        },
+        {
+          "duration_s": 5.7585,
+          "clarity_band_db": -7.442,
+          "pause_count": 3,
+          "pause_total_ms": 752.3,
+          "channel_recall": {
+            "clean": 0.6667,
+            "noise_18db": 0.6667,
+            "noise_14db": 0.6667,
+            "noise_10db": 0.6667
+          },
+          "sample_id": "mfc_08"
+        }
+      ]
+    },
+    "full_minus_pause": {
+      "sample_count": 8,
+      "failure_count": 0,
+      "mean_duration_s": 6.439,
+      "mean_clarity_band_db": -7.531,
+      "mean_pause_count": 0.125,
+      "mean_pause_total_ms": 16.5,
+      "zipformer_proxy_recall": {
+        "clean": 0.8021,
+        "noise_18db": 0.7396,
+        "noise_14db": 0.7146,
+        "noise_10db": 0.7146
+      },
+      "label": "完整方案去停顿调整",
+      "records": [
+        {
+          "duration_s": 5.6292,
+          "clarity_band_db": -7.915,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_01"
+        },
+        {
+          "duration_s": 2.63,
+          "clarity_band_db": -6.506,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_02"
+        },
+        {
+          "duration_s": 7.3693,
+          "clarity_band_db": -7.209,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_03"
+        },
+        {
+          "duration_s": 7.4171,
+          "clarity_band_db": -7.469,
+          "pause_count": 1,
+          "pause_total_ms": 131.7,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 0.8,
+            "noise_10db": 0.8
+          },
+          "sample_id": "mfc_04"
+        },
+        {
+          "duration_s": 6.7447,
+          "clarity_band_db": -9.116,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_05"
+        },
+        {
+          "duration_s": 8.4408,
+          "clarity_band_db": -6.957,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_06"
+        },
+        {
+          "duration_s": 7.3234,
+          "clarity_band_db": -7.183,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_07"
+        },
+        {
+          "duration_s": 5.9585,
+          "clarity_band_db": -7.897,
+          "pause_count": 0,
+          "pause_total_ms": 0.0,
+          "channel_recall": {
+            "clean": 0.6667,
+            "noise_18db": 0.6667,
+            "noise_14db": 0.6667,
+            "noise_10db": 0.6667
+          },
+          "sample_id": "mfc_08"
+        }
+      ]
+    },
+    "full_minus_eq": {
+      "sample_count": 8,
+      "failure_count": 0,
+      "mean_duration_s": 7.176,
+      "mean_clarity_band_db": -10.665,
+      "mean_pause_count": 3.375,
+      "mean_pause_total_ms": 798.2,
+      "zipformer_proxy_recall": {
+        "clean": 0.8125,
+        "noise_18db": 0.7812,
+        "noise_14db": 0.7396,
+        "noise_10db": 0.7396
+      },
+      "label": "完整方案去高频增强",
+      "records": [
+        {
+          "duration_s": 6.1213,
+          "clarity_band_db": -11.398,
+          "pause_count": 2,
+          "pause_total_ms": 534.8,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_01"
+        },
+        {
+          "duration_s": 3.112,
+          "clarity_band_db": -9.47,
+          "pause_count": 2,
+          "pause_total_ms": 484.9,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_02"
+        },
+        {
+          "duration_s": 8.0393,
+          "clarity_band_db": -9.771,
+          "pause_count": 3,
+          "pause_total_ms": 710.4,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_03"
+        },
+        {
+          "duration_s": 8.3652,
+          "clarity_band_db": -10.416,
+          "pause_count": 4,
+          "pause_total_ms": 1023.7,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_04"
+        },
+        {
+          "duration_s": 7.9187,
+          "clarity_band_db": -11.898,
+          "pause_count": 5,
+          "pause_total_ms": 1231.2,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_05"
+        },
+        {
+          "duration_s": 9.4108,
+          "clarity_band_db": -10.673,
+          "pause_count": 5,
+          "pause_total_ms": 1139.4,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_06"
+        },
+        {
+          "duration_s": 7.7994,
+          "clarity_band_db": -10.664,
+          "pause_count": 3,
+          "pause_total_ms": 512.8,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_07"
+        },
+        {
+          "duration_s": 6.6425,
+          "clarity_band_db": -11.03,
+          "pause_count": 3,
+          "pause_total_ms": 748.3,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 0.6667,
+            "noise_10db": 0.6667
+          },
+          "sample_id": "mfc_08"
+        }
+      ]
+    }
+  },
+  "equal_duration": {
+    "calibration": [
+      {
+        "sample_id": "mfc_01",
+        "target_fp_duration_s": 6.139229024943311,
+        "matched_duration_s": 6.187210884353742,
+        "duration_diff_s": 0.048,
+        "calibrated_speed": 0.7852
+      },
+      {
+        "sample_id": "mfc_02",
+        "target_fp_duration_s": 3.1598639455782314,
+        "matched_duration_s": 3.1444897959183673,
+        "duration_diff_s": -0.0154,
+        "calibrated_speed": 0.7656
+      },
+      {
+        "sample_id": "mfc_03",
+        "target_fp_duration_s": 8.047256235827664,
+        "matched_duration_s": 8.047074829931972,
+        "duration_diff_s": -0.0002,
+        "calibrated_speed": 0.7773
+      },
+      {
+        "sample_id": "mfc_04",
+        "target_fp_duration_s": 8.35922902494331,
+        "matched_duration_s": 8.303310657596372,
+        "duration_diff_s": -0.0559,
+        "calibrated_speed": 0.7578
+      },
+      {
+        "sample_id": "mfc_05",
+        "target_fp_duration_s": 7.992517006802721,
+        "matched_duration_s": 8.021814058956917,
+        "duration_diff_s": 0.0293,
+        "calibrated_speed": 0.7305
+      },
+      {
+        "sample_id": "mfc_06",
+        "target_fp_duration_s": 9.398866213151928,
+        "matched_duration_s": 9.37936507936508,
+        "duration_diff_s": -0.0195,
+        "calibrated_speed": 0.75
+      },
+      {
+        "sample_id": "mfc_07",
+        "target_fp_duration_s": 7.869206349206349,
+        "matched_duration_s": 7.904897959183674,
+        "duration_diff_s": 0.0357,
+        "calibrated_speed": 0.8477
+      },
+      {
+        "sample_id": "mfc_08",
+        "target_fp_duration_s": 6.658503401360544,
+        "matched_duration_s": 6.729478458049886,
+        "duration_diff_s": 0.071,
+        "calibrated_speed": 0.7969
+      }
+    ],
+    "mean_abs_duration_diff_s": 0.0344,
+    "comparison": {
+      "default": {
+        "label": "默认播报",
+        "mean_duration_s": 6.241,
+        "mean_clarity_band_db": -10.766,
+        "mean_pause_count": 1.75,
+        "mean_pause_total_ms": 270.4,
+        "zipformer_proxy_recall": {
+          "clean": 0.8125,
+          "noise_18db": 0.8125,
+          "noise_14db": 0.8125,
+          "noise_10db": 0.7146
+        }
+      },
+      "slow_uniform": {
+        "label": "整句放慢 (0.82)",
+        "mean_duration_s": 6.838,
+        "mean_clarity_band_db": -10.745,
+        "mean_pause_count": 2.25,
+        "mean_pause_total_ms": 360.2,
+        "zipformer_proxy_recall": {
+          "clean": 0.875,
+          "noise_18db": 0.8333,
+          "noise_14db": 0.8333,
+          "noise_10db": 0.8333
+        }
+      },
+      "slow_uniform_matched": {
+        "label": "等时长整句放慢",
+        "mean_duration_s": 7.215,
+        "mean_clarity_band_db": -10.749,
+        "mean_pause_count": 2.5,
+        "mean_pause_total_ms": 382.2,
+        "zipformer_proxy_recall": {
+          "clean": 0.8021,
+          "noise_18db": 0.7771,
+          "noise_14db": 0.7667,
+          "noise_10db": 0.7667
+        }
+      },
+      "full_minus_eq": {
+        "label": "完整方案去高频增强",
+        "mean_duration_s": 7.176,
+        "mean_clarity_band_db": -10.665,
+        "mean_pause_count": 3.375,
+        "mean_pause_total_ms": 798.2,
+        "zipformer_proxy_recall": {
+          "clean": 0.8125,
+          "noise_18db": 0.7812,
+          "noise_14db": 0.7396,
+          "noise_10db": 0.7396
+        }
+      },
+      "field_protected_full": {
+        "label": "完整字段保护方案",
+        "mean_duration_s": 7.203,
+        "mean_clarity_band_db": -7.48,
+        "mean_pause_count": 3.375,
+        "mean_pause_total_ms": 805.9,
+        "zipformer_proxy_recall": {
+          "clean": 0.875,
+          "noise_18db": 0.8438,
+          "noise_14db": 0.875,
+          "noise_10db": 0.8021
+        }
+      }
+    },
+    "slow_uniform_matched_detail": {
+      "sample_count": 8,
+      "failure_count": 0,
+      "mean_duration_s": 7.215,
+      "mean_clarity_band_db": -10.749,
+      "mean_pause_count": 2.5,
+      "mean_pause_total_ms": 382.2,
+      "zipformer_proxy_recall": {
+        "clean": 0.8021,
+        "noise_18db": 0.7771,
+        "noise_14db": 0.7667,
+        "noise_10db": 0.7667
+      },
+      "label": "等时长整句放慢",
+      "mean_abs_duration_diff_s": 0.0344,
+      "records": [
+        {
+          "duration_s": 6.1872,
+          "clarity_band_db": -10.583,
+          "pause_count": 2,
+          "pause_total_ms": 281.3,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_01",
+          "calibrated_speed": 0.7852,
+          "target_duration_s": 6.139229024943311,
+          "duration_diff_s": 0.048
+        },
+        {
+          "duration_s": 3.1445,
+          "clarity_band_db": -9.145,
+          "pause_count": 1,
+          "pause_total_ms": 143.7,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_02",
+          "calibrated_speed": 0.7656,
+          "target_duration_s": 3.1598639455782314,
+          "duration_diff_s": -0.0154
+        },
+        {
+          "duration_s": 8.0471,
+          "clarity_band_db": -10.725,
+          "pause_count": 2,
+          "pause_total_ms": 295.4,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_03",
+          "calibrated_speed": 0.7773,
+          "target_duration_s": 8.047256235827664,
+          "duration_diff_s": -0.0002
+        },
+        {
+          "duration_s": 8.3033,
+          "clarity_band_db": -10.962,
+          "pause_count": 3,
+          "pause_total_ms": 453.0,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 0.8,
+            "noise_14db": 0.8,
+            "noise_10db": 0.8
+          },
+          "sample_id": "mfc_04",
+          "calibrated_speed": 0.7578,
+          "target_duration_s": 8.35922902494331,
+          "duration_diff_s": -0.0559
+        },
+        {
+          "duration_s": 8.0218,
+          "clarity_band_db": -12.631,
+          "pause_count": 3,
+          "pause_total_ms": 417.1,
+          "channel_recall": {
+            "clean": 0.75,
+            "noise_18db": 0.75,
+            "noise_14db": 0.75,
+            "noise_10db": 0.75
+          },
+          "sample_id": "mfc_05",
+          "calibrated_speed": 0.7305,
+          "target_duration_s": 7.992517006802721,
+          "duration_diff_s": 0.0293
+        },
+        {
+          "duration_s": 9.3794,
+          "clarity_band_db": -9.915,
+          "pause_count": 4,
+          "pause_total_ms": 558.8,
+          "channel_recall": {
+            "clean": 0.5,
+            "noise_18db": 0.5,
+            "noise_14db": 0.5,
+            "noise_10db": 0.5
+          },
+          "sample_id": "mfc_06",
+          "calibrated_speed": 0.75,
+          "target_duration_s": 9.398866213151928,
+          "duration_diff_s": -0.0195
+        },
+        {
+          "duration_s": 7.9049,
+          "clarity_band_db": -10.544,
+          "pause_count": 3,
+          "pause_total_ms": 498.8,
+          "channel_recall": {
+            "clean": 1.0,
+            "noise_18db": 1.0,
+            "noise_14db": 1.0,
+            "noise_10db": 1.0
+          },
+          "sample_id": "mfc_07",
+          "calibrated_speed": 0.8477,
+          "target_duration_s": 7.869206349206349,
+          "duration_diff_s": 0.0357
+        },
+        {
+          "duration_s": 6.7295,
+          "clarity_band_db": -11.487,
+          "pause_count": 2,
+          "pause_total_ms": 409.1,
+          "channel_recall": {
+            "clean": 0.6667,
+            "noise_18db": 0.6667,
+            "noise_14db": 0.3333,
+            "noise_10db": 0.3333
+          },
+          "sample_id": "mfc_08",
+          "calibrated_speed": 0.7969,
+          "target_duration_s": 6.658503401360544,
+          "duration_diff_s": 0.071
+        }
+      ]
+    }
+  }
+}

@@ -319,3 +319,61 @@ def test_unified_menu_playback_precedes_first_audio_then_triage_reuses_booking(t
     assert [
         item["payload"]["action"] for item in events if item.get("event") == "REPLY_REQUEST"
     ] == ["service_menu", "ask_slot", "ask_slot", "triage_choices", "ask_date", "restate_confirm", "saved"]
+
+def test_stage2_t01_faq_t04_no_input_cancel_and_bypass_resilience(tmp_path):
+    """Verify T01 offline FAQ (no save), T04 no_input & cancel (no save), stale drop, and absent/late B/D tolerance."""
+    from e_module.events import make_reply_request, make_turn_context
+
+    # 1. T01 FAQ only -> saved nothing; T04 no_input -> reprompt -> cancel -> closed with nothing saved
+    recognizer = ReplayRecognizer(("复诊要带什么", "", "算了不约了"))
+    audio = Stage2A(recognizer, ReplayWake())
+    playback = EModuleService(_LightweightMockSynthesizer(), MockAudioPlayer(), work_dir=tmp_path / "e_t04")
+
+    events = []
+    voice = np.full((320, 1), 0.2, dtype=np.float32)
+    silence = np.zeros_like(voice)
+    with DialogService(db_path=tmp_path / "t01_t04.sqlite3", reference_date="2026-12-02") as dialogue:
+        coordinator = Stage2Coordinator(audio, dialogue, playback, events.append)
+        coordinator.route(audio.push_audio(voice))
+        session = coordinator.session_id
+
+        # Turn 1: FAQ (T01)
+        key1 = (session, 1)
+        for block in [voice] * 15 + [silence] * 100:
+            coordinator.route(audio.push_audio(block, key=key1))
+            if audio.active_turn != key1:
+                break
+        assert dialogue.store.get(session) is None
+
+        # Turn 2: no_input (T04) simulated cleanly via silence + finish_input
+        key2 = (session, 2)
+        assert audio.active_turn == key2
+        for block in [silence] * 10:
+            coordinator.route(audio.push_audio(block, key=key2))
+            if audio.active_turn != key2:
+                break
+        if audio.active_turn == key2:
+            coordinator.route(audio.finish_input(key=key2))
+        assert not coordinator.is_closed
+        no_in_ev = [e for e in events if e.get("event") == "ASR_FINAL" and e.get("turn_id") == 2][-1]
+        assert no_in_ev["payload"]["status"] == "no_input"
+
+        # Turn 3: cancel (T04) -> closed without saving any summary
+        key3 = (session, 3)
+        assert audio.active_turn == key3
+        for block in [voice] * 15 + [silence] * 100:
+            coordinator.route(audio.push_audio(block, key=key3))
+            if audio.active_turn != key3:
+                break
+        assert coordinator.is_closed
+        assert dialogue.store.get(session) is None
+
+        # Late/stale events arriving after closure and unrelated B/D metadata must be harmlessly ignored
+        assert dialogue.handle(no_in_ev) == []
+        assert playback.handle_turn_context(make_turn_context(session, 4, "idle", "open", [], "2026-12-02")) is None
+        stale_r, stale_l = playback.handle_reply_request(make_reply_request(session, 2, "r-stale", "迟到消息"))
+        assert stale_r is None and stale_l is None
+
+        # Absent or malformed B/D hints degrade safely without breaking reply synthesis
+        bad_hint_req = make_reply_request(session + "-x", 1, "r-hint-bad", "请确认三天。", speech_hints={"rate": "unknown"})
+        assert bad_hint_req["payload"]["speech_hints"]["rate"] == "unknown"

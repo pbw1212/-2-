@@ -59,6 +59,8 @@ class EModuleService:
         auto_open_on_complete: bool = True,
         on_mic_pause: Optional[Callable[[int], None]] = None,
         on_mic_flush_and_open: Optional[Callable[[int], None]] = None,
+        quality_guard: Optional[Any] = None,
+        quality_policy: str = "none",
     ) -> None:
         self.synthesizer = synthesizer
         self.player = player
@@ -77,6 +79,8 @@ class EModuleService:
         self.auto_open_on_complete = auto_open_on_complete
         self.on_mic_pause = on_mic_pause
         self.on_mic_flush_and_open = on_mic_flush_and_open
+        self.quality_guard = quality_guard
+        self.quality_policy = quality_policy
 
         self.state: GateState = GateState.IDLE
         self.mic_open: bool = False
@@ -465,6 +469,55 @@ class EModuleService:
                 },
             )
             synth_res = self.synthesizer.synthesize(**synth_kwargs)
+            guard_meta: Optional[Dict[str, Any]] = None
+            if self.quality_guard is not None and self.quality_policy != "none" and wav_path.is_file():
+                from scipy.io import wavfile
+
+                sr_q, pcm_q = wavfile.read(str(wav_path))
+                wav_q = pcm_q.astype("float32") / 32768.0
+                g_rep = self.quality_guard.check_wav(
+                    wav_q,
+                    sr_q,
+                    reply_text,
+                    policy=self.quality_policy,
+                    action=action,
+                    speech_hints=speech_hints,
+                )
+                if not g_rep.passed:
+                    retry_kwargs = dict(synth_kwargs)
+                    retry_kwargs["use_cache"] = False
+                    if "override_speed" in self._filter_supported_kwargs(self.synthesizer.synthesize, {"override_speed": 0.84}):
+                        retry_kwargs["override_speed"] = 0.84
+                    synth_res = self.synthesizer.synthesize(**retry_kwargs)
+                    sr_q2, pcm_q2 = wavfile.read(str(wav_path))
+                    g_rep2 = self.quality_guard.check_wav(
+                        pcm_q2.astype("float32") / 32768.0,
+                        sr_q2,
+                        reply_text,
+                        policy=self.quality_policy,
+                        action=action,
+                        speech_hints=speech_hints,
+                    )
+                    g_rep2.retry_count = 1
+                    g_rep2.recovered = g_rep2.passed
+                    g_rep2.needs_clarification = not g_rep2.passed
+                    g_rep = g_rep2
+                guard_meta = g_rep.to_dict()
+                self._record_log(
+                    "QUALITY_GUARD",
+                    {
+                        "session_id": sid,
+                        "turn_id": tid,
+                        "reply_id": reply_id,
+                        "passed": g_rep.passed,
+                        "tier": g_rep.tier.value,
+                        "ran_asr": g_rep.ran_asr,
+                        "retry_count": g_rep.retry_count,
+                        "recovered": g_rep.recovered,
+                        "check_ms": g_rep.check_ms,
+                        "issues": g_rep.issues,
+                    },
+                )
             tts_ready_ms = monotonic_ms()
             self._record_log(
                 "TTS_READY",
@@ -527,6 +580,17 @@ class EModuleService:
             "backend": outcome.backend,
             "proxy_timing_note": outcome.proxy_timing_note,
         }
+        if guard_meta is not None:
+            timing_info["quality_guard"] = {
+                "passed": guard_meta["passed"],
+                "tier": guard_meta["tier"],
+                "ran_asr": guard_meta["ran_asr"],
+                "retry_count": guard_meta["retry_count"],
+                "recovered": guard_meta["recovered"],
+                "needs_clarification": guard_meta["needs_clarification"],
+                "check_ms": guard_meta["check_ms"],
+                "issues": guard_meta["issues"],
+            }
         self._record_log("PLAYBACK_START", {"session_id": sid, "turn_id": tid, "reply_id": reply_id, "mono_ms": outcome.playback_start_mono_ms})
         self._record_log("PLAYBACK_END", {"session_id": sid, "turn_id": tid, "reply_id": reply_id, "mono_ms": outcome.playback_end_mono_ms})
 

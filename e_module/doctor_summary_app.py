@@ -141,7 +141,7 @@ def _build_html_page() -> str:
       "confirmed_acoustic": "本人核实的声音"
     }};
 
-    let selectedId = "";
+    let selectedId = new URLSearchParams(window.location.search).get("summary_id") || "";
     let viewCleared = false;
 
     function clearDisplay(reasonText) {{

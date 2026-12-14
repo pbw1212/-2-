@@ -151,3 +151,55 @@ def test_sherpa_backends_styles_and_cacheable_false(tmp_path: Path, backend_name
         assert res.cache_hit is False
     # Verify cacheable=False never populated disk cache
     assert list((tmp_path / f"cache_{backend_name}").glob("*.wav")) == []
+
+
+def test_onnx_backends_do_not_import_torch(tmp_path: Path):
+    import subprocess
+    import sys
+
+    code = (
+        "import sys; "
+        "from e_module.tts_backends import create_tts_engine; "
+        "from e_module.fetch_models import SHERPA_MODELS_DIR; "
+        "m = SHERPA_MODELS_DIR / 'matcha-icefall-zh-baker' / 'model-steps-3.onnx'; "
+        "eng = create_tts_engine('matcha_vocos', num_threads=1) if m.is_file() else None; "
+        "print('torch_loaded=' + str('torch' in sys.modules))"
+    )
+    res = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert "torch_loaded=False" in res.stdout
+
+
+def test_doctor_summary_revoke_and_session_isolation(tmp_path: Path):
+    store = HandoffStore(tmp_path / "iso.sqlite3")
+    store.save_summary(
+        summary_id="sum-a",
+        session_id="sess-a",
+        revision=1,
+        fields={"chief_complaint": {"value": "头疼", "source": "self_report"}, "duration": {"value": "两天", "source": "self_report"}},
+        shared=False,
+    )
+    store.save_summary(
+        summary_id="sum-a",
+        session_id="sess-a",
+        revision=2,
+        fields={"chief_complaint": {"value": "头疼", "source": "self_report"}, "duration": {"value": "三天", "source": "self_report"}},
+        unconfirmed_fields=["current_medication"],
+        shared=False,
+    )
+    store.save_summary(
+        summary_id="sum-b",
+        session_id="sess-b",
+        revision=1,
+        fields={"chief_complaint": {"value": "膝痛", "source": "self_report"}},
+        shared=False,
+    )
+    assert store.authorize_handoff("sum-a", revision=2) is True
+    assert store.read_handoff("sum-a")["fields"]["duration"]["value"] == "三天"
+    assert store.read_handoff("sum-b") == {"status": "not_shared", "summary_id": "sum-b"}
+
+    # Revoke sum-a -> hides fields again while preserving record
+    assert store.revoke_handoff("sum-a") is True
+    revoked = store.read_handoff("sum-a")
+    assert revoked == {"status": "not_shared", "summary_id": "sum-a"}
+    assert "fields" not in revoked
+    store.close()
