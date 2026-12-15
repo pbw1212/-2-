@@ -37,6 +37,9 @@ class DAnalyser:
         sound_events = import_module(D_PACKAGE + "sound_events")
         self.events = import_module(D_PACKAGE + "events")
         config = _d_config(speaker_config, "speaker.json", "campp_model")
+        self.min_margin = float(config.get("min_margin", 0.03))
+        if not 0 <= self.min_margin <= 2:
+            raise ValueError("声纹候选最小分差应在 0 至 2 之间")
         templates = speaker_templates or D_CODE / config.get("templates_path", "config/speaker_templates.json")
         self.unavailable = {}
         try:
@@ -62,9 +65,14 @@ class DAnalyser:
             except (ImportError, OSError, RuntimeError, ValueError) as exc:
                 profile["reason"] = type(exc).__name__
             else:
-                status = {
-                    "matched": "matched", "below_threshold": "low_score",
-                }.get(match["match_status"], "none")
+                status = match["match_status"]
+                if status == "below_threshold":
+                    status = "low_score"
+                if status == "matched" and len(match.get("candidates", [])) >= 2:
+                    first, second = match["candidates"][:2]
+                    if first["similarity"] - second["similarity"] < self.min_margin:
+                        status = "ambiguous"
+                profile["voiced_ms"] = match.get("voiced_ms")
                 profile.update(match_status=status, profile_id=match["profile_id"] if status == "matched" else None)
                 if match["similarity"] is not None and isfinite(match["similarity"]):
                     profile["score"] = float(match["similarity"])

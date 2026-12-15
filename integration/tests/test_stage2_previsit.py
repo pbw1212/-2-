@@ -453,3 +453,103 @@ def test_phase3_fail_closed_quality_guard_prevents_unverified_confirm_and_handof
         assert len(blocked_results) >= 1
     finally:
         store.close()
+
+
+def test_continuous_tasks_publish_only_their_own_revision_and_gate_once(tmp_path):
+    turns = (
+        "挂号登记", "需要", "我这几天牙有点疼", "我没有吃药", "对", "不同意",
+        "对", "明天下午", "对", "开始预问诊", "我的头有点痛三天，没吃药", "确认",
+        "改为四天", "对", "同意", "复诊去哪里签到", "不用了谢谢",
+    )
+    recognizer = ReplayRecognizer(turns)
+    audio = Stage2A(recognizer, ReplayWake())
+    player = MockAudioPlayer()
+    playback = EModuleService(_LightweightMockSynthesizer(), player, work_dir=tmp_path / "play")
+    events = []
+    voice = np.full((320, 1), .2, dtype=np.float32)
+    silence = np.zeros_like(voice)
+    with closing(HandoffStore(tmp_path / "handoff.sqlite")) as store, DialogService(
+        db_path=tmp_path / "clinic.sqlite", phase3=True, unified_services=True,
+        continuous=True, reference_date="2026-12-13",
+    ) as service:
+        coordinator = Stage2Coordinator(audio, service, playback, events.append, handoff_store=store)
+        coordinator.start()
+        sid = coordinator.session_id
+        for turn in range(1, len(turns) + 1):
+            key = sid, turn
+            assert audio.active_turn == key
+            if turn == 13:
+                player.fail_next_count = 1
+            for block in [voice] * 15 + [silence] * 120:
+                coordinator.route(audio.push_audio(block, key=key))
+                if audio.active_turn != key:
+                    break
+            if turn == 6:
+                first = service.latest_summary(sid)
+                assert first["fields"]["chief_complaint"]["value"] == "牙疼"
+                assert store.read_handoff(first["summary_id"])["status"] == "not_shared"
+            if turn == 14:
+                second = service.latest_summary(sid)
+                assert store.read_handoff(second["summary_id"])["status"] == "not_shared"
+        assert coordinator.is_closed
+        assert first["summary_id"] != second["summary_id"]
+        assert "fields" not in store.read_handoff(first["summary_id"])
+        assert store.read_handoff(second["summary_id"])["fields"]["duration"]["value"] == "四天"
+        assert service.registration.store.count_registrations() == 1
+        assert [e["turn_id"] for e in events if e.get("event") == "LISTEN_START"] == list(range(1, len(turns)+1))
+        proof = service.store.confirmation(second["session_id"])
+        retry, = [e for e in events if e.get("payload", {}).get("action") == "retry_playback"]
+        assert proof["reply_id"] == retry["payload"]["reply_id"]
+
+
+def test_d_voice_tie_is_not_a_selected_profile():
+    analyser = DAnalyser()
+    analyser.matcher = Mock()
+    analyser.matcher.match.return_value = {
+        "profile_id": "p001", "match_status": "matched", "similarity": .94,
+        "voiced_ms": 1500, "candidates": [{"similarity": .94}, {"similarity": .93}],
+    }
+    ready = SimpleNamespace(session_id="s", turn_id=9, sample_rate_hz=16000)
+    with patch("integration.side_channels.load_audio", return_value=np.zeros(16000, dtype=np.float32)):
+        profile, _ = analyser(ready)
+    assert profile["payload"]["match_status"] == "ambiguous"
+    assert profile["payload"]["profile_id"] is None
+
+
+def test_listen_cue_is_stopped_and_flushed_before_listening(tmp_path):
+    import soundfile as sf
+    from integration.stage2 import _capture_gate
+    calls = []
+    player = Mock()
+    player.play.side_effect = lambda path: calls.append(("play", sf.info(path).frames)) or SimpleNamespace(success=True)
+    player.stop.side_effect = lambda: calls.append("stop")
+    with patch("integration.stage2.discard_pending", side_effect=lambda s: calls.append(("flush", s))):
+        gate = _capture_gate(["mic"], SimpleNamespace(player=player), tmp_path / "cue.wav", None)
+        gate(1)
+    assert calls == [("play", 3200), "stop", ("flush", "mic")]
+
+
+def test_mic_initial_pulse_does_not_end_turn_before_delayed_speech():
+    from b_module import paths, strategies
+    from b_module.context import TurnContext
+    from b_module.detector import Detector, Tick
+
+    def replay(pulse_ms, guard, onset=None, text_at=None):
+        base = paths.load_config()
+        config = {**base, "limits": {**base["limits"], "startup_guard_ms": guard}}
+        context = TurnContext(session_id="pi", turn_id=7, question_type="targeted", expected_slots=["current_medication"])
+        detector = Detector("pi", 7, config, strategies.build_strategy("adaptive_question", config), context)
+        for ms in range(20, 6500, 20):
+            active = ms <= pulse_ms or (onset is not None and onset <= ms <= 2100)
+            text = "对" if text_at and ms >= text_at else ""
+            stop = detector.on_tick(Tick(ms, active, partial_text=text))
+            if stop:
+                return stop.decision_audio_ms, stop.reason
+        raise AssertionError("turn never ended")
+
+    for pulse in (60, 80):
+        assert replay(pulse, 0, onset=1300) == (pulse + 600, "adaptive_silence")
+        assert replay(pulse, 160, onset=1300) == (2700, "adaptive_silence")
+        assert replay(pulse, 160)[0] == 6000
+        assert replay(pulse, 160, text_at=400)[0] == pulse + 600
+    assert replay(0, 160) == (6000, "no_speech")

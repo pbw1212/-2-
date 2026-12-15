@@ -1,5 +1,7 @@
 # 离线复诊登记助手（Offline Elderly Follow-Up Registration Assistant）
 
+第三阶段可用 `python -B -m c_module.phase2 --phase3 chat` 体验挂号登记、复诊、流程咨询、用药查询和连续办理。整机使用 `python -B -m integration.stage2 --phase3` 加 `wav` 或 `mic` 子命令。详见 [第三阶段运行与验收](c_module/README.md#第三阶段)。
+
 面向老年复诊患者，在树莓派上完全离线运行的两大核心任务：**复诊流程本地问答** 与 **基于模拟档案的复诊登记**。
 
 第二阶段的预问诊闭环可用 `python -m integration.stage2` 运行，接入新版 A 的唤醒、判停和转写。WAV 回放、树莓派麦克风模式及验收记录见 [C 模块第二阶段说明](c_module/README.md#使用新版-a-的整机入口)。

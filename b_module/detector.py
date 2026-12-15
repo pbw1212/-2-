@@ -97,6 +97,7 @@ class Detector:
         limits = config["limits"]
         self.frame_ms = float(audio_cfg["frame_ms"])
         self.no_speech_ms = float(limits["no_speech_ms"])
+        self.startup_guard_ms = float(limits.get("startup_guard_ms", 0))
         self.hard_cap_ms = float(limits["hard_cap_ms"])
 
         self.state = self.WAIT_SPEECH
@@ -154,7 +155,11 @@ class Detector:
         else:
             silence = audio_ms - float(self.last_voiced_ms or 0.0)
             decision = self.strategy.decide(self.context, self.text_state(audio_ms))
-            if silence >= decision.wait_ms:
+            # A short pulse as capture opens can otherwise close a targeted turn at ~660 ms.
+            # Keep all PCM and decoder state, so even an immediate short answer is recoverable.
+            starting_pulse = (self.startup_guard_ms > 0 and self.last_voiced_ms <= self.startup_guard_ms
+                              and not self.text_state(audio_ms).has_text and audio_ms < self.no_speech_ms)
+            if silence >= decision.wait_ms and not starting_pulse:
                 return self._stop(audio_ms, decision.reason, wait_ms=decision.wait_ms,
                                   basis=decision.basis, silence_ms=silence)
 

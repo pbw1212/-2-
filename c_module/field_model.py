@@ -3,7 +3,7 @@
 from http.client import HTTPConnection, HTTPException
 import json
 
-from .previsit import LABELS, OPTIONAL_FIELDS, FieldValue
+from .previsit import LABELS, OPTIONAL_FIELDS, FieldValue, extract_fields
 
 
 STATUSES = ("reported", "denied", "unknown", "skipped")
@@ -53,6 +53,10 @@ def validate_updates(content, spoken_text, expected=None):
             valid = field_value is None and (expected == name or (name == "current_medication" and "药" in raw))
         else:
             valid = bool(field_value and field_value.strip() and field_value in raw)
+            if not valid and name in ("chief_complaint", "associated_symptoms"):
+                # Accept a non-contiguous normalized label only with deterministic evidence.
+                evidence = extract_fields(raw, name).get(name)
+                valid = bool(evidence and evidence.status == status and evidence.value == field_value)
         if valid:
             result[name] = FieldValue(field_value, raw, status)
         else:

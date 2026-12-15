@@ -1,5 +1,26 @@
 {
   "bring_documents": "请带身份证、上次的病历本和现有的检查报告。",
   "check_in_location": "到门诊楼一层的复诊报到窗口签到候诊。",
-  "arrival_time": "请提前十五分钟到院，留出取号和候诊的时间。"
+  "arrival_time": "请提前十五分钟到院，留出取号和候诊的时间。",
+  "late_arrival": "请到一楼报到窗口说明情况，请工作人员帮您核对安排。",
+  "make_appointment": "请告诉我科室、哪天来、上午还是下午。我会跟您核对后再登记。",
+  "reschedule": "还没确认的话，直接告诉我想改到哪天、哪个时段就行。",
+  "cancel_registration": "确认前可以说取消登记。已登记的号请联系窗口处理。",
+  "family_companion": "可以，家人能陪您去报到窗口和诊室门口。",
+  "proxy_registration": "家属可以帮忙填写登记信息，最后还要核对确认。",
+  "paper_receipt": "一楼大厅自助机和复诊报到窗口都能打印凭条。",
+  "payment": "这里登记不用交钱。到院后可以去一楼缴费窗口或自助机缴费。",
+  "forgot_id": "请到一楼复诊报到窗口，让工作人员核实您的身份。",
+  "clinic_hours": "一般上午八点到十一点半，下午一点半到四点半取号。",
+  "pharmacy_pickup": "请按单据上的窗口号，到门诊一楼大厅东侧药房取药。",
+  "tcm_decoction": "可以。交费后请到中药房窗口登记代煎，按取药单上的时间领取。",
+  "insurance_reimbursement": "请在缴费时出示医保卡或电子医保码，由窗口核实结算。",
+  "electronic_insurance_card": "可以，请在缴费窗口或自助机上出示电子医保码。",
+  "elderly_assistance": "一楼大厅导医台可以借轮椅，挂号缴费有老年人优先窗口。",
+  "change_doctor_or_dept": "请告诉我新的科室或医生，换科室后要重新核对医生。",
+  "add_on_number": "能否加号要请医生确认。如果开了加号条，请去一楼窗口办理。",
+  "multi_department_booking": "每个科室单独登记。办完一个号，可以接着办另一个。",
+  "chronic_med_list": "可以带上药盒，也可以拍下药名和每日用量给医生看。",
+  "kiosk_help": "可以找穿红马甲的志愿者帮忙，也可以去一楼人工窗口。",
+  "no_smartphone_visit": "没关系，带上身份证和医保卡，到人工窗口办理就行。"
 }

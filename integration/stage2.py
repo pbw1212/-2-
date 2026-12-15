@@ -6,7 +6,6 @@ import argparse
 from collections import deque
 from contextlib import ExitStack
 import json
-import os
 from pathlib import Path
 import sys
 from time import monotonic
@@ -25,7 +24,6 @@ from c_module.field_model import LocalFieldModel, add_intent_options, intent_mod
 from c_module.phase3 import SIDE_EVENTS
 from c_module.service_model import add_service_options, service_options
 from e_module.audio_player import MockAudioPlayer, create_default_player
-from e_module.config import DEFAULT_FAST_GL_ITERS
 from e_module.e_service import EModuleService
 from e_module.handoff_store import HANDOFF_FIELD_KEYS, VALID_HANDOFF_SOURCES, HandoffStore
 from e_module.tts_backends import create_tts_engine
@@ -134,10 +132,10 @@ class Stage2Coordinator:
     def _publish_handoff(self, session_id, authorize):
         if self.handoff_store is None or session_id != self.session_id:
             return
-        c_summary = self.dialogue.store.get(session_id)
+        c_summary = self.dialogue.latest_summary(session_id)
         if not c_summary:
             return
-        confirmation = self.dialogue.store.confirmation(session_id) or {}
+        confirmation = self.dialogue.store.confirmation(c_summary["session_id"]) or {}
         if (self.dialogue.phase3 and authorize
                 and (confirmation.get("consent") != 1 or confirmation.get("revision") != c_summary["revision"])):
             raise ValueError("医生端授权必须绑定 C 已保存且获同意的版本")
@@ -179,7 +177,7 @@ class Stage2Coordinator:
                 self.session_id = event["session_id"]
                 self.handoff_result = None
                 wake_word = event.get("keyword") or event.get("word", "")
-                self._status(f"[唤醒] 已识别唤醒词「{wake_word}」，准备开始预问诊…")
+                self._status(f"[唤醒] 已识别唤醒词「{wake_word}」，准备开始服务…")
                 if self.on_wake_announce is not None:
                     self.on_wake_announce(self.session_id)
                 pending.extend(self.dialogue.start_session(self.session_id))
@@ -192,15 +190,16 @@ class Stage2Coordinator:
                     raise RuntimeError("E did not release the expected turn")
                 pending.append(listen)
             elif name == "LISTEN_START":
-                self._status(f"[请说话] 第 {event.get('turn_id')} 轮已开启麦克风（说完请停顿约1秒）…")
                 pending.extend(self.audio.handle_event(event))
+                if self.audio.active_turn == (event["session_id"], event["turn_id"]):
+                    self._status(f"[请说话] 第 {event['turn_id']} 轮，现在请回答，整句说完再停顿。")
             elif name == "ASR_FINAL":
                 payload = event.get("payload") or {}
                 text = (payload.get("final_text") or "").strip()
                 if payload.get("status") == "ok" and text:
                     self._status(f"[您说] {text}")
                 elif payload.get("status") == "no_input":
-                    self._status("[提示] 刚刚未检测到有效语音，请再说一次…")
+                    self._status(f"[提示] 本轮未识别出文字（收音 {payload.get('end_audio_ms')} ms）。请等下次出现 [请说话] 再回答。")
                 if self.side_channels:
                     ready = next((item for item in pending if item.get("event") == "TURN_AUDIO_READY"
                                   and (item["session_id"], item["turn_id"]) ==
@@ -212,6 +211,9 @@ class Stage2Coordinator:
                         self.emit(result)
                         self.dialogue.handle(result)
                 pending.extend(self.dialogue.handle(event))
+                state = self.dialogue.sessions.get(self.session_id)
+                if self.dialogue.continuous and state and state.last_summary is None:
+                    self.handoff_result = None
             elif name in SIDE_EVENTS:
                 self.dialogue.handle(event)
             elif name == "REPLY_REQUEST":
@@ -261,6 +263,27 @@ class Stage2Coordinator:
         self.route(self.audio.finish_input())
         if self.session_id is None:
             raise RuntimeError("wake phrase was not detected in the WAV")
+
+
+def _capture_gate(stream_ref, playback, cue_file, status_out):
+    """Play the optional cue synchronously while the business input gate is closed."""
+    if cue_file is not None:
+        t = np.arange(1920) / 16000
+        tone = 0.12 * np.sin(2 * np.pi * 740 * t) * np.hanning(len(t))
+        sf.write(cue_file, np.pad(tone, (0, 1280)), 16000, subtype="PCM_16")
+
+    def flush_and_open(_turn):
+        stream = stream_ref[0]
+        if stream is None:
+            return
+        if cue_file is not None:
+            outcome = playback.player.play(cue_file)
+            playback.player.stop()
+            if not outcome.success and status_out is not None:
+                print("[提示] 提示音播放失败，请以 [请说话] 为准。", file=status_out, flush=True)
+        discard_pending(stream)
+
+    return flush_and_open
 
 
 def make_playback(args, flush_capture):
@@ -384,8 +407,13 @@ def main(argv=None):
     mic.add_argument("--device")
     mic.add_argument("--rate", type=int, default=16000)
     mic.add_argument("--channels", type=int, default=1)
-    mic.add_argument("--seconds", type=float, default=90.0, help="maximum listening time for this run")
+    mic.add_argument("--seconds", type=float, help="maximum running time including playback")
+    mic.add_argument("--single-session", action="store_true", help="exit after the first completed session")
+    mic.add_argument("--listen-cue", action="store_true", help="play a short cue before opening each user turn")
+    mic.add_argument("--startup-guard-ms", type=int, help="protect against an isolated initial pulse, 0 disables")
     args = parser.parse_args(argv)
+    if args.command == "mic" and args.seconds is None:
+        args.seconds = 600.0 if args.phase3 and not (args.legacy_entry or args.classic_menu) else 90.0
     asr_threads = args.threads if args.asr_threads is None else args.asr_threads
     if min(args.threads, asr_threads) < 1 or (args.command == "wav" and not 0 <= args.tail_ms <= 60000):
         parser.error("invalid thread count or WAV tail padding")
@@ -400,6 +428,15 @@ def main(argv=None):
 
     try:
         endpoint_config = load_config(str(args.endpoint_config)) if args.endpoint_config else None
+        if args.command == "mic":
+            guard = args.startup_guard_ms
+            if guard is None and args.phase3 and not (args.legacy_entry or args.classic_menu):
+                guard = 160
+            if guard is not None:
+                if not 0 <= guard <= 500:
+                    parser.error("--startup-guard-ms must be between 0 and 500")
+                config = endpoint_config or load_config()
+                endpoint_config = {**config, "limits": {**config["limits"], "startup_guard_ms": guard}}
     except (OSError, ValueError, AttributeError) as exc:
         parser.error(f"invalid endpoint configuration: {exc}")
 
@@ -448,10 +485,10 @@ def main(argv=None):
 
                 side_channels = TurnSideChannels.from_args(args, emit)
                 stack.callback(side_channels.close)
-            playback = make_playback(
-                args,
-                (lambda _: discard_pending(stream_ref[0]) if stream_ref[0] is not None else None) if args.command != "wav" else None,
-            )
+            playback = make_playback(args, None)
+            if args.command == "mic":
+                cue_file = args.work_dir / "listen-cue.wav" if args.listen_cue else None
+                playback.on_mic_flush_and_open = _capture_gate(stream_ref, playback, cue_file, status_out)
             wake_announcer = None
             if not (dialogue.phase3 and dialogue.phase3.services):
                 wake_announcer = _prepare_wake_announcer(playback, args.wake_prompt, args.work_dir, status_out)
@@ -486,6 +523,9 @@ def main(argv=None):
                   "phase3": args.phase3,
                   "profile_features": args.phase3 and not args.without_profiles,
                   "unified_services": bool(dialogue.phase3 and dialogue.phase3.services),
+                  "continuous": dialogue.continuous,
+                  "startup_guard_ms": audio.endpoint_config["limits"].get("startup_guard_ms", 0),
+                  "listen_cue": args.command == "mic" and args.listen_cue,
                   "side_wait_ms": args.side_wait_ms if side_channels else None,
                   "b_flow_backend": args.b_flow_backend if side_channels else None,
                   "b_emotion": args.b_emotion if side_channels else None,
@@ -506,7 +546,8 @@ def main(argv=None):
                 if status_out is not None:
                     print(f"[就绪] 请对麦克风说「{args.wake_word}」开始（最久等待 {int(args.seconds)} 秒）…", file=status_out, flush=True)
                 deadline = monotonic() + args.seconds
-                while not coordinator.is_closed and monotonic() < deadline:
+                standby = dialogue.continuous and not args.single_session
+                while (standby or not coordinator.is_closed) and monotonic() < deadline:
                     try:
                         samples = read_input(stream, fmt)
                     except CaptureFailure as error:
@@ -515,9 +556,13 @@ def main(argv=None):
                         if not had_active_turn or error.code != "input_overflow":
                             raise
                     else:
+                        active = coordinator.session_id is not None and not coordinator.is_closed
                         coordinator.route(audio.push_audio(samples, key=audio.active_turn))
+                        if standby and active and coordinator.is_closed:
+                            discard_pending(stream)
+                            coordinator._status("[待机] 请再次说唤醒词，开始新的服务。")
 
-            summary = dialogue.store.get(coordinator.session_id) if coordinator.session_id else None
+            summary = dialogue.latest_summary(coordinator.session_id) if coordinator.session_id else None
             emit({"type": "result", "session_id": coordinator.session_id, "closed": coordinator.is_closed,
                   "summary": summary, "handoff": coordinator.handoff_result})
             if args.command == "mic" and not coordinator.is_closed:

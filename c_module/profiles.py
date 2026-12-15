@@ -79,7 +79,7 @@ class ProfileCatalog:
             clean, _ = normalize(raw)
             days = "".join(dict.fromkeys(WEEKDAY[day] for day in DAY.findall(clean)))
             doctor = self.doctor(clean, last_doctor)
-            if re.search(r"不方便|不便|没空|不能来|不要安排|不约", clean):
+            if re.search(r"不方便|不便|没空|不能来|(?:别|不要)(?:给我|帮我)?(?:再)?(?:安排|约)|不约", clean):
                 if days:
                     changes["weekday:exclude"] = Preference("weekday", "exclude", days, raw)
                     continue
@@ -105,9 +105,10 @@ class ProfileCatalog:
             value = "电梯可达"
         return {"exclude": "避开", "require": "要求", "prefer": "优先"}[preference.mode] + value
 
-    def recommend(self, department, preferences, last_doctor):
+    def recommend(self, department, preferences, last_doctor, *, options=None):
         """Filter hard restrictions before scoring preferences and relevant history."""
-        candidates = [item for item in self.options if department is None or item["department"] == department]
+        pool = self.options if options is None else options
+        candidates = [item for item in pool if department is None or item["department"] == department]
         for item in preferences.values():
             if item.mode != "prefer":
                 candidates = [

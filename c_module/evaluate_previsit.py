@@ -46,8 +46,9 @@ def main():
     parser.add_argument("--model", nargs=2, action="append", default=[], metavar=("LABEL", "PORT"))
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--data", type=Path, help="alternative field diagnostic cases")
     args = parser.parse_args()
-    cases = load_data("previsit_eval.json")
+    cases = json.loads(args.data.read_text(encoding="utf-8-sig")) if args.data else load_data("previsit_eval.json")
     runs = {"rules": evaluate(cases, lambda text, field, _: (extract_fields(text, field), "ok", 0))}
     for label, port in args.model:
         if label in runs:
@@ -64,7 +65,7 @@ def main():
             runs[label] = {"execution": "ran", "port": backend.port, "probe_status": status, **evaluate(cases, backend.extract)}
     report = {
         "platform": platform.platform(), "python": platform.python_version(),
-        "dataset": "c_module/data/previsit_eval.json", "data_source": "synthetic diagnostic cases",
+        "dataset": str(args.data or "c_module/data/previsit_eval.json"), "data_source": "synthetic diagnostic cases",
         "model_timing": "after one unmeasured probe; no model load or process RSS measurement",
         "runs": runs,
     }

@@ -56,10 +56,13 @@ def demo(service, session_id, inject_retry):
         if not service.phase3.profile_features:
             profile = (profile[-1],)
         texts = (*profile, *texts, "我同意把摘要给医生看。")
+        if service.continuous:
+            texts = (*profile, "复诊签到去哪里？", "开始预问诊", *DEMO_TEXTS[1:],
+                     "我同意把摘要给医生看。", "不用了，谢谢。")
     for turn, sentence in enumerate(texts, 1):
         asr = make_event("ASR_FINAL", session_id, turn, {"status": "ok", "final_text": sentence})
         simulate_turn(service, asr, asr_source="scripted_text", inject_failure=inject_retry and sentence == "我记不清。")
-    summary = service.store.get(session_id)
+    summary = service.latest_summary(session_id)
     if not summary or summary["fields"]["duration"]["value"] != "三天":
         raise ValueError("demo did not save the corrected summary")
     emit({"type": "saved_summary", "source": "synthetic_demo", "summary": summary})
@@ -90,7 +93,7 @@ def replay_asr(service, session_id, source):
         simulate_turn(service, event, asr_source="provided_asr_log")
     if count == 0:
         raise ValueError("no ASR_FINAL or A final records in the input log")
-    summary = service.store.get(session_id)
+    summary = service.latest_summary(session_id)
     if summary:
         emit({"type": "saved_summary", "source": "provided_asr_log", "summary": summary})
 
@@ -105,6 +108,29 @@ def _start_replay(service, session_id):
         emit({"source": "simulated_playback", "event": playback})
         for event in service.handle(playback):
             emit(event)
+
+
+def chat(service, source):
+    """Local interactive text mode using the same reply and acknowledgement path."""
+    session_id = "chat-" + uuid4().hex
+    outgoing, = service.start_session(session_id)
+    while True:
+        if outgoing["event"] == "REPLY_REQUEST":
+            print("助手：" + outgoing["payload"]["reply_text"], flush=True)
+            events = service.handle(make_event("PLAYBACK_RESULT", session_id, outgoing["turn_id"], {
+                "status": "completed", "reply_id": outgoing["payload"]["reply_id"],
+            }))
+            if not events:
+                return
+            outgoing, = events
+        if source.isatty():
+            print("您：", end="", flush=True)
+        line = source.readline()
+        if not line:
+            return
+        outgoing, = service.handle(make_event("ASR_FINAL", session_id, outgoing["turn_id"], {
+            "status": "ok" if line.strip() else "no_input", "final_text": line.strip(),
+        }))
 
 
 def serve(service, source):
@@ -141,6 +167,7 @@ def main():
     parser.add_argument("--model-timeout", type=float, default=5.0)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("serve")
+    commands.add_parser("chat", help="interactive UTF-8 text and simulated playback")
     sample = commands.add_parser("demo")
     sample.add_argument("--inject-playback-failure", action="store_true")
     playback = commands.add_parser("replay-asr")
@@ -152,7 +179,8 @@ def main():
         stream.reconfigure(encoding="utf-8")
 
     def emit_intent_trace(event):
-        print(json.dumps(event, ensure_ascii=False), file=sys.stderr, flush=True)
+        if args.command != "chat":
+            print(json.dumps(event, ensure_ascii=False), file=sys.stderr, flush=True)
 
     try:
         model = LocalFieldModel(args.model_port, timeout=args.model_timeout) if args.model_port is not None else None
@@ -167,6 +195,8 @@ def main():
         ) as service:
             if args.command == "serve":
                 serve(service, sys.stdin)
+            elif args.command == "chat":
+                chat(service, sys.stdin)
             else:
                 session_id = "c-replay-" + uuid4().hex[:12]
                 if args.command == "demo":
