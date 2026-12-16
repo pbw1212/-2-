@@ -1,0 +1,10 @@
+{"tag": "p001_t1", "path": "samples\\speaker\\test\\p001_t1.wav", "true_profile": "p001"}
+{"tag": "p001_t2", "path": "samples\\speaker\\test\\p001_t2.wav", "true_profile": "p001"}
+{"tag": "p002_t1", "path": "samples\\speaker\\test\\p002_t1.wav", "true_profile": "p002"}
+{"tag": "p002_t2", "path": "samples\\speaker\\test\\p002_t2.wav", "true_profile": "p002"}
+{"tag": "p003_t1", "path": "samples\\speaker\\test\\p003_t1.wav", "true_profile": "p003"}
+{"tag": "p003_t2", "path": "samples\\speaker\\test\\p003_t2.wav", "true_profile": "p003"}
+{"tag": "s999_t1", "path": "samples\\speaker\\test\\s999_t1.wav", "true_profile": null}
+{"tag": "s999_t2", "path": "samples\\speaker\\test\\s999_t2.wav", "true_profile": null}
+{"tag": "too_short", "path": "samples\\speaker\\test\\too_short.wav", "true_profile": null, "kind": "too_short"}
+{"tag": "silence", "path": "samples\\speaker\\test\\silence.wav", "true_profile": null, "kind": "silence"}

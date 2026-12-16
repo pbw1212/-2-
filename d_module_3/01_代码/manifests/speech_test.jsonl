@@ -1,0 +1,32 @@
+{"tag": "speech_test_00", "path": "samples/seniortalk/dev/spk0015_4.wav", "true_profile": "spk0015", "split": "dev", "label": "speech"}
+{"tag": "speech_test_01", "path": "samples/seniortalk/dev/spk0015_5.wav", "true_profile": "spk0015", "split": "dev", "label": "speech"}
+{"tag": "speech_test_02", "path": "samples/seniortalk/dev/spk0027_0.wav", "true_profile": "spk0027", "split": "dev", "label": "speech"}
+{"tag": "speech_test_03", "path": "samples/seniortalk/dev/spk0027_1.wav", "true_profile": "spk0027", "split": "dev", "label": "speech"}
+{"tag": "speech_test_04", "path": "samples/seniortalk/dev/spk0027_2.wav", "true_profile": "spk0027", "split": "dev", "label": "speech"}
+{"tag": "speech_test_05", "path": "samples/seniortalk/dev/spk0027_3.wav", "true_profile": "spk0027", "split": "dev", "label": "speech"}
+{"tag": "speech_test_06", "path": "samples/seniortalk/dev/spk0027_4.wav", "true_profile": "spk0027", "split": "dev", "label": "speech"}
+{"tag": "speech_test_07", "path": "samples/seniortalk/dev/spk0027_5.wav", "true_profile": "spk0027", "split": "dev", "label": "speech"}
+{"tag": "speech_test_08", "path": "samples/seniortalk/dev/spk0033_0.wav", "true_profile": "spk0033", "split": "dev", "label": "speech"}
+{"tag": "speech_test_09", "path": "samples/seniortalk/dev/spk0033_1.wav", "true_profile": "spk0033", "split": "dev", "label": "speech"}
+{"tag": "speech_test_10", "path": "samples/seniortalk/dev/spk0033_2.wav", "true_profile": "spk0033", "split": "dev", "label": "speech"}
+{"tag": "speech_test_11", "path": "samples/seniortalk/dev/spk0033_3.wav", "true_profile": "spk0033", "split": "dev", "label": "speech"}
+{"tag": "speech_test_12", "path": "samples/seniortalk/dev/spk0033_4.wav", "true_profile": "spk0033", "split": "dev", "label": "speech"}
+{"tag": "speech_test_13", "path": "samples/seniortalk/dev/spk0033_5.wav", "true_profile": "spk0033", "split": "dev", "label": "speech"}
+{"tag": "speech_test_14", "path": "samples/seniortalk/dev/spk0035_0.wav", "true_profile": "spk0035", "split": "dev", "label": "speech"}
+{"tag": "speech_test_15", "path": "samples/seniortalk/dev/spk0035_1.wav", "true_profile": "spk0035", "split": "dev", "label": "speech"}
+{"tag": "speech_test_16", "path": "samples/seniortalk/dev/spk0035_2.wav", "true_profile": "spk0035", "split": "dev", "label": "speech"}
+{"tag": "speech_test_17", "path": "samples/seniortalk/dev/spk0035_3.wav", "true_profile": "spk0035", "split": "dev", "label": "speech"}
+{"tag": "speech_test_18", "path": "samples/seniortalk/dev/spk0035_4.wav", "true_profile": "spk0035", "split": "dev", "label": "speech"}
+{"tag": "speech_test_19", "path": "samples/seniortalk/dev/spk0035_5.wav", "true_profile": "spk0035", "split": "dev", "label": "speech"}
+{"tag": "speech_test_20", "path": "samples/seniortalk/stranger/spk0113_0.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_21", "path": "samples/seniortalk/stranger/spk0113_1.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_22", "path": "samples/seniortalk/stranger/spk0113_2.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_23", "path": "samples/seniortalk/stranger/spk0123_0.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_24", "path": "samples/seniortalk/stranger/spk0123_1.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_25", "path": "samples/seniortalk/stranger/spk0123_2.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_26", "path": "samples/seniortalk/stranger/spk0127_0.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_27", "path": "samples/seniortalk/stranger/spk0127_1.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_28", "path": "samples/seniortalk/stranger/spk0127_2.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_29", "path": "samples/seniortalk/stranger/spk0142_0.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_30", "path": "samples/seniortalk/stranger/spk0142_1.wav", "true_profile": null, "label": "speech"}
+{"tag": "speech_test_31", "path": "samples/seniortalk/stranger/spk0142_2.wav", "true_profile": null, "label": "speech"}
