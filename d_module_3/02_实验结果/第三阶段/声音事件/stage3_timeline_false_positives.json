@@ -1,0 +1,248 @@
+{
+  "yamnet_fixed": [
+    {
+      "clip": "test_cont_01",
+      "type": "throat_clear",
+      "start_ms": 4030,
+      "end_ms": 4520,
+      "score": 0.668,
+      "score_threshold": 0.5
+    },
+    {
+      "clip": "test_cont_01",
+      "type": "throat_clear",
+      "start_ms": 11490,
+      "end_ms": 12050,
+      "score": 0.5859,
+      "score_threshold": 0.5
+    },
+    {
+      "clip": "test_cont_01",
+      "type": "cough",
+      "start_ms": 16880,
+      "end_ms": 17560,
+      "score": 0.8516,
+      "score_threshold": 0.5
+    },
+    {
+      "clip": "test_cont_02",
+      "type": "cough",
+      "start_ms": 3080,
+      "end_ms": 3410,
+      "score": 0.7383,
+      "score_threshold": 0.5
+    },
+    {
+      "clip": "test_cont_02",
+      "type": "throat_clear",
+      "start_ms": 6960,
+      "end_ms": 7200,
+      "score": 0.668,
+      "score_threshold": 0.5
+    },
+    {
+      "clip": "test_cont_02",
+      "type": "throat_clear",
+      "start_ms": 15770,
+      "end_ms": 16190,
+      "score": 0.5859,
+      "score_threshold": 0.5
+    },
+    {
+      "clip": "test_cont_05",
+      "type": "cough",
+      "start_ms": 5970,
+      "end_ms": 6240,
+      "score": 0.8008,
+      "score_threshold": 0.5
+    },
+    {
+      "clip": "test_cont_05",
+      "type": "cough",
+      "start_ms": 13950,
+      "end_ms": 14370,
+      "score": 0.8008,
+      "score_threshold": 0.5
+    },
+    {
+      "clip": "test_cont_06",
+      "type": "throat_clear",
+      "start_ms": 8710,
+      "end_ms": 9010,
+      "score": 0.8008,
+      "score_threshold": 0.5
+    },
+    {
+      "clip": "test_cont_06",
+      "type": "cough",
+      "start_ms": 12230,
+      "end_ms": 12730,
+      "score": 0.8008,
+      "score_threshold": 0.5
+    },
+    {
+      "clip": "test_cont_06",
+      "type": "throat_clear",
+      "start_ms": 12230,
+      "end_ms": 12730,
+      "score": 0.668,
+      "score_threshold": 0.5
+    }
+  ],
+  "yamnet_clip_calibrated": [
+    {
+      "clip": "test_cont_01",
+      "type": "throat_clear",
+      "start_ms": 4030,
+      "end_ms": 4520,
+      "score": 0.668,
+      "score_threshold": 0.33
+    },
+    {
+      "clip": "test_cont_01",
+      "type": "throat_clear",
+      "start_ms": 11490,
+      "end_ms": 12050,
+      "score": 0.5859,
+      "score_threshold": 0.33
+    },
+    {
+      "clip": "test_cont_02",
+      "type": "throat_clear",
+      "start_ms": 6960,
+      "end_ms": 7200,
+      "score": 0.668,
+      "score_threshold": 0.33
+    },
+    {
+      "clip": "test_cont_02",
+      "type": "throat_clear",
+      "start_ms": 15770,
+      "end_ms": 16190,
+      "score": 0.5859,
+      "score_threshold": 0.33
+    },
+    {
+      "clip": "test_cont_04",
+      "type": "throat_clear",
+      "start_ms": 15420,
+      "end_ms": 15710,
+      "score": 0.332,
+      "score_threshold": 0.33
+    },
+    {
+      "clip": "test_cont_06",
+      "type": "throat_clear",
+      "start_ms": 8710,
+      "end_ms": 9010,
+      "score": 0.8008,
+      "score_threshold": 0.33
+    },
+    {
+      "clip": "test_cont_06",
+      "type": "throat_clear",
+      "start_ms": 12230,
+      "end_ms": 12730,
+      "score": 0.668,
+      "score_threshold": 0.33
+    }
+  ],
+  "yamnet_stage3": [
+    {
+      "clip": "test_cont_01",
+      "type": "throat_clear",
+      "start_ms": 4030,
+      "end_ms": 4520,
+      "score": 0.668,
+      "score_threshold": 0.15
+    },
+    {
+      "clip": "test_cont_01",
+      "type": "throat_clear",
+      "start_ms": 11490,
+      "end_ms": 12050,
+      "score": 0.5859,
+      "score_threshold": 0.15
+    },
+    {
+      "clip": "test_cont_01",
+      "type": "cough",
+      "start_ms": 16880,
+      "end_ms": 17560,
+      "score": 0.8516,
+      "score_threshold": 0.65
+    },
+    {
+      "clip": "test_cont_02",
+      "type": "cough",
+      "start_ms": 3080,
+      "end_ms": 3410,
+      "score": 0.7383,
+      "score_threshold": 0.65
+    },
+    {
+      "clip": "test_cont_02",
+      "type": "throat_clear",
+      "start_ms": 6960,
+      "end_ms": 7200,
+      "score": 0.668,
+      "score_threshold": 0.15
+    },
+    {
+      "clip": "test_cont_02",
+      "type": "throat_clear",
+      "start_ms": 15770,
+      "end_ms": 16190,
+      "score": 0.5859,
+      "score_threshold": 0.15
+    },
+    {
+      "clip": "test_cont_04",
+      "type": "throat_clear",
+      "start_ms": 15420,
+      "end_ms": 15710,
+      "score": 0.332,
+      "score_threshold": 0.15
+    },
+    {
+      "clip": "test_cont_05",
+      "type": "cough",
+      "start_ms": 5970,
+      "end_ms": 6240,
+      "score": 0.8008,
+      "score_threshold": 0.65
+    },
+    {
+      "clip": "test_cont_05",
+      "type": "cough",
+      "start_ms": 13950,
+      "end_ms": 14370,
+      "score": 0.8008,
+      "score_threshold": 0.65
+    },
+    {
+      "clip": "test_cont_06",
+      "type": "throat_clear",
+      "start_ms": 8710,
+      "end_ms": 9010,
+      "score": 0.8008,
+      "score_threshold": 0.15
+    },
+    {
+      "clip": "test_cont_06",
+      "type": "cough",
+      "start_ms": 12230,
+      "end_ms": 12730,
+      "score": 0.8008,
+      "score_threshold": 0.65
+    },
+    {
+      "clip": "test_cont_06",
+      "type": "throat_clear",
+      "start_ms": 12230,
+      "end_ms": 12730,
+      "score": 0.668,
+      "score_threshold": 0.15
+    }
+  ]
+}

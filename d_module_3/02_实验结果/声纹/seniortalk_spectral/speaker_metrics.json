@@ -1,0 +1,33 @@
+{
+  "model": "spectral",
+  "threshold": 0.9,
+  "min_voiced_ms": 1200,
+  "templates": [
+    "p001",
+    "p002",
+    "p003",
+    "spk0036",
+    "spk0051",
+    "spk0061",
+    "spk0064",
+    "spk0071",
+    "spk0077",
+    "spk0101",
+    "spk0110",
+    "spk0112"
+  ],
+  "counts": {
+    "correct": 17,
+    "wrong_person": 2,
+    "false_accept": 8,
+    "rejected": 2,
+    "too_short": 3,
+    "no_templates": 0,
+    "error": 0,
+    "total": 32,
+    "correct_rate": 0.5312
+  },
+  "eer": 0.1063,
+  "eer_threshold": 0.9389,
+  "pairs": 252
+}

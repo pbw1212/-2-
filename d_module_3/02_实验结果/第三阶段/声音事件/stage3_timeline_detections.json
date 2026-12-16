@@ -1,0 +1,510 @@
+{
+  "yamnet_fixed": [
+    {
+      "clip": "test_cont_01",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 4030,
+          "end_ms": 4520,
+          "score": 0.9688
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 4030,
+          "end_ms": 4520,
+          "score": 0.668
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 11490,
+          "end_ms": 12050,
+          "score": 0.8906
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 11490,
+          "end_ms": 12050,
+          "score": 0.5859
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 16880,
+          "end_ms": 17560,
+          "score": 0.8516
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 16880,
+          "end_ms": 17560,
+          "score": 0.8008
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_02",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 3080,
+          "end_ms": 3410,
+          "score": 0.7383
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 6960,
+          "end_ms": 7200,
+          "score": 0.9805
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 6960,
+          "end_ms": 7200,
+          "score": 0.668
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 15770,
+          "end_ms": 16190,
+          "score": 0.8516
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 15770,
+          "end_ms": 16190,
+          "score": 0.5859
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_03",
+      "events": []
+    },
+    {
+      "clip": "test_cont_04",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 15420,
+          "end_ms": 15710,
+          "score": 0.668
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_05",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 5970,
+          "end_ms": 6240,
+          "score": 0.8008
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 5970,
+          "end_ms": 6240,
+          "score": 0.5859
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 13950,
+          "end_ms": 14370,
+          "score": 0.8008
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_06",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 8710,
+          "end_ms": 9010,
+          "score": 0.9688
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 8710,
+          "end_ms": 9010,
+          "score": 0.8008
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 12230,
+          "end_ms": 12730,
+          "score": 0.8008
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 12230,
+          "end_ms": 12730,
+          "score": 0.668
+        }
+      ]
+    }
+  ],
+  "yamnet_clip_calibrated": [
+    {
+      "clip": "test_cont_01",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 4030,
+          "end_ms": 4520,
+          "score": 0.9688
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 4030,
+          "end_ms": 4520,
+          "score": 0.668
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 11490,
+          "end_ms": 12050,
+          "score": 0.5859
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 16880,
+          "end_ms": 17560,
+          "score": 0.8008
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_02",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 6960,
+          "end_ms": 7200,
+          "score": 0.9805
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 6960,
+          "end_ms": 7200,
+          "score": 0.668
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 11290,
+          "end_ms": 11580,
+          "score": 0.332
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 15770,
+          "end_ms": 16190,
+          "score": 0.5859
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_03",
+      "events": [
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 14320,
+          "end_ms": 14710,
+          "score": 0.4141
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_04",
+      "events": [
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 15420,
+          "end_ms": 15710,
+          "score": 0.332
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_05",
+      "events": [
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 5970,
+          "end_ms": 6240,
+          "score": 0.5859
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 13950,
+          "end_ms": 14370,
+          "score": 0.4141
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_06",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 8710,
+          "end_ms": 9010,
+          "score": 0.9688
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 8710,
+          "end_ms": 9010,
+          "score": 0.8008
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 12230,
+          "end_ms": 12730,
+          "score": 0.668
+        }
+      ]
+    }
+  ],
+  "yamnet_stage3": [
+    {
+      "clip": "test_cont_01",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 4030,
+          "end_ms": 4520,
+          "score": 0.9688
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 4030,
+          "end_ms": 4520,
+          "score": 0.668
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 11490,
+          "end_ms": 12050,
+          "score": 0.8906
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 11490,
+          "end_ms": 12050,
+          "score": 0.5859
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 16880,
+          "end_ms": 17560,
+          "score": 0.8516
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 16880,
+          "end_ms": 17560,
+          "score": 0.8008
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_02",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 3080,
+          "end_ms": 3410,
+          "score": 0.7383
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 3080,
+          "end_ms": 3410,
+          "score": 0.2617
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 6960,
+          "end_ms": 7200,
+          "score": 0.9805
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 6960,
+          "end_ms": 7200,
+          "score": 0.668
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 11290,
+          "end_ms": 11580,
+          "score": 0.332
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 15770,
+          "end_ms": 16190,
+          "score": 0.8516
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 15770,
+          "end_ms": 16190,
+          "score": 0.5859
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_03",
+      "events": [
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 14320,
+          "end_ms": 14710,
+          "score": 0.4141
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_04",
+      "events": [
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 10400,
+          "end_ms": 10610,
+          "score": 0.1992
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 15420,
+          "end_ms": 15710,
+          "score": 0.668
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 15420,
+          "end_ms": 15710,
+          "score": 0.332
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_05",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 5970,
+          "end_ms": 6240,
+          "score": 0.8008
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 5970,
+          "end_ms": 6240,
+          "score": 0.5859
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 13950,
+          "end_ms": 14370,
+          "score": 0.8008
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 13950,
+          "end_ms": 14370,
+          "score": 0.4141
+        }
+      ]
+    },
+    {
+      "clip": "test_cont_06",
+      "events": [
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 8710,
+          "end_ms": 9010,
+          "score": 0.9688
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 8710,
+          "end_ms": 9010,
+          "score": 0.8008
+        },
+        {
+          "type": "cough",
+          "label": "咳嗽",
+          "start_ms": 12230,
+          "end_ms": 12730,
+          "score": 0.8008
+        },
+        {
+          "type": "throat_clear",
+          "label": "清嗓",
+          "start_ms": 12230,
+          "end_ms": 12730,
+          "score": 0.668
+        }
+      ]
+    }
+  ]
+}

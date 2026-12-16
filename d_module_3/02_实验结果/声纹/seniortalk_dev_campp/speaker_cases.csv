@@ -1,0 +1,13 @@
+﻿tag,truth,predicted,status,similarity,voiced_ms
+speech_dev_03,spk0014,,too_short,None,750
+speech_dev_04,spk0014,spk0014,matched,0.7298,1500
+speech_dev_05,spk0014,spk0014,matched,0.7632,1490
+speech_test_00,spk0015,spk0015,matched,0.8429,2430
+speech_test_01,spk0015,spk0015,matched,0.8064,2460
+speech_test_05,spk0027,spk0027,matched,0.79,2730
+speech_test_06,spk0027,spk0027,matched,0.6804,2510
+speech_test_07,spk0027,spk0027,matched,0.6128,1210
+speech_test_12,spk0033,spk0033,matched,0.8103,2710
+speech_test_13,spk0033,spk0033,matched,0.6453,1480
+speech_test_18,spk0035,spk0035,matched,0.7458,1500
+speech_test_19,spk0035,spk0035,matched,0.7922,2670

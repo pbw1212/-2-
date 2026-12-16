@@ -1,0 +1,416 @@
+{
+  "protocol": {
+    "clip_development": {
+      "items": 90,
+      "source": "VocalSound val + SeniorTalk speech"
+    },
+    "clip_test": {
+      "items": 232,
+      "source": "VocalSound test + SeniorTalk speech"
+    },
+    "timeline_development": {
+      "clips": 6,
+      "seconds": 106.97400000000002
+    },
+    "timeline_test": {
+      "clips": 6,
+      "seconds": 119.90899999999999
+    },
+    "tolerance_ms": 600,
+    "clip_calibration_thresholds": {
+      "cough": 0.91,
+      "throat_clear": 0.33
+    },
+    "threshold_rule": "开发集片段四类准确率不低于 0.65 的候选中，选开发连续录音事件 F1 最高；并列取较高阈值",
+    "thresholds": {
+      "cough": 0.65,
+      "throat_clear": 0.15
+    },
+    "best_dev_threshold_candidate": {
+      "cough": 0.65,
+      "throat_clear": 0.15,
+      "clip_dev_accuracy": 0.6556,
+      "clip_dev_cough_f1": 0.5385,
+      "clip_dev_throat_f1": 0.5667,
+      "passes_clip_accuracy_ge_0_65": true,
+      "timeline_dev_f1": 0.68,
+      "timeline_dev_tp": 17,
+      "timeline_dev_fp": 9,
+      "timeline_dev_fn": 7
+    },
+    "selected_merge_gap_ms": 520,
+    "selected_min_event_ms": 100,
+    "best_dev_timeline": {
+      "tag": "dev_gap520_min100",
+      "thresholds": {
+        "cough": 0.65,
+        "throat_clear": 0.15
+      },
+      "gap_ms": 520,
+      "min_event_ms": 100,
+      "refine": true,
+      "tp": 17,
+      "fp": 9,
+      "fn": 7,
+      "precision": 0.6538,
+      "recall": 0.7083,
+      "f1": 0.68,
+      "miss_rate": 0.2917,
+      "false_alarms_per_min": 5.048,
+      "start_error_mean_ms": 48.1,
+      "end_error_mean_ms": 43.9,
+      "duration_s": 106.97
+    },
+    "note": "连续录音由真实 Speech 片段与 VocalSound 事件拼接；事件归属由 C 追问，D 不判定本人或旁人。"
+  },
+  "clip_test": {
+    "yamnet_fixed": {
+      "tag": "yamnet_fixed",
+      "model": "yamnet",
+      "thresholds": {
+        "cough": 0.5,
+        "throat_clear": 0.5
+      },
+      "cough": {
+        "precision": 0.5054,
+        "recall": 0.94,
+        "f1": 0.6573,
+        "tp": 47,
+        "fp": 46,
+        "fn": 3
+      },
+      "throat_clear": {
+        "precision": 0.3562,
+        "recall": 0.52,
+        "f1": 0.4228,
+        "tp": 26,
+        "fp": 47,
+        "fn": 24
+      },
+      "accuracy": 0.7155,
+      "items": 232,
+      "mean_ms": 12.6,
+      "p90_ms": 22.38,
+      "confusion": {
+        "cough": {
+          "cough": 47,
+          "throat_clear": 0,
+          "background": 3
+        },
+        "throat_clear": {
+          "cough": 33,
+          "throat_clear": 0,
+          "background": 17
+        },
+        "other": {
+          "cough": 13,
+          "throat_clear": 0,
+          "background": 87
+        },
+        "speech": {
+          "cough": 0,
+          "throat_clear": 0,
+          "background": 32
+        }
+      }
+    },
+    "yamnet_clip_calibrated": {
+      "tag": "yamnet_clip_calibrated",
+      "model": "yamnet",
+      "thresholds": {
+        "cough": 0.91,
+        "throat_clear": 0.33
+      },
+      "cough": {
+        "precision": 0.7347,
+        "recall": 0.72,
+        "f1": 0.7273,
+        "tp": 36,
+        "fp": 13,
+        "fn": 14
+      },
+      "throat_clear": {
+        "precision": 0.3596,
+        "recall": 0.64,
+        "f1": 0.4604,
+        "tp": 32,
+        "fp": 57,
+        "fn": 18
+      },
+      "accuracy": 0.7716,
+      "items": 232,
+      "mean_ms": 12.6,
+      "p90_ms": 22.38,
+      "confusion": {
+        "cough": {
+          "cough": 36,
+          "throat_clear": 13,
+          "background": 1
+        },
+        "throat_clear": {
+          "cough": 12,
+          "throat_clear": 20,
+          "background": 18
+        },
+        "other": {
+          "cough": 1,
+          "throat_clear": 8,
+          "background": 91
+        },
+        "speech": {
+          "cough": 0,
+          "throat_clear": 0,
+          "background": 32
+        }
+      },
+      "dev_thresholds": {
+        "cough": 0.91,
+        "throat_clear": 0.33
+      }
+    },
+    "yamnet_stage3": {
+      "tag": "yamnet_stage3",
+      "model": "yamnet",
+      "thresholds": {
+        "cough": 0.65,
+        "throat_clear": 0.15
+      },
+      "cough": {
+        "precision": 0.5844,
+        "recall": 0.9,
+        "f1": 0.7087,
+        "tp": 45,
+        "fp": 32,
+        "fn": 5
+      },
+      "throat_clear": {
+        "precision": 0.3619,
+        "recall": 0.76,
+        "f1": 0.4903,
+        "tp": 38,
+        "fp": 67,
+        "fn": 12
+      },
+      "accuracy": 0.7328,
+      "items": 232,
+      "mean_ms": 12.6,
+      "p90_ms": 22.38,
+      "confusion": {
+        "cough": {
+          "cough": 45,
+          "throat_clear": 4,
+          "background": 1
+        },
+        "throat_clear": {
+          "cough": 26,
+          "throat_clear": 12,
+          "background": 12
+        },
+        "other": {
+          "cough": 6,
+          "throat_clear": 13,
+          "background": 81
+        },
+        "speech": {
+          "cough": 0,
+          "throat_clear": 0,
+          "background": 32
+        }
+      },
+      "dev_thresholds": {
+        "cough": 0.65,
+        "throat_clear": 0.15
+      }
+    }
+  },
+  "timeline_test": {
+    "yamnet_fixed": {
+      "tag": "yamnet_fixed",
+      "thresholds": {
+        "cough": 0.5,
+        "throat_clear": 0.5
+      },
+      "gap_ms": 520,
+      "min_event_ms": 100,
+      "refine": true,
+      "tp": 8,
+      "fp": 11,
+      "fn": 16,
+      "precision": 0.4211,
+      "recall": 0.3333,
+      "f1": 0.3721,
+      "miss_rate": 0.6667,
+      "false_alarms_per_min": 5.504,
+      "start_error_mean_ms": 50.1,
+      "end_error_mean_ms": -29.9,
+      "duration_s": 119.91
+    },
+    "yamnet_clip_calibrated": {
+      "tag": "yamnet_clip_calibrated",
+      "thresholds": {
+        "cough": 0.91,
+        "throat_clear": 0.33
+      },
+      "gap_ms": 520,
+      "min_event_ms": 100,
+      "refine": true,
+      "tp": 8,
+      "fp": 7,
+      "fn": 16,
+      "precision": 0.5333,
+      "recall": 0.3333,
+      "f1": 0.4103,
+      "miss_rate": 0.6667,
+      "false_alarms_per_min": 3.503,
+      "start_error_mean_ms": 71.5,
+      "end_error_mean_ms": -36.0,
+      "duration_s": 119.91
+    },
+    "yamnet_stage3": {
+      "tag": "yamnet_stage3",
+      "thresholds": {
+        "cough": 0.65,
+        "throat_clear": 0.15
+      },
+      "gap_ms": 520,
+      "min_event_ms": 100,
+      "refine": true,
+      "tp": 13,
+      "fp": 12,
+      "fn": 11,
+      "precision": 0.52,
+      "recall": 0.5417,
+      "f1": 0.5306,
+      "miss_rate": 0.4583,
+      "false_alarms_per_min": 6.005,
+      "start_error_mean_ms": 62.7,
+      "end_error_mean_ms": -40.4,
+      "duration_s": 119.91,
+      "per_class": {
+        "cough": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 6
+        },
+        "throat_clear": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 5
+        }
+      }
+    }
+  },
+  "overlay_test": {
+    "snr_15db": {
+      "tag": "overlay_snr_15db",
+      "model": "yamnet",
+      "thresholds": {
+        "cough": 0.65,
+        "throat_clear": 0.15
+      },
+      "cough": {
+        "precision": 0.7037,
+        "recall": 0.76,
+        "f1": 0.7308,
+        "tp": 38,
+        "fp": 16,
+        "fn": 12
+      },
+      "throat_clear": {
+        "precision": 0.3372,
+        "recall": 0.58,
+        "f1": 0.4265,
+        "tp": 29,
+        "fp": 57,
+        "fn": 21
+      },
+      "accuracy": 0.7414,
+      "items": 232,
+      "mean_ms": 0.0,
+      "p90_ms": 0.0,
+      "confusion": {
+        "cough": {
+          "cough": 38,
+          "throat_clear": 4,
+          "background": 8
+        },
+        "throat_clear": {
+          "cough": 12,
+          "throat_clear": 17,
+          "background": 21
+        },
+        "other": {
+          "cough": 4,
+          "throat_clear": 11,
+          "background": 85
+        },
+        "speech": {
+          "cough": 0,
+          "throat_clear": 0,
+          "background": 32
+        }
+      }
+    },
+    "snr_5db": {
+      "tag": "overlay_snr_5db",
+      "model": "yamnet",
+      "thresholds": {
+        "cough": 0.65,
+        "throat_clear": 0.15
+      },
+      "cough": {
+        "precision": 0.7714,
+        "recall": 0.54,
+        "f1": 0.6353,
+        "tp": 27,
+        "fp": 8,
+        "fn": 23
+      },
+      "throat_clear": {
+        "precision": 0.2885,
+        "recall": 0.3,
+        "f1": 0.2941,
+        "tp": 15,
+        "fp": 37,
+        "fn": 35
+      },
+      "accuracy": 0.694,
+      "items": 232,
+      "mean_ms": 0.0,
+      "p90_ms": 0.0,
+      "confusion": {
+        "cough": {
+          "cough": 27,
+          "throat_clear": 4,
+          "background": 19
+        },
+        "throat_clear": {
+          "cough": 7,
+          "throat_clear": 8,
+          "background": 35
+        },
+        "other": {
+          "cough": 1,
+          "throat_clear": 5,
+          "background": 94
+        },
+        "speech": {
+          "cough": 0,
+          "throat_clear": 0,
+          "background": 32
+        }
+      }
+    }
+  },
+  "model": {
+    "name": "YAMNet (AudioSet, TensorFlow Lite)",
+    "file": "models/yamnet.tflite",
+    "size_mb": 3.94,
+    "sha256": "10c95ea3eb9a7bb4cb8bddf6feb023250381008177ac162ce169694d05c317de"
+  },
+  "environment": {
+    "python": "3.8.10",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64"
+  }
+}

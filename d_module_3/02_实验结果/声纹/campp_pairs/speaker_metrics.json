@@ -1,0 +1,22 @@
+{
+  "model": "campp",
+  "threshold": 0.55,
+  "min_voiced_ms": 1200,
+  "templates": [
+    "pair_p001"
+  ],
+  "counts": {
+    "correct": 1,
+    "wrong_person": 0,
+    "false_accept": 0,
+    "rejected": 1,
+    "too_short": 0,
+    "no_templates": 0,
+    "error": 0,
+    "total": 2,
+    "correct_rate": 0.5
+  },
+  "eer": null,
+  "eer_threshold": null,
+  "pairs": 1
+}

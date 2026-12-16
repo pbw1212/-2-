@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "档案命中 + 本人确认",
+    "expected": "confirm_profile",
+    "actual": "confirm_profile",
+    "pass": true
+  },
+  {
+    "scenario": "陌生人拒识",
+    "expected": "ask_repeat",
+    "actual": "ask_repeat",
+    "pass": true
+  },
+  {
+    "scenario": "本人咳嗽确认",
+    "expected": "symptom_followup",
+    "actual": "symptom_followup",
+    "pass": true
+  },
+  {
+    "scenario": "旁人咳嗽否认",
+    "expected": "ignore_bystander",
+    "actual": "ignore_bystander",
+    "pass": true
+  },
+  {
+    "scenario": "迟到事件",
+    "expected": "ignore_late_event",
+    "actual": "ignore_late_event",
+    "pass": true
+  },
+  {
+    "scenario": "无事件继续问诊",
+    "expected": "normal_flow",
+    "actual": "normal_flow",
+    "pass": true
+  }
+]

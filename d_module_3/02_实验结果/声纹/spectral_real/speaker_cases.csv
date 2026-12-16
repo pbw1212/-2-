@@ -1,0 +1,15 @@
+﻿tag,truth,predicted,status,similarity,voiced_ms
+p001_dev_05-01,p001,p001,matched,0.991,2820
+p001_dev_06-01,p001,p001,matched,0.9814,1260
+p001_dev_07-01,p001,p001,matched,0.9833,2060
+p001_dev_08-01,p001,p001,matched,0.9874,1900
+p002_test_13-01,p002,p002,matched,0.9769,2260
+p002_test_15-01,p002,p002,matched,0.976,1580
+p002_test_17-01,p002,p002,matched,0.9898,2110
+p002_test_19-01,p002,p003,matched,0.9604,1730
+p003_test_09-01,p003,,too_short,None,1150
+p003_test_11-01,p003,p002,matched,0.9873,1770
+p003_test_14-01,p003,p003,matched,0.9718,1650
+p003_test_16-01,p003,p002,matched,0.9727,2140
+p003_test_18-01,p003,p002,matched,0.9884,2230
+p003_test_20-01,p003,p002,matched,0.9787,1520

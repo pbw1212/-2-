@@ -1,0 +1,21 @@
+{
+  "threshold": 0.67,
+  "items": 42,
+  "decided": 21,
+  "correct": 17,
+  "wrong_person": 0,
+  "false_accept": 0,
+  "rejected": 4,
+  "too_short": 13,
+  "accuracy": 0.8095,
+  "coverage": 0.5,
+  "same_mean": 0.7562,
+  "same_min": 0.3783,
+  "diff_mean": 0.1955,
+  "diff_max": 0.5405,
+  "eer": 0.048,
+  "eer_threshold": 0.3962,
+  "trials": 290,
+  "model": "eres2netv2",
+  "dev_threshold": 0.67
+}

@@ -1,0 +1,81 @@
+{
+  "heuristic": {
+    "cough": {
+      "precision": 0.45,
+      "recall": 0.54,
+      "f1": 0.4909,
+      "tp": 27,
+      "fp": 33,
+      "fn": 23,
+      "threshold": 0.45
+    },
+    "throat_clear": {
+      "precision": 0.3226,
+      "recall": 0.2,
+      "f1": 0.2469,
+      "tp": 10,
+      "fp": 21,
+      "fn": 40,
+      "threshold": 0.45
+    },
+    "accuracy": 0.5819,
+    "items": 232,
+    "mean_ms": 27.96,
+    "p90_ms": 78.69,
+    "tag": "heuristic"
+  },
+  "yamnet_fixed": {
+    "cough": {
+      "precision": 0.5054,
+      "recall": 0.94,
+      "f1": 0.6573,
+      "tp": 47,
+      "fp": 46,
+      "fn": 3,
+      "threshold": 0.5
+    },
+    "throat_clear": {
+      "precision": 0.3562,
+      "recall": 0.52,
+      "f1": 0.4228,
+      "tp": 26,
+      "fp": 47,
+      "fn": 24,
+      "threshold": 0.5
+    },
+    "accuracy": 0.7155,
+    "items": 232,
+    "mean_ms": 43.08,
+    "p90_ms": 80.65,
+    "tag": "yamnet_fixed"
+  },
+  "yamnet_calibrated": {
+    "cough": {
+      "precision": 0.7347,
+      "recall": 0.72,
+      "f1": 0.7273,
+      "tp": 36,
+      "fp": 13,
+      "fn": 14,
+      "threshold": 0.91
+    },
+    "throat_clear": {
+      "precision": 0.3596,
+      "recall": 0.64,
+      "f1": 0.4604,
+      "tp": 32,
+      "fp": 57,
+      "fn": 18,
+      "threshold": 0.33
+    },
+    "accuracy": 0.7716,
+    "items": 232,
+    "mean_ms": 43.08,
+    "p90_ms": 80.65,
+    "tag": "yamnet_calibrated",
+    "dev_thresholds": {
+      "cough": 0.91,
+      "throat_clear": 0.33
+    }
+  }
+}

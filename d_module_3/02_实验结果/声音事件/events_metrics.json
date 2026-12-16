@@ -1,0 +1,32 @@
+{
+  "model": "heuristic",
+  "threshold": 0.45,
+  "window_ms": 960,
+  "clips": {
+    "cough": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "throat_clear": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "timeline": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "duration_s": 26.78,
+    "false_alarms_per_min": 0.0,
+    "miss_rate": 0.0
+  },
+  "tolerance_ms": 500
+}

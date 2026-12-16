@@ -1,0 +1,44 @@
+{
+  "stage": 3,
+  "device": "desktop",
+  "repeat": 3,
+  "clips": 20,
+  "note": "已解码音频；不含采集、C 追问和 E 播放；每条语音为一次业务轮次。",
+  "environment": {
+    "python": "3.8.10",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+  },
+  "models": {
+    "speaker_selected": "campp",
+    "speaker_alternate": "eres2netv2",
+    "events": "yamnet"
+  },
+  "speaker_campp": {
+    "mean_ms": 61.73,
+    "p50_ms": 45.04,
+    "p90_ms": 113.61
+  },
+  "speaker_eres2netv2": {
+    "mean_ms": 417.47,
+    "p50_ms": 292.08,
+    "p90_ms": 781.14
+  },
+  "yamnet_events": {
+    "mean_ms": 15.57,
+    "p50_ms": 10.86,
+    "p90_ms": 31.71
+  },
+  "selected_chain": {
+    "branches": "speaker_campp + yamnet_events",
+    "mean_ms": 78.29,
+    "p50_ms": 56.26,
+    "p90_ms": 144.58
+  },
+  "model_size_mb": {
+    "campp": 26.97,
+    "eres2netv2": 68.13,
+    "yamnet": 3.94
+  }
+}
