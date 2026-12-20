@@ -1,7 +1,7 @@
 # 第三阶段 PPT 制作概要
 
-成品：`D模块第三阶段汇报.pptx`，6 页，16:9，含第 6 页内嵌演示视频。由
-`01_代码/tools/build_stage3_pptx.py` 生成、可重建。
+本文件记录第三阶段 6 页汇报 PPT 的制作口径。生成该 PPT 的脚本不随源代码包提供，
+汇报材料以 `04_汇报材料/` 下的静态 PPTX、稿件和图片为准。
 
 ## 页面结构
 
@@ -21,22 +21,14 @@
 - 图 4 事件片段对照、图 5 连续录音对照、图 6 混淆矩阵、图 8 背景语音：
   `stage3_events_summary.json`
 - 图 7 连续录音示例：`stage3_timeline_detections.json` 与测试标注
-- 全部由 `01_代码/tools/make_stage3_figures.py` 从结果文件重新生成。
+- 图表依据上述结果文件绘制，已作为静态图片随包提供。
 
 ## 视频
 
 - `05_演示/D模块第三阶段演示视频.mp4`：1280×720，约 92 秒，无配音/无第三方录音。
-- 第 6 页用 python-pptx 内嵌，点击可播放；封面为 `第三阶段视频封面.png`。
+- 第 6 页内嵌演示视频，点击可播放；封面为 `第三阶段视频封面.png`。
 - 视频脚本：`05_演示/第三阶段演示脚本.md`。
 
-## 重建命令
+## 说明
 
-```bash
-cd 01_代码
-python tools/make_stage3_figures.py
-python tools/make_stage3_video.py
-python tools/build_stage3_pptx.py
-```
-
-视频依赖 Pillow 与 imageio-ffmpeg。`build_stage3_pptx.py` 会在视频不存在时退化为
-文字占位，但仍建议按上面顺序重建。
+图表、视频和 PPT 的生成脚本不随源代码包发布；如需重建，请向 D 模块成员索取脚本。

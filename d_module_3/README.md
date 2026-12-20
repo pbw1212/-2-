@@ -34,7 +34,7 @@ python tools/benchmark_stage3.py --device desktop --repeat 3
 python tools/replay_c_consumer.py
 ```
 
-环境：Python 3.8+，需要 numpy、scipy、matplotlib；声纹 ONNX 另需 `onnxruntime`，
+环境：Python 3.8+，需要 numpy、scipy；声纹 ONNX 另需 `onnxruntime`，
 YAMNet tflite 另需 `tensorflow`。数据准备与完整命令见
 [数据与复跑说明](03_文档/数据与复跑说明.md)。
 
@@ -120,6 +120,9 @@ SeniorTalk 19 位 75–85 岁老人：5 位开发、10 位登记（每人 3 条�
 [数据与复跑说明](03_文档/数据与复跑说明.md) 下载生成，CAM++/ERes2NetV2 权重由两个
 `fetch_*.py` 脚本下载并校验 SHA256。`02_实验结果/第三阶段/` 保留了实际运行得到的
 JSON、CSV 和图。
+
+报告、图表、PPT 和演示视频的生成脚本不随源代码包提供；对应的静态文件保留在
+`04_汇报材料/` 与 `05_演示/`，不影响运行、测试和结果复跑。
 
 ## 尚未完成的硬件/环境项
 
