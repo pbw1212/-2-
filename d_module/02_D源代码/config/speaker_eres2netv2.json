@@ -1,0 +1,10 @@
+{
+  "model": "eres2netv2",
+  "eres2netv2_model": "models/eres2netv2.onnx",
+  "threshold": 0.67,
+  "min_voiced_ms": 1200,
+  "top_k": 2,
+  "max_templates": 3,
+  "templates_path": "config/speaker_templates_eres2netv2.json",
+  "note": "第三阶段对照：SeniorTalk 开发集校准阈值 0.67；测试 EER 0.048，保留为可选后端"
+}

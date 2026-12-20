@@ -1,0 +1,10 @@
+{
+  "model": "campp",
+  "campp_model": "models/campplus.onnx",
+  "threshold": 0.61,
+  "min_voiced_ms": 1200,
+  "top_k": 2,
+  "max_templates": 3,
+  "templates_path": "config/speaker_templates_campp.json",
+  "note": "第三阶段冻结：SeniorTalk 开发集校准阈值 0.61；测试 EER 0.0368，入选模型"
+}

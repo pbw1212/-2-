@@ -1,0 +1,43 @@
+{
+  "stage": 3,
+  "frozen_at": "2026-12-16",
+  "speaker": {
+    "selected_model": "campp",
+    "config": "config/speaker_campp.json",
+    "model_file": "models/campplus.onnx",
+    "model_source": "3D-Speaker / iic/speech_campplus_sv_zh-cn_16k-common",
+    "model_sha256": "e6af4d4c444f3dab01d991bb9b7d5af98eb979e329f6c8880a19d5553561ed25",
+    "threshold": 0.61,
+    "min_voiced_ms": 1200,
+    "max_templates": 3,
+    "enrollment": "每人 3 条登记语音取模板中心",
+    "alternate_model": "eres2netv2（config/speaker_eres2netv2.json，阈值 0.67）",
+    "alternate_reason_not_selected": "同口径下候选正确率 17/21 低于 CAM++ 的 18/21，测试 EER 0.048 高于 0.0368，桌面端单轮耗时约 6.7 倍，模型体积 68.13 MB 对 26.97 MB。"
+  },
+  "events": {
+    "selected_model": "yamnet",
+    "config": "config/sound_events_yamnet.json",
+    "model_file": "models/yamnet.tflite",
+    "model_sha256": "10c95ea3eb9a7bb4cb8bddf6feb023250381008177ac162ce169694d05c317de",
+    "thresholds": {
+      "cough": 0.65,
+      "throat_clear": 0.15
+    },
+    "window_ms": 960,
+    "hop_ms": 480,
+    "merge_gap_ms": 520,
+    "min_event_ms": 100,
+    "refine": true,
+    "selection_note": "咳嗽/清嗓阈值在开发集片段准确率不低于 0.65 的候选中选连续录音 F1 最高者；合并间隔与最短事件在开发集上没有稳定超过 0.01 F1 的提升，保留第二阶段 520/100 ms，测试集只评测一次。"
+  },
+  "fallback": {
+    "speaker": "too_short 或 below_threshold 交 C 重新询问/口头选档案，不自动猜档案",
+    "events": "事件归属和是否进入症状分支由 C 向患者确认；D 不记录本人/旁人归属",
+    "late_event": "迟到旁路结果按轮次丢弃并写入日志"
+  },
+  "data": {
+    "speaker": "SeniorTalk 19 人：5 开发、10 登记、4 未登记；42 条测试（30 已登记 + 12 未登记）",
+    "events_clip": "VocalSound dev 90 / test 232 + SeniorTalk 正常语音负样本",
+    "events_timeline": "真实片段拼接，dev 6 条 107.0 s / test 6 条 119.9 s，各 24 个目标事件"
+  }
+}

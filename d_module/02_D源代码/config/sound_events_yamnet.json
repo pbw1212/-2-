@@ -1,0 +1,16 @@
+{
+  "model": "yamnet",
+  "threshold": 0.65,
+  "thresholds": {
+    "cough": 0.65,
+    "throat_clear": 0.15
+  },
+  "window_ms": 960,
+  "hop_ms": 480,
+  "merge_gap_ms": 520,
+  "min_event_ms": 100,
+  "yamnet_model": "models/yamnet.tflite",
+  "cough_index": 42,
+  "throat_index": 43,
+  "note": "第三阶段冻结：咳嗽 0.65、清嗓 0.15（开发集联合片段与连续录音校准），窗口 960/480 ms，合并间隔 520 ms，最短事件 100 ms；按类别独立判定，类别索引 Cough=42、Throat clearing=43"
+}

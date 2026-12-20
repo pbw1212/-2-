@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""离线复诊登记助手 D 模块：多轮对话管理与本地登记。"""
+"""d_module/02_D源代码/dmodule：兼容入口，实际实现位于 d_module_3/01_代码/dmodule。"""
+from pathlib import Path
 
-__version__ = "1.0.0"
-__all__ = ["events", "config", "draft", "policy", "store", "nlu_sim", "replay",
-           "evaluation"]
+_TARGET = Path(__file__).resolve().parents[3] / 'd_module_3' / '01_代码' / 'dmodule'
+if str(_TARGET) not in __path__:
+    __path__.append(str(_TARGET))
