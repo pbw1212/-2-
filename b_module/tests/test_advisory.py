@@ -56,6 +56,13 @@ def test_negative_emotion_restates(config):
     assert "sad" in hint.reason
 
 
+def test_short_turn_ignores_emotion(config):
+    # 单个确认词（语音时长很短）上的情感分数不可靠，不据此重述
+    emotion = EmotionResult("angry", 1.0, "emotion2vec+base")
+    hint = decide(metrics(rate=4.0, chars=1, speech_ms=160.0), emotion, config=config)
+    assert hint.interaction_hint == "none"
+
+
 def test_label_without_score_never_restates(config):
     # 已拍板：只有 emotion2vec 给置信度；SenseVoice 的标签不触发"按情感重述"
     emotion = EmotionResult("sad", None, "SenseVoiceSmall")

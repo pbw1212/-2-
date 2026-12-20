@@ -38,3 +38,7 @@ e_module/outputs/service_runtime/
 e_module/outputs/phase2_verify/
 e_module/outputs/listening_pack/
 e_module/models/sherpa/
+
+# 本地整理：仓库内的临时/备份资料（不进 git）
+语音实践副产物文件/
+b_module/tools/_tmp_patch_v2.py

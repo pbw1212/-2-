@@ -30,9 +30,18 @@ def _load(path: str) -> dict:
 
 
 def version_of(model_id: str, registry: Optional[Path] = None) -> Optional[str]:
-    """返回形如 ``iic/SenseVoiceSmall@1a2b3c4d5e6f`` 的版本号。"""
+    """返回形如 ``iic/SenseVoiceSmall@1a2b3c4d5e6f`` 的版本号。
+
+    兼容三种写法：ModelScope ID（``iic/SenseVoiceSmall``）、路径（含
+    ``iic--SenseVoiceSmall/snapshots/master`` 之类的目录）、或单纯模型名。
+    """
     data = _load(str(registry or REGISTRY))
+    text = str(model_id)
+    tail = _normalize(text)
     for known, info in (data.get("models") or {}).items():
-        if _normalize(known) == _normalize(model_id) and info.get("available"):
+        if not info.get("available"):
+            continue
+        short = _normalize(known)
+        if tail == short or short in text:
             return info.get("version")
     return None

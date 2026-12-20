@@ -1,0 +1,24 @@
+{
+  "utt_id": "0016_000373",
+  "speaker": "0016",
+  "gold_emotion": "angry",
+  "esd_emotion": "Angry",
+  "audio": "b_module/.cache/datasets/ESD/extracted/Emotion Speech Dataset/0016/Angry/0016_000373.wav",
+  "results": {
+    "sensevoice": {
+      "label": "unknown",
+      "score": null,
+      "model": "SenseVoiceSmall"
+    },
+    "emotion2vec": {
+      "label": "angry",
+      "score": 1.0,
+      "model": "emotion2vec+base"
+    }
+  },
+  "why": "ESD 该条真值为 angry；SenseVoice 给出 unknown（无情感标记），按规则计为漏判",
+  "model_versions": {
+    "iic/SenseVoiceSmall": "iic/SenseVoiceSmall@833ca2dcfdf8",
+    "iic/emotion2vec_plus_base": "iic/emotion2vec_plus_base@60710b5aae1d"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "note": "自然短答示例：yes_no 代理样本（只有 1 条，合成音）",
+  "transcript": "对。",
+  "result": {
+    "schema_version": 1,
+    "event": "PARALINGUISTIC_RESULT",
+    "session_id": "demo-short",
+    "turn_id": 1,
+    "emitted_mono_ms": 31261238,
+    "payload": {
+      "status": "ok",
+      "speech_ms": 160.0,
+      "speech_rate_chars_per_s": 6.25,
+      "emotion": {
+        "label": "angry",
+        "score": 1.0,
+        "model": "emotion2vec+base"
+      },
+      "interaction_hint": "none",
+      "detail": {
+        "backend": "energy",
+        "transcript_source": "human",
+        "segments": [
+          {
+            "start_ms": 0.0,
+            "end_ms": 160.0
+          }
+        ],
+        "pause_ms_total": 0.0,
+        "char_count": 1,
+        "emotion_model": "emotion2vec+base",
+        "emotion_model_version": "iic/emotion2vec_plus_base@60710b5aae1d",
+        "emotion_raw": {
+          "labels": [
+            "生气/angry",
+            "厌恶/disgusted",
+            "恐惧/fearful",
+            "开心/happy",
+            "中立/neutral",
+            "其他/other",
+            "难过/sad",
+            "吃惊/surprised",
+            "<unk>"
+          ],
+          "scores": [
+            0.9999735355377197,
+            1.1529765288287308e-05,
+            8.626246312815056e-07,
+            2.2549475033883937e-06,
+            9.690674232842866e-06,
+            2.3820271621843858e-07,
+            8.129167667902948e-07,
+            9.939653864421416e-07,
+            1.215470035731414e-07
+          ],
+          "mapped": {
+            "happy": 0.0,
+            "sad": 0.0,
+            "angry": 1.0,
+            "neutral": 0.0,
+            "unknown": 0.0
+          }
+        },
+        "interaction_reason": "未触发拆问或重述"
+      }
+    }
+  }
+}

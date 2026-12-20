@@ -335,7 +335,7 @@ b_module/
 ├── results/annotation/  每条样本的能量曲线 PNG
 ├── results/metrics.md / metrics.json / scan_details.csv / figure_tradeoff.png / coda_profile.png
 ├── results/traces/      演示用的组协议 trace（E 的 latency_analyzer 可直接读）
-├── tools/               汇报配图（make_figures）+ 模型冒烟（smoke_models）
+├── tools/               数据准备、回放、版本/矩阵、板端测时等
 ├── paralinguistic/      第二、三阶段：旁路接口、无头 PCM 读取（后续加 flow / emotion / advisory）
 ├── requirements-stage23.txt  阶段二三独立环境的依赖清单（CPU 版 torch）
 ├── results/listen/      人工听审台 index.html + 听审表.md
@@ -485,8 +485,9 @@ b_module\.venv\Scripts\python.exe -m b_module.c_sim demo --case dev_01
 三点解读：
 
 1. **仅语流就把 4 条该拆的全拆了，且没有多拆**（23 条非停顿用例 0 误拆）；
-2. **语流+情感这批数据上和仅语流完全一样**——29 条合成样本情感全是中性，
-   第三档要等负向情感样本（ESD 或真实录音）才能显出差；
+2. **语流+情感在三档里多触发了 2 条重述**（test_14 判 angry 0.85、test_17 判 angry 0.94）；
+   29 条合成样本里 emotion2vec 判 neutral 24 / happy 2 / angry 3，短答 smoke_short 的
+   angry 1.0 因语音只有 160 ms 被 300 ms 门槛挡掉；
 3. 拆问的代价是**多 4 轮**（33 vs 29），换来的是每句只问一个信息点。
 
 ### 情感模型对照（T11）
@@ -542,6 +543,17 @@ b_module\.venv\Scripts\python.exe -m b_module.tools.data_matrix      # 数据集
   带进每一条结果（形如 `iic/SenseVoiceSmall@833ca2dcfdf8`）。
 - 数据矩阵从各对照的 JSON 读数字，不手填；未跑的单元格标「待跑」并写明等什么。
 
+### 交付材料与板端（T17）
+
+- `report/阶段二三交付说明.md`：复跑命令、输入清单、字段定义、四类样例、失败案例、板端与总装联调命令。
+- `config/paralinguistic.board.json`：总装用配置（情感模型字段指向**本地目录**；否则
+  `integration/side_channels.py` 会按"权重不在本地"把情感降级为 none）。
+- `tools/board_bench.py`：板端每轮耗时 P50/P90（`--wavs … --emotion … --deadline-ms 450`）。
+- `results/stage2/unknown_emotion_example.json`：情感未知样例（ESD 0016_000373，SenseVoice 判 unknown）。
+- `results/stage2/short_answer_example.json`：自然短答样例（160 ms 的“对”；情感被误判 angry，已加 300 ms 门槛）。
+- 最终汇报 PPT：`report/最终汇报B模块12.17.pptx`（4 页：标题 / 项目中位置（左判停、右语流情感两张架构图）/ 全阶段任务概览 / 全阶段测试效果）。
+- 边写边记：总装 `--side-wait-ms` 默认 150 ms，只够仅语流；带 emotion2vec 时请调到 450 ms 以上。
+
 ### 已定事项与开放问题
 
 1. **情感置信度只由 emotion2vec 提供（已定）**：SenseVoice 无分数，只作标签对照。
@@ -554,3 +566,10 @@ b_module\.venv\Scripts\python.exe -m b_module.tools.data_matrix      # 数据集
    - 第二阶段只需 A 的**实录文件**（wav/pcm + 时间轴 + 可用转写），不需要与 A 联机跑；
    - 拆问验证用 **C 的模拟接收端**即可（原文："用 C 的模拟接收端或实际接口"）；
    - 只有第三阶段选定配置后，才需要 "和 C、E 复测一条短链路"。
+
+
+
+
+
+
+

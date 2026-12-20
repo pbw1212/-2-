@@ -98,7 +98,9 @@ def decide(payload: Mapping[str, Any], config: str, thresholds: Mapping[str, Any
         label = emotion.get("label")
         score = emotion.get("score")
         floor = float(thresholds.get("emotion_min_score", 0.6))
-        if (label in set(thresholds.get("restate_emotions", ("sad", "angry")))
+        min_speech = float(thresholds.get("emotion_min_speech_ms", 300.0))
+        speech_ms = float(payload.get("speech_ms") or 0.0)
+        if (speech_ms >= min_speech and label in set(thresholds.get("restate_emotions", ("sad", "angry")))
                 and score is not None and float(score) >= floor):
             return Decision("restate", QUESTIONS["restate"], True,
                             f"情感 {label} 置信 {float(score):.2f} ≥ {floor:.2f}")

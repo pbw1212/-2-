@@ -58,13 +58,18 @@ def decide(
     if emotion is not None:
         labels = set(cfg.get("restate_emotions", ("sad", "angry")))
         floor = float(cfg.get("emotion_min_score", 0.6))
+        # 太短的轮次（如单个确认词）情感分数不可靠（TTS 的 "对" 被判成 angry 1.0），
+        # 只对有足够语音时长的轮次使用情感线索。
+        min_speech = float(cfg.get("emotion_min_speech_ms", 300.0))
         # 已拍板：情感置信度只由 emotion2vec 提供。SenseVoice 没有分数（score=None），
         # 只作标签对照，不参与"按情感重述"，避免拿无置信度的标签触发策略。
         score = emotion.score
-        if emotion.label in labels and score is not None and score >= floor:
+        if (metrics.speech_ms >= min_speech and emotion.label in labels
+                and score is not None and score >= floor):
             return Hint(
                 "restate",
                 f"情感 {emotion.label} 置信 {score:.2f} ≥ {floor:.2f}",
             )
 
     return Hint("none", "未触发拆问或重述")
+

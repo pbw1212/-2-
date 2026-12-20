@@ -12,8 +12,8 @@ def thresholds():
     return paths.load_paralinguistic_config()["advisory"]
 
 
-def payload(*, pause=None, rate=None, chars=None, emotion=None) -> dict:
-    data = {"status": "ok", "detail": {"char_count": chars}}
+def payload(*, pause=None, rate=None, chars=None, emotion=None, speech_ms=4000.0) -> dict:
+    data = {"status": "ok", "speech_ms": speech_ms, "detail": {"char_count": chars}}
     if pause is not None:
         data["pause_ms_max"] = pause
     if rate is not None:
@@ -57,6 +57,12 @@ def test_flow_emotion_uses_scored_emotion(thresholds):
     sad = {"label": "sad", "score": 0.9}
     assert c_sim.decide(payload(emotion=sad), "flow_only", thresholds).action == "combined"
     assert c_sim.decide(payload(emotion=sad), "flow_emotion", thresholds).action == "restate"
+
+
+def test_flow_emotion_ignores_very_short_turns(thresholds):
+    angry = {"label": "angry", "score": 1.0}
+    short = c_sim.decide(payload(emotion=angry, speech_ms=160.0), "flow_emotion", thresholds)
+    assert short.action == "combined"
 
 
 def test_flow_emotion_ignores_unscored_label(thresholds):
@@ -141,3 +147,4 @@ def test_outcome_dict_shape(thresholds):
     assert row["did_split"] is True
     assert row["info_points_total"] == 3
     assert row["question"] == c_sim.QUESTIONS["split_first"].text
+

@@ -1078,8 +1078,8 @@
         "splits_missed": 0,
         "turns": 33,
         "extra_turns": 4,
-        "info_points": 81,
-        "info_points_per_question": 2.79
+        "info_points": 83,
+        "info_points_per_question": 2.86
       },
       "cases": [
         {
@@ -1580,14 +1580,16 @@
           "needs_split": false,
           "did_split": false,
           "turns": 1,
-          "info_points_total": 1,
-          "action": "restate",
-          "question": "请慢慢说：您主要想复诊哪个科室？",
+          "info_points_total": 3,
+          "action": "combined",
+          "question": "请问要复诊的科室、日期和时段？",
           "info_points": [
-            "科室"
+            "科室",
+            "日期",
+            "时段"
           ],
-          "used_clue": true,
-          "reason": "情感 angry 置信 1.00 ≥ 0.60",
+          "used_clue": false,
+          "reason": "未触发拆问或重述",
           "second_turn": null
         }
       ]
@@ -1602,6 +1604,7 @@
       "angry"
     ],
     "emotion_min_score": 0.6,
+    "emotion_min_speech_ms": 300.0,
     "comment": "长停顿优先触发拆问；语速过慢（至少 4 个字才判）或高置信负向情感触发重述；都不满足给 none。"
   },
   "meta": {

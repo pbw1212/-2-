@@ -1,4 +1,4 @@
-{
+﻿{
   "schema_version": 1,
   "comment": "B 模块第二、三阶段（语流 + 情感）的参数。阈值都在开发样本上调，改这里即可，不改代码。",
 
@@ -27,6 +27,7 @@
     "rate_min_chars": 4,
     "restate_emotions": ["sad", "angry"],
     "emotion_min_score": 0.6,
+    "emotion_min_speech_ms": 300.0,
     "comment": "长停顿优先触发拆问；语速过慢（至少 4 个字才判）或高置信负向情感触发重述；都不满足给 none。"
   },
 
@@ -37,3 +38,4 @@
     "emotion2vec_model": "iic/emotion2vec_plus_base"
   }
 }
+

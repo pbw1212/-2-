@@ -9,10 +9,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any, Dict, Mapping, Tuple
 
 import numpy as np
 
+from .. import paths
 from .labels import EmotionResult, aggregate_emotion2vec, map_sensevoice
 
 SAMPLE_RATE_HZ = 16_000
@@ -21,12 +23,25 @@ BACKENDS = ("sensevoice", "emotion2vec")
 _MODELS: Dict[Tuple[str, str], Any] = {}
 
 
+def resolve_model_path(value: str) -> str:
+    """模型字段既可以是 ModelScope ID，也可以是本地目录。
+
+    总装（``integration/side_channels.py``）要求本地目录；本地回放时也可能用相对仓库
+    根的路径。这里把"相对仓库根且真实存在的目录"解析成绝对路径，其余原样返回。
+    """
+    path = Path(value)
+    if not path.is_absolute():
+        candidate = paths.REPO_ROOT / path
+        if candidate.is_dir():
+            return str(candidate)
+    return value
+
+
 def _resolve(config: Mapping, backend: str) -> Tuple[str, str]:
     cfg = config["emotion"]
     hub = str(cfg.get("hub", "ms"))
-    if backend == "sensevoice":
-        return str(cfg["sensevoice_model"]), hub
-    return str(cfg["emotion2vec_model"]), hub
+    key = "sensevoice_model" if backend == "sensevoice" else "emotion2vec_model"
+    return resolve_model_path(str(cfg[key])), hub
 
 
 def _model(model_id: str, hub: str) -> Any:
