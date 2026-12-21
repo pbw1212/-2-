@@ -53,8 +53,13 @@ class LocalServiceModel(LocalModelClient):
         return None
 
 
-def add_service_options(parser):
+def add_service_options(parser, *, supports_continuous=False):
+    # Older A/E coordinators address one summary by session_id. Only opt in
+    # when the caller can follow multiple independent task IDs per session.
+    parser.set_defaults(supports_continuous=supports_continuous)
     parser.add_argument("--legacy-entry", action="store_true", help="use the previous stage-three entry")
+    parser.add_argument("--classic-menu", action="store_true", help="use the original single-task menu")
+    parser.add_argument("--medications", help="local simulated medication records JSON (continuous menu only)")
     parser.add_argument("--service-model-port", type=int, help="local llama-server port for service and FAQ choices")
     parser.add_argument("--service-model-timeout", type=float, default=2.0)
     parser.add_argument("--triage-rules", type=str, help="optional JSON rules for simulated department suggestions")
@@ -62,6 +67,9 @@ def add_service_options(parser):
 
 def service_options(args, observer):
     enabled = args.phase3 and not args.legacy_entry
+    continuous = enabled and args.supports_continuous and not args.classic_menu
+    if (args.classic_menu and not enabled) or (args.medications and not continuous):
+        raise ValueError("请检查 --phase3、--classic-menu 和 --medications 的组合")
     if not enabled and (args.service_model_port is not None or args.triage_rules):
         raise ValueError("统一服务模型与导诊规则需要启用第三阶段统一入口")
     port = args.service_model_port
@@ -69,6 +77,8 @@ def service_options(args, observer):
         port = args.intent_model_port if args.intent_model_port is not None else args.model_port
     return {
         "unified_services": enabled,
+        "continuous": continuous,
+        "medication_path": args.medications,
         "service_model": LocalServiceModel(port, timeout=args.service_model_timeout) if port is not None else None,
         "triage_rules_path": args.triage_rules,
         "service_observer": observer,

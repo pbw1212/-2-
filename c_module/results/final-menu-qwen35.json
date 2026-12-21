@@ -1,0 +1,388 @@
+{
+  "summary": {
+    "total": 40,
+    "by_route": {
+      "care": 8,
+      "followup": 8,
+      "faq": 8,
+      "medication": 8,
+      "clarify": 8
+    },
+    "fallback": 1,
+    "invalid": 0,
+    "correct": {
+      "rules": 40,
+      "model": 10,
+      "combined": 40
+    }
+  },
+  "rows": [
+    {
+      "text": "挂号登记",
+      "route": "care",
+      "rules": "care",
+      "fallback": false,
+      "elapsed_ms": 794.86,
+      "model": "clarify",
+      "combined": "care"
+    },
+    {
+      "text": "我想约个号",
+      "route": "care",
+      "rules": "care",
+      "fallback": false,
+      "elapsed_ms": 845.38,
+      "model": "clarify",
+      "combined": "care"
+    },
+    {
+      "text": "帮我挂一下骨科",
+      "route": "care",
+      "rules": "care",
+      "fallback": false,
+      "elapsed_ms": 747.82,
+      "model": "care",
+      "combined": "care"
+    },
+    {
+      "text": "我不知道挂哪个科室",
+      "route": "care",
+      "rules": "care",
+      "fallback": false,
+      "elapsed_ms": 824.55,
+      "model": "clarify",
+      "combined": "care"
+    },
+    {
+      "text": "我的头有点痛",
+      "route": "care",
+      "rules": "care",
+      "fallback": false,
+      "elapsed_ms": 803.83,
+      "model": "clarify",
+      "combined": "care"
+    },
+    {
+      "text": "我想排个明天上午的号",
+      "route": "care",
+      "rules": "care",
+      "fallback": false,
+      "elapsed_ms": 849.37,
+      "model": "clarify",
+      "combined": "care"
+    },
+    {
+      "text": "我想先让你记一下哪里不舒服",
+      "route": "care",
+      "rules": "care",
+      "fallback": false,
+      "elapsed_ms": 725.44,
+      "model": "care",
+      "combined": "care"
+    },
+    {
+      "text": "麻烦给我弄个眼科的号",
+      "route": "care",
+      "rules": "care",
+      "fallback": false,
+      "elapsed_ms": 773.29,
+      "model": "care",
+      "combined": "care"
+    },
+    {
+      "text": "复诊",
+      "route": "followup",
+      "rules": "followup",
+      "fallback": false,
+      "elapsed_ms": 752.15,
+      "model": "care",
+      "combined": "followup"
+    },
+    {
+      "text": "我来复查",
+      "route": "followup",
+      "rules": "followup",
+      "fallback": false,
+      "elapsed_ms": 728.33,
+      "model": "care",
+      "combined": "followup"
+    },
+    {
+      "text": "我想再找上次那个医生看看",
+      "route": "followup",
+      "rules": "followup",
+      "fallback": false,
+      "elapsed_ms": 761.55,
+      "model": "care",
+      "combined": "followup"
+    },
+    {
+      "text": "医生叫我今天过来复查",
+      "route": "followup",
+      "rules": "followup",
+      "fallback": false,
+      "elapsed_ms": 751.64,
+      "model": "care",
+      "combined": "followup"
+    },
+    {
+      "text": "继续上次复诊",
+      "route": "followup",
+      "rules": "followup",
+      "fallback": false,
+      "elapsed_ms": 782.67,
+      "model": "care",
+      "combined": "followup"
+    },
+    {
+      "text": "我上回看病的事儿还得接着办",
+      "route": "followup",
+      "rules": "followup",
+      "fallback": false,
+      "elapsed_ms": 759.7,
+      "model": "care",
+      "combined": "followup"
+    },
+    {
+      "text": "我来找之前给我看过的那位大夫",
+      "route": "followup",
+      "rules": "followup",
+      "fallback": false,
+      "elapsed_ms": 755.51,
+      "model": "care",
+      "combined": "followup"
+    },
+    {
+      "text": "我想接着上回的情况说",
+      "route": "followup",
+      "rules": "followup",
+      "fallback": false,
+      "elapsed_ms": 749.96,
+      "model": "care",
+      "combined": "followup"
+    },
+    {
+      "text": "流程咨询",
+      "route": "faq",
+      "rules": "faq",
+      "fallback": false,
+      "elapsed_ms": 814.21,
+      "model": "care",
+      "combined": "faq"
+    },
+    {
+      "text": "复诊去哪儿签到",
+      "route": "faq",
+      "rules": "faq",
+      "fallback": false,
+      "elapsed_ms": 763.92,
+      "model": "care",
+      "combined": "faq"
+    },
+    {
+      "text": "我闺女能跟我进去不",
+      "route": "faq",
+      "rules": "faq",
+      "fallback": false,
+      "elapsed_ms": 744.04,
+      "model": "care",
+      "combined": "faq"
+    },
+    {
+      "text": "我明儿过去得拿点啥呀",
+      "route": "faq",
+      "rules": "faq",
+      "fallback": false,
+      "elapsed_ms": 832.08,
+      "model": "clarify",
+      "combined": "faq"
+    },
+    {
+      "text": "我这个老年机弄不了那个码",
+      "route": "faq",
+      "rules": "faq",
+      "fallback": false,
+      "elapsed_ms": 741.17,
+      "model": "care",
+      "combined": "faq"
+    },
+    {
+      "text": "钱上哪交啊",
+      "route": "faq",
+      "rules": "faq",
+      "fallback": false,
+      "elapsed_ms": 807.47,
+      "model": "clarify",
+      "combined": "faq"
+    },
+    {
+      "text": "门诊楼里交钱是在哪一层",
+      "route": "faq",
+      "rules": "faq",
+      "fallback": false,
+      "elapsed_ms": 791.65,
+      "model": "clarify",
+      "combined": "faq"
+    },
+    {
+      "text": "想打听一下拿报告的地方",
+      "route": "faq",
+      "rules": "faq",
+      "fallback": false,
+      "elapsed_ms": 812.63,
+      "model": "clarify",
+      "combined": "faq"
+    },
+    {
+      "text": "用药查询",
+      "route": "medication",
+      "rules": "medication",
+      "fallback": false,
+      "elapsed_ms": 751.21,
+      "model": "clarify",
+      "combined": "medication"
+    },
+    {
+      "text": "我上次吃过什么药",
+      "route": "medication",
+      "rules": "medication",
+      "fallback": false,
+      "elapsed_ms": 755.88,
+      "model": "clarify",
+      "combined": "medication"
+    },
+    {
+      "text": "帮我查查原来的药单",
+      "route": "medication",
+      "rules": "medication",
+      "fallback": false,
+      "elapsed_ms": 800.31,
+      "model": "care",
+      "combined": "medication"
+    },
+    {
+      "text": "我以前开的药叫什么",
+      "route": "medication",
+      "rules": "medication",
+      "fallback": false,
+      "elapsed_ms": 792.44,
+      "model": "clarify",
+      "combined": "medication"
+    },
+    {
+      "text": "药物咨询",
+      "route": "medication",
+      "rules": "medication",
+      "fallback": false,
+      "elapsed_ms": 743.49,
+      "model": "care",
+      "combined": "medication"
+    },
+    {
+      "text": "查用药记录",
+      "route": "medication",
+      "rules": "medication",
+      "fallback": false,
+      "elapsed_ms": 764.77,
+      "model": "clarify",
+      "combined": "medication"
+    },
+    {
+      "text": "那张写着我吃过的药的单子能读一下不",
+      "route": "medication",
+      "rules": "medication",
+      "fallback": false,
+      "elapsed_ms": 778.63,
+      "model": "care",
+      "combined": "medication"
+    },
+    {
+      "text": "帮我念念上回大夫开的药名",
+      "route": "medication",
+      "rules": "medication",
+      "fallback": false,
+      "elapsed_ms": 746.21,
+      "model": "care",
+      "combined": "medication"
+    },
+    {
+      "text": "我是来看病的",
+      "route": "clarify",
+      "rules": "clarify",
+      "fallback": true,
+      "elapsed_ms": 752.1,
+      "model": "care",
+      "combined": "clarify"
+    },
+    {
+      "text": "明天天气怎么样",
+      "route": "clarify",
+      "rules": "clarify",
+      "fallback": false,
+      "elapsed_ms": 811.78,
+      "model": "clarify",
+      "combined": "clarify"
+    },
+    {
+      "text": "你好",
+      "route": "clarify",
+      "rules": "clarify",
+      "fallback": false,
+      "elapsed_ms": 791.35,
+      "model": "clarify",
+      "combined": "clarify"
+    },
+    {
+      "text": "帮我办一下",
+      "route": "clarify",
+      "rules": "clarify",
+      "fallback": false,
+      "elapsed_ms": 749.61,
+      "model": "clarify",
+      "combined": "clarify"
+    },
+    {
+      "text": "不知道",
+      "route": "clarify",
+      "rules": "clarify",
+      "fallback": false,
+      "elapsed_ms": 768.57,
+      "model": "clarify",
+      "combined": "clarify"
+    },
+    {
+      "text": "我想订火车票",
+      "route": "clarify",
+      "rules": "clarify",
+      "fallback": false,
+      "elapsed_ms": 806.09,
+      "model": "clarify",
+      "combined": "clarify"
+    },
+    {
+      "text": "今天天挺好",
+      "route": "clarify",
+      "rules": "clarify",
+      "fallback": false,
+      "elapsed_ms": 762.55,
+      "model": "clarify",
+      "combined": "clarify"
+    },
+    {
+      "text": "没想好",
+      "route": "clarify",
+      "rules": "clarify",
+      "fallback": false,
+      "elapsed_ms": 772.96,
+      "model": "clarify",
+      "combined": "clarify"
+    }
+  ],
+  "run": {
+    "model": "qwen35",
+    "weights_sha256": "57d1997790d1744fba5b40a7317df71ea5e2acee28c47e78f0cce39c0703f8cf",
+    "server": "llama.cpp b12774, CPU, 4 threads, context 2048, reasoning off",
+    "data": "c_module/data/service_eval.json",
+    "scope": "development regression, Windows, December 2026"
+  }
+}

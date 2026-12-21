@@ -1,0 +1,146 @@
+{
+  "basic": {
+    "input": "wav_replay",
+    "asr": "x-asr-160ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05",
+    "tts": "mock",
+    "playback": "MockAudioPlayer",
+    "closed": true,
+    "wakes": 1,
+    "gates": 15,
+    "finals": 15,
+    "one_gate_per_final": true,
+    "issues": [],
+    "actions": [
+      "service_menu",
+      "ask_intake",
+      "ask_slot",
+      "ask_slot",
+      "ask_slot",
+      "faq_resume_ask",
+      "ask_slot",
+      "restate_confirm",
+      "ask_handoff",
+      "ask_department",
+      "ask_doctor",
+      "ask_date",
+      "restate_confirm",
+      "saved",
+      "faq_answer",
+      "goodbye"
+    ],
+    "side_channels": {
+      "B": {
+        "status": {
+          "ready": 15
+        },
+        "max_wait_ms": 10.1
+      },
+      "D": {
+        "status": {
+          "ready": 15
+        },
+        "max_wait_ms": 10.1
+      }
+    },
+    "handoff_status": [
+      "not_shared",
+      "not_shared"
+    ],
+    "backends": [
+      {
+        "type": "side_channel_config",
+        "consumer": "B",
+        "flow": "energy",
+        "emotion": "none"
+      },
+      {
+        "type": "side_channel_config",
+        "consumer": "D",
+        "speaker": "spectral",
+        "enrolled": 0,
+        "acoustic": "heuristic",
+        "unavailable": {}
+      }
+    ],
+    "checks": {
+      "turns": true,
+      "side_channels": true,
+      "intake": true,
+      "faq": true,
+      "authorization": true,
+      "booking": true
+    }
+  },
+  "enhanced": {
+    "input": "wav_replay",
+    "asr": "x-asr-160ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05",
+    "tts": "mock",
+    "playback": "MockAudioPlayer",
+    "closed": true,
+    "wakes": 1,
+    "gates": 15,
+    "finals": 15,
+    "one_gate_per_final": true,
+    "issues": [],
+    "actions": [
+      "service_menu",
+      "ask_intake",
+      "ask_slot",
+      "ask_slot",
+      "ask_slot",
+      "faq_resume_ask",
+      "ask_slot",
+      "restate_confirm",
+      "ask_handoff",
+      "ask_department",
+      "ask_doctor",
+      "ask_date",
+      "restate_confirm",
+      "saved",
+      "faq_answer",
+      "goodbye"
+    ],
+    "side_channels": {
+      "B": {
+        "status": {
+          "ready": 15
+        },
+        "max_wait_ms": 10.2
+      },
+      "D": {
+        "status": {
+          "ready": 15
+        },
+        "max_wait_ms": 10.2
+      }
+    },
+    "handoff_status": [
+      "not_shared",
+      "not_shared"
+    ],
+    "backends": [
+      {
+        "type": "side_channel_config",
+        "consumer": "B",
+        "flow": "energy",
+        "emotion": "none"
+      },
+      {
+        "type": "side_channel_config",
+        "consumer": "D",
+        "speaker": "campp",
+        "enrolled": 0,
+        "acoustic": "yamnet",
+        "unavailable": {}
+      }
+    ],
+    "checks": {
+      "turns": true,
+      "side_channels": true,
+      "intake": true,
+      "faq": true,
+      "authorization": true,
+      "booking": true
+    }
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.9",
+  "dataset": "c_module/data/previsit_eval.json",
+  "data_source": "synthetic diagnostic cases",
+  "model_timing": "after one unmeasured probe; no model load or process RSS measurement",
+  "runs": {
+    "rules": {
+      "samples": 18,
+      "status_counts": {
+        "ok": 18
+      },
+      "exact_samples": 18,
+      "correct_fields": 21,
+      "expected_fields": 21,
+      "extra_fields": 0,
+      "rejected_fields": 0,
+      "valid_format_samples": 18,
+      "timeout_samples": 0,
+      "first_measured_ms": 0.824099999590544,
+      "p50_ms": 0.012450000212993473,
+      "p90_ms": 0.16010000035748817,
+      "rows": [
+        {
+          "id": "opening_cough",
+          "expected": {
+            "chief_complaint": [
+              "咳嗽",
+              "reported"
+            ],
+            "duration": [
+              "四天",
+              "reported"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.824099999590544,
+          "predicted": {
+            "chief_complaint": [
+              "咳嗽",
+              "reported"
+            ],
+            "duration": [
+              "四天",
+              "reported"
+            ]
+          }
+        },
+        {
+          "id": "duration_short",
+          "expected": {
+            "duration": [
+              "五天",
+              "reported"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.01650000012887176,
+          "predicted": {
+            "duration": [
+              "五天",
+              "reported"
+            ]
+          }
+        },
+        {
+          "id": "duration_revision",
+          "expected": {
+            "duration": [
+              "三个星期",
+              "reported"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.013199998647905886,
+          "predicted": {
+            "duration": [
+              "三个星期",
+              "reported"
+            ]
+          }
+        },
+        {
+          "id": "symptom_negated",
+          "expected": {
+            "chief_complaint": [
+              "咳嗽",
+              "reported"
+            ],
+            "associated_symptoms": [
+              "发烧",
+              "denied"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.16010000035748817,
+          "predicted": {
+            "chief_complaint": [
+              "咳嗽",
+              "reported"
+            ],
+            "associated_symptoms": [
+              "发烧",
+              "denied"
+            ]
+          }
+        },
+        {
+          "id": "only_negated",
+          "expected": {
+            "associated_symptoms": [
+              "发热",
+              "denied"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.015300000086426735,
+          "predicted": {
+            "associated_symptoms": [
+              "发热",
+              "denied"
+            ]
+          }
+        },
+        {
+          "id": "drug_named",
+          "expected": {
+            "current_medication": [
+              "阿司匹林",
+              "reported"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.10830000064743217,
+          "predicted": {
+            "current_medication": [
+              "阿司匹林",
+              "reported"
+            ]
+          }
+        },
+        {
+          "id": "drug_negated",
+          "expected": {
+            "current_medication": [
+              "没吃药",
+              "denied"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.011800000720540993,
+          "predicted": {
+            "current_medication": [
+              "没吃药",
+              "denied"
+            ]
+          }
+        },
+        {
+          "id": "drug_uncertain",
+          "expected": {
+            "current_medication": [
+              null,
+              "unknown"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.0029000002541579306,
+          "predicted": {
+            "current_medication": [
+              null,
+              "unknown"
+            ]
+          }
+        },
+        {
+          "id": "drug_skip",
+          "expected": {
+            "current_medication": [
+              null,
+              "skipped"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.00270000055024866,
+          "predicted": {
+            "current_medication": [
+              null,
+              "skipped"
+            ]
+          }
+        },
+        {
+          "id": "drug_change",
+          "expected": {
+            "current_medication": [
+              "氨氯地平",
+              "reported"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.0106999996205559,
+          "predicted": {
+            "current_medication": [
+              "氨氯地平",
+              "reported"
+            ]
+          }
+        },
+        {
+          "id": "unrelated_food",
+          "expected": {},
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.008500001058564521,
+          "predicted": {}
+        },
+        {
+          "id": "explicit_site",
+          "expected": {
+            "body_site": [
+              "左肩",
+              "reported"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.011199999789823778,
+          "predicted": {
+            "body_site": [
+              "左肩",
+              "reported"
+            ]
+          }
+        },
+        {
+          "id": "explicit_onset",
+          "expected": {
+            "onset": [
+              "上周一",
+              "reported"
+            ],
+            "chief_complaint": [
+              "头晕",
+              "reported"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.020200001017656177,
+          "predicted": {
+            "onset": [
+              "上周一",
+              "reported"
+            ],
+            "chief_complaint": [
+              "头晕",
+              "reported"
+            ]
+          }
+        },
+        {
+          "id": "associated",
+          "expected": {
+            "chief_complaint": [
+              "头疼",
+              "reported"
+            ],
+            "associated_symptoms": [
+              "心慌",
+              "reported"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.02029999996011611,
+          "predicted": {
+            "chief_complaint": [
+              "头疼",
+              "reported"
+            ],
+            "associated_symptoms": [
+              "心慌",
+              "reported"
+            ]
+          }
+        },
+        {
+          "id": "very_colloquial",
+          "expected": {
+            "chief_complaint": [
+              "晕乎乎",
+              "reported"
+            ],
+            "triggers": [
+              "一撅起来",
+              "reported"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.013099999705445953,
+          "predicted": {
+            "chief_complaint": [
+              "晕乎乎",
+              "reported"
+            ],
+            "triggers": [
+              "一撅起来",
+              "reported"
+            ]
+          }
+        },
+        {
+          "id": "unclear_duration",
+          "expected": {
+            "duration": [
+              null,
+              "unknown"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.0031999989005271345,
+          "predicted": {
+            "duration": [
+              null,
+              "unknown"
+            ]
+          }
+        },
+        {
+          "id": "associated_negative",
+          "expected": {
+            "associated_symptoms": [
+              "其他没有",
+              "denied"
+            ]
+          },
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.009299999874201603,
+          "predicted": {
+            "associated_symptoms": [
+              "其他没有",
+              "denied"
+            ]
+          }
+        },
+        {
+          "id": "deadline_unrelated",
+          "expected": {},
+          "status": "ok",
+          "rejected_fields": 0,
+          "elapsed_ms": 0.0075000007200287655,
+          "predicted": {}
+        }
+      ]
+    }
+  }
+}

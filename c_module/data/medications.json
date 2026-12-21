@@ -1,0 +1,6 @@
+[
+  {"profile_id":"p001","record_date":"2026-11-05","medication_name":"布洛芬","department":"rehab","doctor":"d_rehab_zhang","source":"mock_prescription"},
+  {"profile_id":"p002","record_date":"2026-11-07","medication_name":"阿司匹林","department":"ortho","doctor":"d_ortho_wang","source":"mock_prescription"},
+  {"profile_id":"p003","record_date":"2026-11-12","medication_name":"氨氯地平","department":"cardio","doctor":"d_cardio_chen","source":"mock_prescription"},
+  {"profile_id":"p004","record_date":"2026-11-15","medication_name":"二甲双胍","department":"rehab","doctor":"d_rehab_li","source":"mock_prescription"}
+]

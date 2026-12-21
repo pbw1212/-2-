@@ -1,21 +1,84 @@
-# C 模块 · 离线问答与多轮预问诊
+# C 模块 · 连续就医对话与离线问答
+
+**写报告先看 [实验结果与复现索引](REPORT.md)**。其中区分阶段结果、最终复测和未验证范围。所有就医数据、排班和处方均为课程模拟数据。
 
 ## 第三阶段
+
+### 先在电脑上体验
+
+从全组仓库根目录启动，使用 Python 3.11 或更新版本。以下命令使用模拟播放回执、固定参考日和临时内存库。每条路径请重新启动。需要保留档案、偏好、预约和已确认摘要时，在 chat 前加 `--db integration/runtime/clinic-demo.sqlite`。已有数据可能改变后续提示。
+
+```powershell
+python -B -m c_module.phase2 --phase3 --reference-date 2026-12-13 chat
+```
+
+按行输入，试试以下三条路径。每说一句先等助手回答。菜单支持直接说需求，也可以说第一项到第四项。
+
+| 目的 | 示例话术 |
+| --- | --- |
+| 预问诊后挂号 | 挂号登记 → 需要 → 我这两天牙有点疼 → 复诊去哪儿签到 → 不是两天是三天 → 没吃药 → 对 → 不同意 → 需要 → 明天下午 → 确认 |
+| 复诊和偏好 | 我是王秀英 → 是我 → 记住以后周二不方便 → 复诊 → 直接预约 → 这次只有周二有空 → 可以 → 确认 |
+| 连续查询和换人 | 用药查询 → 王秀英 → 是我 → 到了医院先上哪儿报到 → 换个人办理 → 刘志强 → 是我 → 用药查询 → 不用了 |
+
+说“再说一遍”可重听，在填写过程中说“上一步”可重新填写；“取消”停止当前业务，“返回菜单”清掉未完成的草稿，“结束”退出本次会话。已保存的记录不受影响。确认挂号后可以直接说下一项需求。已完成身份确认时，后续业务沿用该身份，换人后重新核实。不要使用真实患者资料。
+
+### 运行方式和边界
+
+- `--phase3` 在 `c_module.phase2` 中默认使用连续菜单。旧的单任务菜单用 `--phase3 --classic-menu`，无菜单入口用 `--phase3 --legacy-entry`。Python 嵌入调用传入 `DialogService(phase3=True, unified_services=True, continuous=True)`，未指定连续模式的旧调用保留原行为。
+- 挂号时先问是否预问诊，科室明确可直接登记。未知科室时先收集、确认并保存摘要，单独询问共享意愿后再给出模拟候选。拒绝共享仍可挂号。对没有规则支持的主诉，例如“我的头有点痛”，可记录为“头痛”，由人工确认科室。当前只提供课程模拟流程。
+- 已指定医生时按 [模拟选项](data/visit_options.json) 核对医生与科室、星期和时段。未指定医生时支持普通科室登记。偏好影响选项的筛选和排序。本次改时间不会改写长期偏好。模拟排班只包含星期，推荐日期取参考日之后下一个匹配日。
+- 用药查询按确认的档案 ID 分开播报 [模拟处方](data/medications.json) 和最近一次确认的自述。查询参考日当天及之前的最近一份模拟处方。自定义档案时不自动套用内置处方，可用 `--medications` 提供相同结构的 JSON。首次就诊可口头同意新建本地模拟档案，不自动录入声纹。姓名和口头确认仅适用于课堂模拟。
+- 一次唤醒对外保持同一个 `session_id`，每项业务内部独立保存。首项沿用原会话 ID，下一项使用新的 `task_id` 作为 SQLite 记录和 D 状态机的内部会话键。用 `service.latest_summary(session_id)` 找到本次会话当前用户最后保存的摘要，用该摘要的内部键查回执。医生端按 `summary_id` 和版本交接。
+- B 的 `split_question` 和 `restate` 分别触发拆问或短句慢读。D 的声纹模板须提前准备，默认声纹配置要求有效语音至少 1200 ms，前两名分差小于 `min_margin`（默认 0.03，演示起点，需在本机标定）时保留歧义，转口头核实。独立流程咨询不先查档案。声音事件先核实本人归属，再根据回答记录是否为伴随不适。
+- 为兼容组内现有调用，共享入口 `integration.stage2` 仍沿用原有单任务逻辑。需要一次唤醒连续办理请使用上面的文本入口或本目录下的 `desktop` 入口。
+
+### 12 月 13 日桌面验证（历史版本）
+
+以下使用人工编写的诊断和回归样例，已用于发现问题和调整规则。结果不能估计真实老年人群的准确率。
+
+| 检查 | 结果 |
+| --- | --- |
+| [60 句口语字段回放](results/oral_comparison.json) | 同一批文本，旧版 159c30c 完全匹配 10 句，改进后匹配 60 句，59 个目标字段全部匹配。用例含间隔词、否定、既往和他人描述。 |
+| [Qwen2.5-0.5B](results/menu-qwen25.json) 和 [Qwen3.5-0.8B](results/menu-qwen35.json) | Windows 本机 llama-server，Q4_0、4 线程、上下文 2048。40 句菜单意图中规则判对 38 句，独立模型分别为 9 和 10 句，规则未确定时采用模型建议分别为 34 和 38 句。默认未启用模型。 |
+| 模型独立抽取 | 60 句上两款模型均未正确写入目标字段。前者有 58 句输出被证据校验拒绝、2 句无效，后者只在预期为空的 10 句上完全匹配。此项单独评测模型，并未把规则的结果算给模型。 |
+| [15 轮 WAV 回放](results/clinic_audio_replay.json) | Windows 离线合成输入，真实 Zipformer，B 能量语流、D 默认检测配置，无注册模板，模拟合成和播放输出。唤醒后 15 次开麦、15 条最终转写。B 和 D 各 15 轮按时返回，未验证真人声纹命中。 |
+
+复跑命令如下。模型评测需先按下文启动本地服务，再给 `evaluate_clinic` 加 `--port 8080`，或给 `evaluate_previsit` 加 `--model qwen 8080`。可用 `--out` 保存逐条结果。
+
+```powershell
+python -B -m c_module.evaluate_clinic
+python -B -m c_module.evaluate_previsit --data c_module/data/oral_eval.json
+python -B -m c_module.evaluate_dialog_history
+python -B -m c_module.evaluate_phase3
+python -B -m unittest discover -s c_module/tests -q
+```
+
+Windows 安装中文音色、A/B/D/E 依赖和本地识别模型后，按以下方式生成合成 WAV 并复跑。把示例路径换成本机 Zipformer 模型目录。第 3 轮为“我的头有点痛”，第 6 轮改为四天，第 9 轮拒绝共享，第 10 轮由用户自行指定科室。脚本按场景顺序读取 c0 到 c15，临时日志与数据库在结束时清除。
+
+```powershell
+$run = "integration/runtime/clinic-" + [guid]::NewGuid().ToString("N")
+powershell.exe -NoProfile -File c_module/synthesize_faq_audio.ps1 -Cases c_module/data/clinic_audio.json -OutputDir "$run/wav"
+$asr = "D:/models/zipformer"
+python -B -m c_module.desktop.replay "$run/wav" --asr-model $asr
+python -B -m c_module.desktop.replay "$run/wav" --asr-model $asr --enhanced
+python -B -m c_module.desktop.check_side_models "$run/wav/c14.wav"
+```
+
+最后两条需额外准备 D 第三阶段的 CAM++ 权重、YAMNet 模型、onnxruntime 和 LiteRT 或兼容的 TFLite 运行库。可通过 `--speaker-config` 指定本地配置。诊断使用同一合成样本临时注册并查询，只验证接口，不评估身份识别准确率。
 
 ### 统一服务入口
 
 使用 `--phase3` 时，唤醒后先播完四项服务菜单，再开始识别第一轮。可以直接问「去哪儿签到」，也可以说「用药咨询」「继续上次复诊」「开始预问诊」或「我想挂骨科」。当前服务内的短答沿用该服务的上下文。「我是来看病的」会追问是继续上次复诊还是这次挂号。
 
 - **流程咨询**。按本地 FAQ 检索。高分且领先明显时读库内答案，有短版时优先用短版。分差较小时模型只可选择候选条目和已有话术。模型超时、放弃或库外问题走澄清或人工咨询。
-- **查用药记录**。姓名或声纹候选需经本人确认后才查询，播报上次已确认的自述记录。涉及本次如何用药，由医生或药师答复。
+- **查用药记录**。姓名或声纹候选需经本人确认后才查询，分别说明模拟处方与自述记录。涉及本次如何用药，由医生或药师答复。
 - **继续上次复诊**。确认本人后读取上次医生与摘要，询问这次的变化。明确说「症状和上次一样」可沿用曾确认的症状，本次持续时间与用药重新核对。
 - **预问诊或挂号**。已选科室直接走登记。科室未知时先记录主要不适等信息，再按 `data/triage_rules.json` 给出模拟科室候选。用户选择后继续填写并确认预约。无法覆盖的情况引导人工导诊。可用 `--triage-rules` 更换模拟规则。实际导诊需使用医院审核的规则。 [门诊人工分诊示例](https://qsy.jinan.gov.cn/colqsy11500/art/2025/art_qsy11500_qsy70698.html)
 
 启动本地 `llama-server` 后，将端口传给 `--service-model-port`。只在无法用规则确定服务或 FAQ 候选接近时调用。可用 `--service-model-timeout` 调整等待时间。离线模型服务未配置、未启动或超时时，菜单和各项服务仍可用。旧版无需菜单的启动方式为 `--phase3 --legacy-entry`。
 
-```bash
-python -B -m integration.stage2 --phase3 --service-model-port 8080 \
-  --work-dir integration/runtime/services --log services.jsonl wav turn1.wav turn2.wav
+```powershell
+python -B -m c_module.phase2 --phase3 --service-model-port 8080 chat
 ```
 
 ### 档案、旁路和患者授权
@@ -32,26 +95,29 @@ python -B -m c_module.evaluate_phase3 --out ./phase3-comparison.json
 python -B -m unittest discover -s c_module/tests -v
 ```
 
-整机运行时，A 给 B、D 提供本轮临时音频。B 的语流提示可拆开用药问句或缩短重述。D 报告的咳嗽、清嗓需要患者确认归属才会进入摘要。默认等待旁路至多 150 毫秒，模型异常、超时或迟到时继续本轮。运行日志用 `side_channel` 记录结果与等待时间，音频引用由总装回收。
+### 电脑端患者与医生联调
 
-```bash
-python -B -m integration.stage2 --phase3 --work-dir integration/runtime/phase3 \
-  --tts matcha_vocos --require-audio --log phase3-board.jsonl mic --rate 16000 --channels 1
-python -B -m e_module.doctor_summary_app --db integration/runtime/phase3/handoff.sqlite3
+在同一台电脑上安装 E 模块依赖后，分别在两个终端从仓库根目录启动。两个入口要使用同一份交接库，默认是 `integration/runtime/live/handoff.sqlite3`。只在本机使用模拟数据。
+
+```powershell
+python -B -m c_module.desktop.clinic_ui ui --lazy-models
+python -B -m c_module.desktop.clinic_ui doctor
 ```
 
-可用 `wav` 子命令复放同规格的录音，默认用模拟播放器。按设备配置播放与采集参数。用 D 的 `speaker-init` 在本机注册模拟声纹，再把模板路径交给 `--speaker-templates`。没有模板时仍可口头验证身份。B 的情感后端用 `--b-emotion` 选择，权重和配置由 `--b-flow-config` 预先指向本地。D 的 CAM++ 与 YAMNet 可用 `--speaker-config` 与 `--acoustic-config` 切换。第三阶段入口根据患者本轮回答授权交接，启动参数无需预先授予共享。
+浏览器分别打开 [患者端](http://127.0.0.1:8766/patient) 和 [医生端](http://127.0.0.1:8765/)。患者端确认摘要后先检查医生端仍不可见，再明确同意共享，核对摘要编号与内容。换人后检查医生端不再自动展示前一人的摘要。文字终端独立运行，不会写入这两个页面的交接库。
+
+音频回放复用 A 的轮次控制与 E 的播放回执。B 的语流提示可触发拆问，D 的声音事件需患者确认归属。回放入口默认给旁路 1000 毫秒，可用 `--side-wait-ms` 调整。旁路不可用时主流程可继续，但回放验收会标记缺失。
 
 ### 第三阶段验收
 
 双档案用相同的模拟话术对照。启用档案时两案合计补问 2 次，关闭时为 4 次。两案都验证了本轮明确要求覆盖旧偏好，且各自的用药来源正确。逐轮结果见 [双用户档案对照](results/phase3_profile_comparison.json)。
 
 ```text
-python -B -m pytest c_module/tests integration/tests -q
+python -B -m pytest c_module/tests c_module/desktop/test_desktop.py integration/tests -q
 python -B -m c_module.evaluate_phase3 --out phase3-profile-comparison.json
 ```
 
-板端使用 `--phase3` 并为每次实录指定独立日志。检查唤醒菜单的成功回执早于首轮开麦，确认身份前没有播报历史记录，用户同意之前医生端没有可见摘要，授权后页面显示与 C 相同的摘要编号和版本。树莓派断网下的 A–E 最终整机记录及两款 Q4_0 小模型的同口径板端对照待实机补齐。
+[桌面联调测试](desktop/test_desktop.py) 覆盖换人、跨任务授权、模拟播放回执和声纹候选并列。请勿提交运行目录中的交接库、日志或声纹模板。
 
 ## 第二阶段
 
@@ -82,15 +148,14 @@ python -B -m unittest discover -s c_module/tests -v
 python -m pip install -r a_module/requirements-stage2.txt -r c_module/requirements.txt scipy pypinyin
 python a_module/fetch_models.py --stage2
 python -B -m integration.stage2 --log stage2-wav.jsonl wav faq.wav symptoms.wav followup.wav
-python -B -m integration.stage2 --endpoint-config ./b_module/config/endpoint.json --tts real --require-audio --log stage2-pi.jsonl mic --rate 16000 --channels 1
 python -B -m pytest integration/tests/test_stage2_previsit.py -q
 ```
 
 WAV 模式每轮一个同采样率、同声道数的文件。可加 `--wake-wav` 使用同格式的唤醒录音，默认用模拟合成和播放器。麦克风模式依赖实际声卡，阵列模式填写实测采样率、声道和 `--array`。真实合成需提前按 E 的说明准备 Tacotron2 权重。
 
-整机入口的 `--endpoint-config` 接收与 A 独立入口相同的 JSON。将实际板端配置路径放在 `wav` 或 `mic` 子命令之前。复现 A 的长停顿回放可复制 `b_module/config/endpoint.json`，把 `strategies.adaptive_question.open` 和 `limits.max_wait_ms` 设为 2300。现场阈值按设备录音标定，日志的 `run.endpoint_config` 记录本次使用的配置路径。
+整机入口的 `--endpoint-config` 接收与 A 独立入口相同的 JSON。将实际本地配置路径放在 `wav` 或 `mic` 子命令之前。复现 A 的长停顿回放可复制 `b_module/config/endpoint.json`，把 `strategies.adaptive_question.open` 和 `limits.max_wait_ms` 设为 2300。现场阈值按设备录音标定，日志的 `run.endpoint_config` 记录本次使用的配置路径。
 
-在 Windows 上，已用 A 的真实 Zipformer 对离线合成 WAV 完成唤醒和六轮判停。第五轮复述为“咳嗽、三天、没有吃药”，第六轮确认后库内只有一份摘要。C 从实际转写“复诊迁到去哪里”纠正了限定场景下的签到问法，也验证了“等会儿去哪儿签到”答复后继续用药补问。E 在这次回放中使用真实门控服务及模拟合成、模拟播放器。真实板载麦克风与扬声器的联调留待树莓派验收。
+在 Windows 上，已用 A 的真实 Zipformer 对离线合成 WAV 完成唤醒和六轮判停。第五轮复述为“咳嗽、三天、没有吃药”，第六轮确认后库内只有一份摘要。C 从实际转写“复诊迁到去哪里”纠正了限定场景下的签到问法，也验证了“等会儿去哪儿签到”答复后继续用药补问。E 在这次回放中使用真实门控服务及模拟合成、模拟播放器。
 
 同一段长停顿 WAV 在默认配置下转写为“我想约康复科”，C 继续追问日期。通过整机入口加载 2300 ms 的演示配置后，转写保留“下周四下午”，C 复述预约信息，第二轮识别“对”后保存模拟预约。
 
@@ -107,7 +172,7 @@ python3 -B -m c_module.evaluate_previsit --model qwen2.5-0.5b 8080 --out qwen25.
 python3 -B -m c_module.evaluate_previsit --model qwen3.5-0.8b 8080 --out qwen35.json
 ```
 
-板端两个模型各用 Q4_0，固定线程、上下文长度、输出预算和测试集。记录 GGUF 文件校验值、llama.cpp 版本及板型。脚本记录探活后的请求延迟、有效格式数、无依据字段和超时。冷启动和进程峰值内存另从设备采集。权重需要预先放到板端本地路径。[llama.cpp 服务端说明](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) · [Qwen2.5-0.5B Q4_0 文件](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/main/qwen2.5-0.5b-instruct-q4_0.gguf) · [llama.cpp 维护方的 Qwen3.5-0.8B GGUF](https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/tree/main)
+历史对照都在 Windows CPU 上运行。模型来源见 [llama.cpp 服务端说明](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) · [Qwen2.5-0.5B Q4_0 文件](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/main/qwen2.5-0.5b-instruct-q4_0.gguf) · [llama.cpp 维护方的 Qwen3.5-0.8B GGUF](https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/tree/main)
 
 ### 可选意图辅助
 
@@ -124,7 +189,7 @@ python -B -m integration.stage2 --intent-model-port 8080 --intent-mode assist --
 
 [意图路由实验记录](intent_routing_experiment.md)包含独立分类试测、冲突触发对照和实际 ASR 转写复测。
 
-### 当前验收记录
+### 第二阶段验收记录（历史版本）
 
 | 验收项 | 当前数据 |
 | --- | --- |
@@ -133,7 +198,6 @@ python -B -m integration.stage2 --intent-model-port 8080 --intent-mode assist --
 | A 输出回放 | 回放 `a_module/验证/热词对照.json` 的 `test_01`。使用已归档的 Zipformer 对合成语音的实际转写。C 生成神经内科、12 月 1 日上午的复述。 |
 | C 与 E 软件联调 | 六轮文本驱动 E 状态机。使用测试合成器和模拟播放器，注入一次播放失败并复测开麦，最后保存最新版摘要一次。 |
 | 本机小模型 | Windows CPU、llama.cpp b12774、四线程、2048 上下文、Q4_0、同一批 18 条自编用例。Qwen2.5-0.5B 完全匹配 2/18、正确字段 2/21，P50 约 843 ms，P90 约 1041 ms。Qwen3.5-0.8B 全部返回空字段，完全匹配的 2 条是预期为空的样本，正确字段 0/21，P50 约 616 ms，P90 约 684 ms。规则继续作为默认路径。 |
-| 树莓派实机 | 断网启动、真实播报、录音链路和两款模型的板端时延待验收。 |
 
 ## 第一阶段 · 独立文本理解基线
 

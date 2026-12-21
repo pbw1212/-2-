@@ -1,0 +1,735 @@
+{
+  "scope": "Windows CPU, synthetic development and regression utterances, not a held-out set. Models evaluated independently via local llama-server, Q4_0, 4 threads, 2048 context.",
+  "dataset": "c_module/data/oral_eval.json",
+  "runs": {
+    "rules_159c30c": {
+      "samples": 60,
+      "exact_samples": 10,
+      "correct_fields": 5,
+      "expected_fields": 59,
+      "extra_fields": 5,
+      "rejected_fields": 0,
+      "status_counts": {
+        "ok": 60
+      },
+      "p50_ms": 0.005000000783184078,
+      "p90_ms": 0.00909999835130293
+    },
+    "rules_current": {
+      "samples": 60,
+      "exact_samples": 60,
+      "correct_fields": 59,
+      "expected_fields": 59,
+      "extra_fields": 0,
+      "rejected_fields": 0,
+      "status_counts": {
+        "ok": 60
+      },
+      "p50_ms": 0.011549999726412352,
+      "p90_ms": 0.01700000029813964
+    },
+    "qwen25": {
+      "samples": 60,
+      "exact_samples": 0,
+      "correct_fields": 0,
+      "expected_fields": 59,
+      "extra_fields": 0,
+      "rejected_fields": 58,
+      "status_counts": {
+        "rejected": 58,
+        "invalid": 2
+      },
+      "p50_ms": 761.5300499992372,
+      "p90_ms": 888.525500000469
+    },
+    "qwen35": {
+      "samples": 60,
+      "exact_samples": 10,
+      "correct_fields": 0,
+      "expected_fields": 59,
+      "extra_fields": 0,
+      "rejected_fields": 0,
+      "status_counts": {
+        "ok": 60
+      },
+      "p50_ms": 624.5156000004499,
+      "p90_ms": 681.9504999984929
+    }
+  },
+  "cases": [
+    {
+      "id": "oral_1",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头痛",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_2",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头痛",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_3",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头晕",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_4",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头痛",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_5",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头痛",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_6",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "牙疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_7",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "牙龈疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_8",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "眼睛痒",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_9",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "眼睛疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_10",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "眼睛疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_11",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "肚子疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_12",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "肚子疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_13",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "腹痛",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_14",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "嗓子疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_15",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "喉咙疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_16",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "皮肤痒",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_17",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "腿疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_18",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "腰疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_19",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "肩膀疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_20",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "背疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_21",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "脖子疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_22",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "胳膊疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_23",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "膝盖疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_24",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头不舒服",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_25",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头痛",
+          "reported"
+        ],
+        "duration": [
+          "三天",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_26",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "牙疼",
+          "reported"
+        ],
+        "duration": [
+          "两天",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_27",
+      "before": {
+        "chief_complaint": [
+          "眼睛痒",
+          "reported"
+        ],
+        "duration": [
+          "四天",
+          "reported"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "眼睛痒",
+          "reported"
+        ],
+        "duration": [
+          "四天",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_28",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "牙疼",
+          "reported"
+        ],
+        "duration": [
+          "两天",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_29",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "腰疼",
+          "reported"
+        ],
+        "duration": [
+          "一个月",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_30",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头晕",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_31",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "膝盖疼",
+          "reported"
+        ],
+        "duration": [
+          "半个月",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_32",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头晕",
+          "reported"
+        ],
+        "duration": [
+          "一周",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_33",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "喉咙疼",
+          "reported"
+        ],
+        "duration": [
+          "五天",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_34",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头晕",
+          "reported"
+        ],
+        "duration": [
+          null,
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "oral_35",
+      "before": {
+        "chief_complaint": [
+          "头晕",
+          "reported"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "头晕",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_36",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "牙疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_37",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "膝盖疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_38",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "头晕",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_39",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "肚子疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_40",
+      "before": {},
+      "after": {
+        "chief_complaint": [
+          "嗓子疼",
+          "reported"
+        ]
+      }
+    },
+    {
+      "id": "oral_41",
+      "before": {
+        "chief_complaint": [
+          "我的头不痛",
+          "reported"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "头痛",
+          "denied"
+        ]
+      }
+    },
+    {
+      "id": "oral_42",
+      "before": {
+        "chief_complaint": [
+          "我脑袋不晕",
+          "reported"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "头晕",
+          "denied"
+        ]
+      }
+    },
+    {
+      "id": "oral_43",
+      "before": {
+        "chief_complaint": [
+          "我眼睛一点也不痒",
+          "reported"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "眼睛痒",
+          "denied"
+        ]
+      }
+    },
+    {
+      "id": "oral_44",
+      "before": {
+        "chief_complaint": [
+          "我肚子没疼",
+          "reported"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "肚子疼",
+          "denied"
+        ]
+      }
+    },
+    {
+      "id": "oral_45",
+      "before": {
+        "chief_complaint": [
+          "头痛",
+          "denied"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "头痛",
+          "denied"
+        ]
+      }
+    },
+    {
+      "id": "oral_46",
+      "before": {
+        "chief_complaint": [
+          "头痛",
+          "reported"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "头痛",
+          "denied"
+        ]
+      }
+    },
+    {
+      "id": "oral_47",
+      "before": {
+        "chief_complaint": [
+          "牙齿现在不疼",
+          "reported"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "牙疼",
+          "denied"
+        ]
+      }
+    },
+    {
+      "id": "oral_48",
+      "before": {
+        "chief_complaint": [
+          "喉咙没有痛",
+          "reported"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "喉咙疼",
+          "denied"
+        ]
+      }
+    },
+    {
+      "id": "oral_49",
+      "before": {
+        "chief_complaint": [
+          "我的腰现在不疼",
+          "reported"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "腰疼",
+          "denied"
+        ]
+      }
+    },
+    {
+      "id": "oral_50",
+      "before": {
+        "chief_complaint": [
+          "咳嗽",
+          "denied"
+        ]
+      },
+      "after": {
+        "chief_complaint": [
+          "咳嗽",
+          "denied"
+        ]
+      }
+    },
+    {
+      "id": "oral_51",
+      "before": {
+        "chief_complaint": [
+          "头疼",
+          "reported"
+        ]
+      },
+      "after": {}
+    },
+    {
+      "id": "oral_52",
+      "before": {
+        "chief_complaint": [
+          "肚子疼",
+          "reported"
+        ],
+        "duration": [
+          "两天",
+          "reported"
+        ]
+      },
+      "after": {}
+    },
+    {
+      "id": "oral_53",
+      "before": {},
+      "after": {}
+    },
+    {
+      "id": "oral_54",
+      "before": {
+        "chief_complaint": [
+          "头痛",
+          "reported"
+        ]
+      },
+      "after": {}
+    },
+    {
+      "id": "oral_55",
+      "before": {
+        "chief_complaint": [
+          "咳嗽",
+          "reported"
+        ]
+      },
+      "after": {}
+    },
+    {
+      "id": "oral_56",
+      "before": {},
+      "after": {}
+    },
+    {
+      "id": "oral_57",
+      "before": {},
+      "after": {}
+    },
+    {
+      "id": "oral_58",
+      "before": {},
+      "after": {}
+    },
+    {
+      "id": "oral_59",
+      "before": {},
+      "after": {}
+    },
+    {
+      "id": "oral_60",
+      "before": {},
+      "after": {}
+    }
+  ]
+}

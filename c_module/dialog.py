@@ -11,7 +11,6 @@ from .nlu import AFFIRMATION, DIRECT_BOOK_REQUEST, NEGATION, CModule, make_event
 from .previsit import LABELS, MEMORY_GAP, PROMPTS, FieldValue, extract_fields
 from .phase3 import Phase3Dialogue, ProfileSession, SIDE_EVENTS
 from .registration import Registration
-from .services import MENU
 from .summary_store import Confirmation, SummaryStore
 
 
@@ -36,6 +35,9 @@ class Pending:
 @dataclass
 class Session:
     context: dict
+    task_id: str = ""
+    last_summary: str | None = None
+    last_spoken: str = ""
     mode: str = "idle"
     fields: dict[str, FieldValue] = field(default_factory=dict)
     revision: int = 0
@@ -56,6 +58,7 @@ class DialogService:
         intent_classifier=None, intent_mode="shadow", intent_observer=None,
         phase3=False, profile_features=True, profiles_path=None, visit_options_path=None,
         unified_services=False, service_model=None, triage_rules_path=None, service_observer=None,
+        continuous=False, medication_path=None,
     ):
         if type(max_retries) is not int or max_retries < 0:
             raise ValueError("max_retries must be a nonnegative integer")
@@ -63,6 +66,9 @@ class DialogService:
             raise ValueError("invalid intent mode or missing intent classifier")
         if unified_services and not phase3:
             raise ValueError("unified services require the third-stage dialogue")
+        if continuous and not unified_services:
+            raise ValueError("continuous mode requires the unified menu")
+        self.continuous = continuous
         self.db_path = db_path
         self.reference_date = date.fromisoformat(reference_date).isoformat() if reference_date else date.today().isoformat()
         self.max_retries = max_retries
@@ -80,6 +86,7 @@ class DialogService:
                 self, profiles=profiles_path, options=visit_options_path, profile_features=profile_features,
                 unified_services=unified_services, service_model=service_model, triage_rules_path=triage_rules_path,
                 service_observer=service_observer,
+                medication_path=medication_path,
             ) if phase3 else None
         except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
             self.store.conn.close()
@@ -102,11 +109,35 @@ class DialogService:
             return []
         opening = self.phase3 and self.phase3.services
         context = self._context(session_id, 0 if opening else 1, "idle", "open")
-        state = Session(context, phase3=self.phase3.new_session() if self.phase3 else None)
+        state = Session(context, task_id=session_id, phase3=self.phase3.new_session() if self.phase3 else None)
         self.sessions[session_id] = state
         if opening:
-            return self._reply(state, MENU, "service_menu")
+            return self.phase3.services._menu(state)
         return [context]
+
+    def latest_summary(self, session_id):
+        state = self.sessions.get(session_id)
+        return self.store.get(state.last_summary) if state and state.last_summary else None
+
+    def reset_task(self, state, *, forget=False):
+        """Keep the audio session and its turn counter, retire the entire business draft."""
+        if self.registration:
+            self.registration.manager.sessions.pop(state.task_id, None)
+        old = state.phase3
+        state.phase3 = self.phase3.new_session()
+        if not forget:
+            state.phase3.profile_id = old.profile_id
+            state.phase3.declined = old.declined
+            state.phase3.hint = old.hint
+        else:
+            state.last_summary = None
+        state.task_id = "task-" + uuid4().hex
+        state.mode = "idle"
+        state.fields.clear()
+        state.revision = state.reprompts = 0
+        state.confirmation = None
+        state.last_spoken = ""
+        state.context = self._context(state.context["session_id"], state.context["turn_id"], "idle", "open")
 
     def is_closed(self, session_id):
         state = self.sessions.get(session_id)
@@ -152,7 +183,8 @@ class DialogService:
             return []
         if payload.get("status") == "completed":
             if pending.legacy_reply_id is not None:
-                self.registration.acknowledge(event, pending.legacy_reply_id)
+                self.registration.acknowledge({**event, "session_id": state.task_id}, pending.legacy_reply_id)
+            state.last_spoken = pending.reply["payload"]["reply_text"]
             state.pending = None
             state.confirmation = None
             if pending.confirmation_revision is not None:
@@ -161,6 +193,8 @@ class DialogService:
                     pending.next_context["turn_id"], pending.reply["payload"]["reply_text"],
                 )
             if pending.next_context is None:
+                if self.continuous and self.registration:
+                    self.registration.manager.sessions.pop(state.task_id, None)
                 self._close(state)
                 return []
             state.context = pending.next_context
@@ -186,6 +220,8 @@ class DialogService:
         if state.mode == "registration":
             return self._registration_turn(state, nlu, text, expected)
         if intent == "cancel" or clean in ("取消预问诊", "取消这次预问诊", "取消本次预问诊"):
+            if self.continuous:
+                return self.phase3.services.finish(state, "好的，已取消本次办理。", "cancel_ack")
             return self._reply(state, "好的，本次记录已取消。", "cancel_ack", end=True)
         updates = None
         if intent == "faq" and state.mode == "previsit" and expected in PREVISIT_FOLLOWUPS:
@@ -277,15 +313,19 @@ class DialogService:
         context = state.context
         registration = self._registration()
         if state.mode != "registration" and state.phase3 and state.phase3.profile_id:
-            registration.bind_confirmed_profile(context["session_id"], context["turn_id"], state.phase3.profile_id)
+            registration.bind_confirmed_profile(state.task_id, context["turn_id"], state.phase3.profile_id)
         state.mode = "registration"
         event = make_event(
-            "NLU_RESULT", context["session_id"], context["turn_id"], payload,
+            "NLU_RESULT", state.task_id, context["turn_id"], payload,
         )
         events = registration.handle_nlu(event, text, expected)
-        reply = next(item for item in events if item["event"] == "REPLY_REQUEST")
-        reply["payload"]["cacheable"] = False
+        original = next(item for item in events if item["event"] == "REPLY_REQUEST")
+        reply = {**original, "session_id": context["session_id"], "payload": {**original["payload"], "cacheable": False}}
         next_context = next((item for item in events if item["event"] == "TURN_CONTEXT"), None)
+        if next_context:
+            next_context = {**next_context, "session_id": context["session_id"]}
+        if self.continuous:
+            next_context = self.phase3.services.registration_reply(state, reply, next_context)
         state.pending = Pending(reply, next_context, legacy_reply_id=reply["payload"]["reply_id"])
         return [reply]
 
@@ -319,7 +359,7 @@ class DialogService:
         )
 
     def _save(self, state):
-        session_id = state.context["session_id"]
+        session_id = state.task_id
         try:
             self.store.save(
                 session_id, state.revision, state.fields, confirmation=state.confirmation,
@@ -327,6 +367,7 @@ class DialogService:
             )
         except sqlite3.Error:
             return self._advance(state, prefix="刚才没有保存成功。请再核对一次。")
+        state.last_summary = session_id
         if self.phase3:
             return self.phase3.offer_handoff(state)
         return self._reply(state, "这次预问诊记录已在本机保存。", "saved", end=True)
@@ -347,6 +388,8 @@ class DialogService:
 
     def _reply(self, state, text, action, *, phase="idle", expected=None, confirmation_revision=None, end=False):
         session_id, turn = state.context["session_id"], state.context["turn_id"]
+        if self.continuous and end and action in ("exit_after_reprompt", "exit_after_menu"):
+            return self.phase3.services.finish(state, "暂时无法完成这项服务。", action)
         reply = make_event("REPLY_REQUEST", session_id, turn, {
             "reply_id": uuid4().hex, "reply_text": text, "action": action, "cacheable": False,
         })
@@ -366,3 +409,4 @@ class DialogService:
         state.fields.clear()
         state.confirmation = None
         state.phase3 = None
+        state.last_spoken = ""

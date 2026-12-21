@@ -6,12 +6,18 @@ import sqlite3
 
 from .nlu import AFFIRMATION, NEGATION, make_event, normalize
 from .previsit import CORRECTION, LABELS, PROMPTS, SKIP, UNKNOWN, FieldValue, extract_fields
-from .profiles import PREFERENCE_LABELS, ProfileCatalog, ProfilePreferences
+from .profiles import ProfileCatalog, ProfilePreferences
 from .services import MENU_RESET, UNSURE_DEPARTMENT, ServiceFlow, ServiceSession
 
 
 SIDE_EVENTS = ("PARALINGUISTIC_RESULT", "PROFILE_SUGGESTION", "ACOUSTIC_EVENT_RESULT")
 ACOUSTIC_LABELS = {"cough": "咳嗽", "throat_clear": "清嗓"}
+ACOUSTIC_DENIAL = re.compile(
+    r"^(?:(?:刚才|刚刚)(?:的)?(?:那声|咳嗽声?|清嗓声?)?)?"
+    r"(?:(?:并)?不是我(?:本人)?(?:的|咳的|在咳嗽?|发出?的)?|我(?:并)?没(?:有)?(?:咳嗽?|清嗓)|"
+    r"(?:并)?没有|(?:是)?(?:别人|旁人|旁边的人)(?:咳的|发出?的)?)"
+    r"(?:是(?:别人|旁人|旁边的人)(?:咳的|发出?的)?)?[啊呀呢]?$"
+)
 SHORT_PROMPTS = {
     "chief_complaint": "哪里不舒服？",
     "duration": "多久了？",
@@ -70,17 +76,23 @@ class ProfileSession:
 
 class Phase3Dialogue:
     def __init__(self, service, *, profiles, options, profile_features, unified_services, service_model,
-                 triage_rules_path, service_observer):
+                 triage_rules_path, service_observer, medication_path=None):
         self.service = service
         self.catalog = ProfileCatalog(profiles, options)
         self.preferences = ProfilePreferences(service.store.conn)
         self.profile_features = profile_features
         self.publish_handoff = None
-        self.services = ServiceFlow(self, model=service_model, rules_path=triage_rules_path,
-                                    observer=service_observer) if unified_services else None
+        self.services = None
+        options = dict(model=service_model, rules_path=triage_rules_path, observer=service_observer)
+        if service.continuous:
+            from .clinic import ClinicFlow
+            self.services = ClinicFlow(self, medication_path=medication_path, custom_profiles=profiles is not None,
+                                       **options)
+        elif unified_services:
+            self.services = ServiceFlow(self, **options)
 
     def new_session(self):
-        return ProfileSession(services=ServiceSession() if self.services else None)
+        return ProfileSession(services=self.services.session_type() if self.services else None)
 
     @staticmethod
     def accept_side_result(state, name, payload):
@@ -95,6 +107,12 @@ class Phase3Dialogue:
         text = (asr.get("final_text") or "") if asr["status"] == "ok" else ""
         clean, _ = normalize(text)
         suggestion = sides.get("PROFILE_SUGGESTION", {})
+        if self.service.continuous:
+            handled = self.services.before_turn(state, asr, nlu, text, clean, suggestion,
+                                                sides.get("ACOUSTIC_EVENT_RESULT", {}))
+            if handled is not None:
+                return handled
+            data = state.phase3
         if data.question:
             candidate = self._matched_profile(suggestion)
             if data.question.kind == "handoff" and data.profile_id and candidate and candidate != data.profile_id:
@@ -209,7 +227,8 @@ class Phase3Dialogue:
 
     def _ask_identity(self, state, target, resume=None, *, remaining=()):
         name = self.catalog.profiles[target]["display_name"]
-        return self._ask(state, Question("identity", f"您确认使用{name}的模拟档案吗？",
+        prompt = f"请问您是{name}本人吗？" if self.service.continuous else f"您确认使用{name}的模拟档案吗？"
+        return self._ask(state, Question("identity", prompt,
                                          resume, target, remaining=remaining))
 
     def _ask_acoustic(self, state, labels, resume):
@@ -237,9 +256,11 @@ class Phase3Dialogue:
         if question.kind == "identity":
             yes = yes or clean in ("是我", "是本人", "确认使用", "是我本人", "就是我")
             no = no or clean in ANONYMOUS or clean in ("不是我", "不是本人", "我不是", "认错人了")
-        else:
+        elif question.kind == "acoustic":
             yes = yes or clean in ("是我", "是我的", "是我咳的", "是我发出的", "是我本人")
-            no = no or clean in ("是别人", "是旁边的人", "是旁人", "不是我的", "不是我发的", "和我无关")
+            no = no or bool(ACOUSTIC_DENIAL.fullmatch(clean)) or clean == "和我无关" or clean.startswith("不是我")
+        elif question.kind == "acoustic_symptom":
+            no = no or clean in ("并没有", "没有", "不是症状", "不记录", "不用记录")
         if not yes and not no and question.tries < self.service.max_retries:
             question.tries += 1
             return self._ask(state, question)
@@ -265,6 +286,13 @@ class Phase3Dialogue:
             if question.remaining:
                 return self._ask_acoustic(state, question.remaining, question.resume)
             message = "档案已确认。" if yes else "好的，继续本次对话。"
+        elif question.kind == "acoustic_symptom":
+            if yes and "associated_symptoms" not in state.fields:
+                label = ACOUSTIC_LABELS[question.target]
+                self.service._update_fields(state, {"associated_symptoms": FieldValue(label, label, source="confirmed_acoustic")})
+            if question.remaining:
+                return self._ask_acoustic(state, question.remaining, question.resume)
+            message = "我们继续刚才的记录。"
         else:
             if yes:
                 recorded = state.fields.get("acoustic_events")
@@ -273,6 +301,9 @@ class Phase3Dialogue:
                 self.service._update_fields(state, {
                     "acoustic_events": FieldValue(value, value, source="confirmed_acoustic"),
                 })
+                if self.service.continuous and label not in (question.resume[1].get("final_text") or ""):
+                    return self._ask(state, Question("acoustic_symptom", f"{label}也是您这次想记录的不适吗？",
+                                                     question.resume, question.target, remaining=question.remaining))
             if question.remaining:
                 return self._ask_acoustic(state, question.remaining, question.resume)
             message = "我们继续本次预问诊。"
@@ -282,6 +313,8 @@ class Phase3Dialogue:
             if data.hint:
                 data.sides["PARALINGUISTIC_RESULT"] = {"status": "ok", "interaction_hint": data.hint}
             return self.handle_turn(state, previous_asr, previous_nlu)
+        if self.service.continuous and question.kind == "identity" and state.mode == "idle":
+            return self.services._menu(state, message)
         return self._repeat(state, message)
 
     @staticmethod
@@ -297,7 +330,7 @@ class Phase3Dialogue:
         data.recommended_department = None
         data.split_medication = False
         if data.services:
-            data.services = ServiceSession(access=data.services.access)
+            data.services = type(data.services)(access=data.services.access)
 
     @staticmethod
     def _acoustic_labels(result, heard):
@@ -320,7 +353,7 @@ class Phase3Dialogue:
 
     def _last_summary(self, state):
         profile = state.phase3.profile_id
-        return (self.service.store.latest_for_profile(profile, except_session=state.context["session_id"])
+        return (self.service.store.latest_for_profile(profile, except_session=state.task_id)
                 if profile else None)
 
     def _last_visit(self, profile):
@@ -348,7 +381,29 @@ class Phase3Dialogue:
                  for key, value in fields.items() if value["status"] in ("reported", "denied")]
         return self._repeat(state, "上次确认的记录是，" + "，".join(parts) + "。" if parts else "没有可读的上次确认记录。")
 
+    def preference_interruption(self, state, text, clean):
+        data = state.phase3
+        if (not data.question and (data.services.step in ("option", "constraint", "doctor", "previous")
+                or (state.mode == "registration" and not data.services.step))
+                and (PREF_SAVE.search(clean) or PREF_QUERY.search(clean) or PREF_CLEAR.search(clean))):
+            message = self._preference_message(state, text, clean)
+            if message:
+                if data.services.step in ("option", "constraint", "doctor") and data.profile_id:
+                    return self.services._schedule(state, prefix=message)
+                if (state.mode == "registration" and data.profile_id and PREF_SAVE.search(clean)
+                        and state.context["payload"]["expected_slot"] in ("date", "period")):
+                    draft = self.service.registration.manager.session(state.task_id).draft
+                    if draft and draft.value("department"):
+                        self.services.reopen_schedule(state, draft)
+                        return self.services._schedule(state, prefix=message)
+                return self.services._speak_faq(state, message)
+        return None
+
     def _preference_turn(self, state, text, clean):
+        message = self._preference_message(state, text, clean)
+        return self._repeat(state, message) if message else None
+
+    def _preference_message(self, state, text, clean):
         profile = state.phase3.profile_id
         query, clear = PREF_QUERY.search(clean), PREF_CLEAR.search(clean)
         _, last_doctor = self._last_visit(profile) if not (query or clear) else (None, None)
@@ -356,11 +411,11 @@ class Phase3Dialogue:
         if not (query or clear or changes):
             return None
         if not profile:
-            return self._repeat(state, "请先说使用档案并确认本人身份。也可以只为这次选择复诊选项。")
+            return "请先说使用档案并确认本人身份。也可以只为这次选择复诊选项。"
         known = self.preferences.get(profile)
         if query:
             labels = "，".join(self.catalog.describe(item) for item in known.values())
-            return self._repeat(state, "档案中的偏好是，" + labels + "。" if labels else "这个档案还没有就医偏好。")
+            return "档案中的偏好是，" + labels + "。" if labels else "这个档案还没有就医偏好。"
         if clear:
             fields = {key for key, pattern in FIELD_WORDS.items() if pattern.search(clean)}
             changes = {key: None for key, item in known.items() if not fields or item.key in fields}
@@ -374,7 +429,7 @@ class Phase3Dialogue:
             self.preferences.update(profile, state.context["session_id"], state.context["turn_id"], changes, text)
         except sqlite3.Error:
             message = "刚才没能保存偏好，请再试一次。"
-        return self._repeat(state, message)
+        return message
 
     def _recommend(self, state, text, clean):
         data = state.phase3
@@ -417,7 +472,7 @@ class Phase3Dialogue:
         data = state.phase3
         if data.hint == "split_question" and "current_medication" not in state.fields:
             data.split_medication = True
-        prompts = dict(SHORT_PROMPTS if data.hint == "restate" else PROMPTS)
+        prompts = dict(SHORT_PROMPTS if data.hint in ("restate", "split_question") else PROMPTS)
         if data.split_medication:
             prompts["current_medication"] = "这次用药了吗？"
             prompts["medication_change"] = "最近有换药或停药吗？"
@@ -465,8 +520,8 @@ class Phase3Dialogue:
                          if key in ("chief_complaint", "duration", "current_medication")
                          and item.status == "reported"]
             protected = [item for item in protected if item["spoken_text"] and item["spoken_text"] in text]
-        if protected or state.phase3.hint == "restate":
-            return {"rate": "slow" if state.phase3.hint == "restate" else "normal", "key_fields": protected}
+        if protected or state.phase3.hint in ("restate", "split_question"):
+            return {"rate": "slow" if state.phase3.hint in ("restate", "split_question") else "normal", "key_fields": protected}
         return None
 
     def offer_handoff(self, state):
@@ -478,7 +533,7 @@ class Phase3Dialogue:
         return self._ask(state, Question("handoff", SHARE_QUESTION))
 
     def _answer_handoff(self, state, asr, nlu, clean, question, yes, no):
-        session_id, turn_id = state.context["session_id"], state.context["turn_id"]
+        session_id, turn_id = state.task_id, state.context["turn_id"]
         if not no and (CORRECTION.search(clean) or re.search(r"^(?:先)?(?:改|更正|修改|不对)", clean)):
             state.phase3.question = None
             state.context = {**state.context, "payload": {
@@ -495,13 +550,18 @@ class Phase3Dialogue:
         try:
             self.service.store.set_consent(session_id, state.revision, turn_id, yes)
             if self.publish_handoff:
-                self.publish_handoff(session_id, yes)
+                self.publish_handoff(state.context["session_id"], yes)
         except (OSError, sqlite3.Error, ValueError):
             if question.tries < self.service.max_retries:
                 question.tries += 1
                 question.text = "记录已保存。交接服务暂时无法更新。您要重试交接吗？"
                 return self._ask(state, question)
+            if self.service.continuous:
+                return self.services.after_summary(state, "记录已保存，本次未能完成交接。", "handoff_error")
             return self.service._reply(state, "记录已保存，本次未能完成交接。", "handoff_error", end=True)
+        if self.service.continuous:
+            message = "已记录您的授权。" if yes else "好的，记录只保存在本机。"
+            return self.services.after_summary(state, message, "handoff_authorized" if yes else "handoff_declined")
         if yes:
             spoken = "已授权医生查看这份摘要。" if self.publish_handoff else "已记录您对这份摘要的授权。"
             return self.service._reply(state, spoken, "handoff_authorized", end=True)

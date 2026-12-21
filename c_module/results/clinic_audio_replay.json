@@ -1,0 +1,48 @@
+{
+  "input": "wav_replay",
+  "asr": "x-asr-160ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05",
+  "tts": "mock",
+  "playback": "MockAudioPlayer",
+  "closed": true,
+  "wakes": 1,
+  "gates": 15,
+  "finals": 15,
+  "one_gate_per_final": true,
+  "issues": [],
+  "actions": [
+    "service_menu",
+    "ask_intake",
+    "ask_slot",
+    "ask_slot",
+    "ask_slot",
+    "faq_resume_ask",
+    "ask_slot",
+    "restate_confirm",
+    "ask_handoff",
+    "ask_department",
+    "ask_doctor",
+    "ask_date",
+    "restate_confirm",
+    "saved",
+    "faq_answer",
+    "goodbye"
+  ],
+  "side_channels": {
+    "B": {
+      "status": {
+        "ready": 15
+      },
+      "max_wait_ms": 14.3
+    },
+    "D": {
+      "status": {
+        "ready": 15
+      },
+      "max_wait_ms": 14.3
+    }
+  },
+  "handoff_status": [
+    "not_shared",
+    "not_shared"
+  ]
+}

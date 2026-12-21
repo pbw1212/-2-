@@ -123,6 +123,11 @@ class DepartmentRules:
 
 
 class ServiceFlow:
+    menu = MENU
+    routes = SERVICE_ROUTES
+    aliases = MENU_ALIASES
+    session_type = ServiceSession
+
     def __init__(self, phase3, *, model, rules_path, observer):
         self.phase3 = phase3
         self.service = phase3.service
@@ -140,14 +145,14 @@ class ServiceFlow:
             })
 
     def _menu(self, state, prefix=""):
-        return self.service._reply(state, prefix + MENU, "service_menu")
+        return self.service._reply(state, prefix + self.menu, "service_menu")
 
     def _route(self, text, clean, nlu):
-        number = _choice_number(clean, len(SERVICE_ROUTES))
+        number = _choice_number(clean, len(self.routes))
         if number is not None:
-            return SERVICE_ROUTES[number]
-        if clean in MENU_ALIASES:
-            return MENU_ALIASES[clean]
+            return self.routes[number]
+        if clean in self.aliases:
+            return self.aliases[clean]
         if MED_QUERY.search(clean) or MED_ADVICE.search(clean):
             return "medication"
         if FOLLOWUP.search(clean):
@@ -175,7 +180,7 @@ class ServiceFlow:
             if state.mode == "previsit" and state.fields:
                 return self.service._advance(state, prefix="请先完成或取消这次预问诊。")
             state.mode = "idle"
-            state.phase3.services = ServiceSession()
+            state.phase3.services = self.session_type()
             state.phase3.selection = None
             state.phase3.recommended_department = None
             return self._menu(state)
@@ -219,7 +224,7 @@ class ServiceFlow:
             return self.faq(state, text)
         needs_model = route is None
         if route is None:
-            model_route = self.model.classify(text, MENU) if self.model else None
+            model_route = self.model.classify(text, self.menu) if self.model else None
             route = model_route if model_route in SERVICE_ROUTES and not GENERIC.fullmatch(clean) else CLARIFY
             self._trace(state, "service_route", source="model" if self.model else "fallback", selected=route)
         else:
@@ -237,7 +242,7 @@ class ServiceFlow:
         entry.menu_tries = 0
         entry.route = route
         if route == "faq":
-            if clean in MENU_ALIASES or _choice_number(clean, len(SERVICE_ROUTES)) == 0:
+            if clean in self.aliases or _choice_number(clean, len(self.routes)) == self.routes.index("faq"):
                 return self.service._reply(state, "您想咨询哪一项就医流程？", "ask_faq")
             return self.faq(state, text, nlu)
         retrospective = re.search(r"(?:上次|上回|以前).*(?:什么药|哪种药|用药|换药了吗|停药了吗)", clean)
@@ -320,6 +325,10 @@ class ServiceFlow:
             else:
                 note = "没有可读的上次已确认用药记录。"
             return self.service._reply(state, note + "您还可以咨询流程或办理复诊。", "medication_record")
+        return self._followup_changes(state, fields)
+
+    def _followup_changes(self, state, fields):
+        entry = state.phase3.services
         _, doctor = self.phase3._last_visit(state.phase3.profile_id)
         clinician = self.catalog.doctors.get(doctor)
         brief = ["上次医生是" + clinician["name"]] if clinician else []
@@ -334,8 +343,13 @@ class ServiceFlow:
         }
         state.mode = "previsit"
         previous = "，".join(brief) + "。" if brief else "目前没有可用的上次摘要。"
+        prompt = "这次主要哪里不舒服？"
+        if entry.followup_fields or not self.service.continuous:
+            prompt += "如果和上次一样，也可以告诉我。"
+        if self.service.continuous:
+            prompt += "不想更新记录的话，可以说直接预约。"
         return self.service._reply(
-            state, previous + "这次主要哪里不舒服？如果和上次一样，也可以告诉我。",
+            state, previous + prompt,
             "followup_changes", phase="collecting", expected="chief_complaint",
         )
 
